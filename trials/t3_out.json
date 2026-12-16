@@ -1,0 +1,49 @@
+{
+ "renovation": {
+  "rows": 8,
+  "valid": true,
+  "errors": 0
+ },
+ "wedding": {
+  "rows": 7,
+  "valid": true,
+  "errors": 0
+ },
+ "launch": {
+  "rows": 7,
+  "valid": true,
+  "errors": 0
+ },
+ "visa": {
+  "rows": 7,
+  "valid": true,
+  "errors": 0
+ },
+ "_bad_example": {
+  "valid": false,
+  "error_types": [
+   "constraint-error",
+   "primary-key",
+   "type-error",
+   "unique-error"
+  ],
+  "error_msgs": [
+   "constraint-error",
+   "constraint-error",
+   "constraint-error",
+   "type-error",
+   "unique-error",
+   "primary-key"
+  ],
+  "first_msgs": [
+   "The cell \"闭水\" in row at position \"2\" and field \"item\" at position \"3\" does not conform to ",
+   "The cell \"done\" in row at position \"2\" and field \"status\" at position \"5\" does not conform",
+   "The cell \"-5\" in row at position \"2\" and field \"risk_cost_cny\" at position \"6\" does not co",
+   "Type error in the cell \"2027-13-40\" in row \"2\" and field \"due\" at position \"8\": type is \"d",
+   "Row at position \"3\" has unique constraint violation in field \"id\" at position \"1\": the sam",
+   "Row at position \"3\" violates the primary key: the same as in the row at position 2"
+  ]
+ },
+ "_timing_s": 0.16,
+ "_pack_bytes": 3288
+}

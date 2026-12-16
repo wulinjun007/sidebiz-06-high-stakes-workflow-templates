@@ -1,0 +1,15 @@
+{
+ "instructor_version": "1.18.0",
+ "good_ok": true,
+ "bad_errors": [
+  "Input should be 'checkbox', 'single_select', 'date', 'number', 'formula' or 'text'",
+  "Value error, 风险成本不能为负"
+ ],
+ "json_schema_keys": [
+  "name",
+  "type",
+  "required",
+  "risk_cost_cny"
+ ],
+ "llm_call": "实测受限：本机无 OPENAI_API_KEY / 无 Ollama 服务，未发起 instructor.from_provider(...).create(response_model=Template, max_retries=2)"
+}

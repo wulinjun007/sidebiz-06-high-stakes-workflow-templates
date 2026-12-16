@@ -1,0 +1,19 @@
+{
+ "log": [
+  "parse",
+  "gen",
+  "remote_timeout->fallback_local",
+  "human_reject:C2",
+  "gen",
+  "human_approve"
+ ],
+ "regen_flags": {
+  "C1": false,
+  "C2": true,
+  "C3": false
+ },
+ "checkpoints": 7,
+ "interrupt_seen": true,
+ "fields_hash": "a21aec3412b2",
+ "seconds": 0.011
+}

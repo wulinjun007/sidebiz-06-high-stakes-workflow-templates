@@ -1,0 +1,25 @@
+{
+ "feishu_bitable": {
+  "status": "单选 SingleSelect",
+  "risk_cost_cny": "数字 Number",
+  "due": "日期 DateTime",
+  "evidence": "附件 Attachment",
+  "kind": "单选 SingleSelect",
+  "遗漏风险": "公式 Formula: IF([status]!=\"已完成\",[risk_cost_cny],0)"
+ },
+ "notion": {
+  "status": "Status",
+  "risk_cost_cny": "Number",
+  "due": "Date",
+  "evidence": "Files & media",
+  "kind": "Select",
+  "遗漏风险": "Formula: if(prop(\"status\") != \"已完成\", prop(\"risk_cost_cny\"), 0)"
+ },
+ "excel": {
+  "status": "数据验证-序列",
+  "risk_cost_cny": "数据验证-整数>=0",
+  "due": "数据验证-日期",
+  "遗漏风险": "=IF(E2<>\"已完成\",F2,0)",
+  "条件格式": "遗漏风险>=10000 标红"
+ }
+}

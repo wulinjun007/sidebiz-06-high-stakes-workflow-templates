@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="fivetran/great_expectations 结构图" font-family="PingFang SC,Noto Sans SC,Microsoft YaHei,sans-serif">
+<rect width="720" height="300" fill="#f4efe3"/>
+<rect x="0" y="0" width="720" height="44" fill="#1f4a3a"/>
+<text x="18" y="28" fill="#f4efe3" font-size="15" font-weight="600">#17  fivetran/great_expectations</text>
+<text x="702" y="28" fill="#d9cfb6" font-size="12" text-anchor="end" font-family="IBM Plex Mono,ui-monospace,monospace">8af0e83 · 2026-12-15</text>
+<rect x="18" y="62" width="156" height="104" fill="#fbf8f0" stroke="#c8bea6"/>
+<text x="28" y="82" fill="#1f4a3a" font-size="12" font-weight="700">客户端</text>
+<text x="28" y="102" fill="#1d211e" font-size="12">Python</text>
+<path d="M176 114 l14 0 m-5 -5 l5 5 l-5 5" stroke="#1d211e" fill="none" stroke-width="1.4"/>
+<rect x="194" y="62" width="156" height="104" fill="#fbf8f0" stroke="#c8bea6"/>
+<text x="204" y="82" fill="#1f4a3a" font-size="12" font-weight="700">推理</text>
+<text x="204" y="102" fill="#1d211e" font-size="12">无</text>
+<path d="M352 114 l14 0 m-5 -5 l5 5 l-5 5" stroke="#1d211e" fill="none" stroke-width="1.4"/>
+<rect x="370" y="62" width="156" height="104" fill="#fbf8f0" stroke="#c8bea6"/>
+<text x="380" y="82" fill="#1f4a3a" font-size="12" font-weight="700">交接</text>
+<text x="380" y="102" fill="#1d211e" font-size="12">Checkpoint 结果</text>
+<path d="M528 114 l14 0 m-5 -5 l5 5 l-5 5" stroke="#1d211e" fill="none" stroke-width="1.4"/>
+<rect x="546" y="62" width="156" height="104" fill="#fbf8f0" stroke="#c8bea6"/>
+<text x="556" y="82" fill="#1f4a3a" font-size="12" font-weight="700">存储</text>
+<text x="556" y="102" fill="#1d211e" font-size="12">本地文件或云</text>
+<rect x="18" y="182" width="93" height="22" fill="none" stroke="#2f6450"/>
+<text x="25" y="197" fill="#2f6450" font-size="12" font-family="IBM Plex Mono,ui-monospace,monospace">Expectation</text>
+<rect x="119.2" y="182" width="86" height="22" fill="none" stroke="#2f6450"/>
+<text x="126.2" y="197" fill="#2f6450" font-size="12" font-family="IBM Plex Mono,ui-monospace,monospace">Checkpoint</text>
+<rect x="213.2" y="182" width="79" height="22" fill="none" stroke="#2f6450"/>
+<text x="220.2" y="197" fill="#2f6450" font-size="12" font-family="IBM Plex Mono,ui-monospace,monospace">Data Docs</text>
+<rect x="300.0" y="182" width="50" height="22" fill="none" stroke="#2f6450"/>
+<text x="307.0" y="197" fill="#2f6450" font-size="12" font-family="IBM Plex Mono,ui-monospace,monospace">Suite</text>
+<text x="18" y="232" fill="#5d625b" font-size="11">适配 28/40</text>
+<rect x="18" y="240" width="120" height="8" fill="#ebe3d0"/><rect x="18" y="240" width="84" height="8" fill="#1f4a3a"/>
+<text x="158" y="232" fill="#5d625b" font-size="11">协同 12/30</text>
+<rect x="158" y="240" width="120" height="8" fill="#ebe3d0"/><rect x="158" y="240" width="48" height="8" fill="#1f4a3a"/>
+<text x="298" y="232" fill="#5d625b" font-size="11">追踪 15/20</text>
+<rect x="298" y="240" width="120" height="8" fill="#ebe3d0"/><rect x="298" y="240" width="90" height="8" fill="#1f4a3a"/>
+<text x="438" y="232" fill="#5d625b" font-size="11">维护 9/10</text>
+<rect x="438" y="240" width="120" height="8" fill="#ebe3d0"/><rect x="438" y="240" width="108" height="8" fill="#1f4a3a"/>
+<text x="590" y="250" fill="#1d211e" font-size="26" font-weight="700" font-family="IBM Plex Mono,ui-monospace,monospace">64</text>
+<rect x="560" y="262" width="142" height="26" fill="none" stroke="#5d625b" stroke-width="2" transform="rotate(-3 631 275)"/>
+<text x="631" y="280" fill="#5d625b" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-3 631 275)">源码或文档可见</text>
+<text x="18" y="282" fill="#5d625b" font-size="11">★11992 · Apache-2.0</text>
+</svg>

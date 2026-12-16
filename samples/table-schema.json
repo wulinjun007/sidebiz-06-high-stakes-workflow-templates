@@ -1,0 +1,79 @@
+{
+ "fields": [
+  {
+   "name": "id",
+   "type": "string",
+   "constraints": {
+    "required": true,
+    "unique": true,
+    "pattern": "^[A-Z]{2}-\\d{2}$"
+   }
+  },
+  {
+   "name": "stage",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "item",
+   "type": "string",
+   "constraints": {
+    "required": true,
+    "minLength": 4
+   }
+  },
+  {
+   "name": "kind",
+   "type": "string",
+   "constraints": {
+    "required": true,
+    "enum": [
+     "合同",
+     "现场",
+     "验收",
+     "资金",
+     "风险",
+     "材料"
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "type": "string",
+   "constraints": {
+    "required": true,
+    "enum": [
+     "未开始",
+     "进行中",
+     "已完成",
+     "已退回"
+    ]
+   }
+  },
+  {
+   "name": "risk_cost_cny",
+   "type": "integer",
+   "constraints": {
+    "required": true,
+    "minimum": 0
+   }
+  },
+  {
+   "name": "evidence",
+   "type": "string"
+  },
+  {
+   "name": "due",
+   "type": "date"
+  },
+  {
+   "name": "why",
+   "type": "string"
+  }
+ ],
+ "primaryKey": [
+  "id"
+ ]
+}

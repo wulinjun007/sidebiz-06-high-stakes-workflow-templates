@@ -1,0 +1,233 @@
+{
+ "retrieved_at": "2026-12-17 03:45–03:50 (Asia/Shanghai)",
+ "queries": [
+  "lark openapi mcp",
+  "notion mcp server",
+  "feishu bitable",
+  "checklist template workflow",
+  "table schema validation",
+  "structured output llm validation",
+  "airtable alternative open source",
+  "multi agent workflow local llm",
+  "repo:<owner>/<name> 逐个核验",
+  "great_expectations"
+ ],
+ "scoring": "业务适配40% + 本地与远程协同30% + 运行追踪与恢复20% + 维护与许可10%；Stars 仅同分参考",
+ "scope": "能参与「原始条款/避坑清单 → 防呆字段结构 + 校验公式 + 异常预警 → 导出飞书多维表格/Notion/Excel 模板包」链路任一环节的开源项目：平台连接器、结构化输出校验、表格数据校验、工作流编排、本地/远程模型调度、Eval、开源多维表格。",
+ "excluded": [
+  {
+   "name": "microsoft/autogen",
+   "reason": "仓库已 archived（核验时 archived=true）"
+  },
+  {
+   "name": "exceljs/exceljs",
+   "reason": "默认分支最近提交 2024-01-12（5bed18b），维护分不达标；Excel 数据验证改用 openpyxl 文档方案"
+  }
+ ],
+ "raw": {
+  "larksuite/lark-openapi-mcp": {
+   "stars": 890,
+   "lic": "MIT",
+   "archived": false,
+   "desc": "飞书/Lark官方 OpenAPI MCP",
+   "lang": "TypeScript",
+   "sha": "2192035",
+   "date": "2025-08-14T05:37:37Z"
+  },
+  "makenotion/notion-mcp-server": {
+   "stars": 4750,
+   "lic": "MIT",
+   "archived": false,
+   "desc": "Official Notion MCP Server",
+   "lang": "TypeScript",
+   "sha": "a4c90f6",
+   "date": "2026-12-10T15:27:02Z"
+  },
+  "leemysw/feishu-docx": {
+   "stars": 280,
+   "lic": "MIT",
+   "archived": false,
+   "desc": "🚀 Feishu/Lark Docs、Sheet、Bitable <-> Markdown | AI Agent-friendly knowledge base exporter and writer with OAuth 2.0, CLI, TUI & Claude Skills support - 飞书文档 <写入/导出> Markdown | AI Agent 友好型导出-写入工具",
+   "lang": "Python",
+   "sha": "ce5a233",
+   "date": "2026-11-15T16:15:25Z"
+  },
+  "BlueSkyXN/XTF": {
+   "stars": 36,
+   "lic": "GPL-3.0",
+   "archived": false,
+   "desc": "本地表格（XLSX、CSV） to 飞书多维表格、飞书电子表格",
+   "lang": "Python",
+   "sha": "fc26633",
+   "date": "2026-09-11T09:32:54Z"
+  },
+  "567-labs/instructor": {
+   "stars": 14193,
+   "lic": "MIT",
+   "archived": false,
+   "desc": "structured outputs for llms ",
+   "lang": "Python",
+   "sha": "b01fff4",
+   "date": "2026-11-26T20:07:25Z"
+  },
+  "frictionlessdata/frictionless-py": {
+   "stars": 864,
+   "lic": "MIT",
+   "archived": false,
+   "desc": "Data management framework for Python that provides functionality to describe, extract, validate, and transform tabular data",
+   "lang": "Python",
+   "sha": "a89290d",
+   "date": "2026-11-24T11:54:14Z"
+  },
+  "great-expectations/great_expectations": {
+   "sha": "8af0e83",
+   "date": "2026-12-15T17:08:52Z",
+   "src": "api.github.com"
+  },
+  "n8n-io/n8n": {
+   "stars": 214352,
+   "lic": "NOASSERTION",
+   "archived": false,
+   "desc": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+   "lang": "TypeScript",
+   "sha": "646dca8",
+   "date": "2026-12-16T19:06:17Z"
+  },
+  "langgenius/dify": {
+   "stars": 163164,
+   "lic": "NOASSERTION",
+   "archived": false,
+   "desc": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+   "lang": "Python",
+   "sha": "0c286b8",
+   "date": "2026-12-16T12:24:24Z"
+  },
+  "langchain-ai/langgraph": {
+   "stars": 46399,
+   "lic": "MIT",
+   "archived": false,
+   "desc": "Build resilient agents.",
+   "lang": "Python",
+   "sha": "7e673f6",
+   "date": "2026-12-16T17:48:08Z"
+  },
+  "ollama/ollama": {
+   "stars": 190391,
+   "lic": "MIT",
+   "archived": false,
+   "desc": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+   "lang": "Go",
+   "sha": "2437e99",
+   "date": "2026-12-16T19:18:47Z"
+  },
+  "BerriAI/litellm": {
+   "stars": 65154,
+   "lic": "NOASSERTION",
+   "archived": false,
+   "desc": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+   "lang": "Python",
+   "sha": "4bcf717",
+   "date": "2026-12-16T19:43:23Z"
+  },
+  "promptfoo/promptfoo": {
+   "stars": 28507,
+   "lic": "MIT",
+   "archived": false,
+   "desc": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepSeek, and more. Simple declarative configs with command line and CI/CD integration.  Used by OpenAI and Anthropic.",
+   "lang": "TypeScript",
+   "sha": "deffcca",
+   "date": "2026-12-16T18:31:06Z",
+   "src": "api.github.com"
+  },
+  "nocodb/nocodb": {
+   "stars": 65747,
+   "lic": "NOASSERTION",
+   "archived": false,
+   "desc": "🔥 🔥 🔥 A Free & Self-hostable Airtable Alternative",
+   "lang": "TypeScript",
+   "sha": "df0c0d0",
+   "date": "2026-12-16T05:14:49Z",
+   "src": "api.github.com"
+  },
+  "teableio/teable": {
+   "stars": 22103,
+   "lic": "NOASSERTION",
+   "archived": false,
+   "desc": "✨ AI Spreadsheet for Business",
+   "lang": "TypeScript",
+   "sha": "2760a6c",
+   "date": "2026-12-16T10:32:21Z",
+   "src": "api.github.com"
+  },
+  "apitable/apitable": {
+   "stars": 15693,
+   "lic": "AGPL-3.0",
+   "archived": false,
+   "desc": "🚀🎉📚 APITable, an API-oriented low-code platform for building collaborative apps and better than all other Airtable open-source alternatives. ",
+   "lang": "TypeScript",
+   "sha": "c9255a7",
+   "date": "2026-09-06T10:40:22Z",
+   "src": "api.github.com"
+  },
+  "baserow/baserow": {
+   "stars": 6564,
+   "lic": "NOASSERTION",
+   "archived": false,
+   "desc": "Build databases, automations, apps & agents with AI — no code.  Open source platform available on cloud and self-hosted. GDPR, HIPAA, SOC 2 compliant. Best Airtable alternative.",
+   "lang": "Python",
+   "sha": "acc4439",
+   "date": "2026-12-16T16:20:54Z",
+   "src": "api.github.com"
+  },
+  "exceljs/exceljs": {
+   "stars": 15533,
+   "lic": "MIT",
+   "archived": false,
+   "desc": "Excel Workbook Manager",
+   "lang": "JavaScript",
+   "sha": "5bed18b",
+   "date": "2024-01-12T13:48:37Z",
+   "src": "api.github.com"
+  },
+  "temporalio/temporal": {
+   "stars": 25110,
+   "lic": "MIT",
+   "archived": false,
+   "desc": "Temporal service",
+   "lang": "Go",
+   "sha": "6ceffa1",
+   "date": "2026-12-16T05:02:08Z",
+   "src": "api.github.com"
+  },
+  "crewAIInc/crewAI": {
+   "stars": 61954,
+   "lic": "MIT",
+   "archived": false,
+   "desc": "Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.",
+   "lang": "Python",
+   "sha": "5b7c413",
+   "date": "2026-12-16T16:13:23Z",
+   "src": "api.github.com"
+  },
+  "pydantic/pydantic-ai": {
+   "stars": 21731,
+   "lic": "MIT",
+   "archived": false,
+   "desc": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end.",
+   "lang": "Python",
+   "sha": "93eb5ce",
+   "date": "2026-12-16T19:20:59Z",
+   "src": "api.github.com"
+  },
+  "microsoft/autogen": {
+   "stars": 62003,
+   "lic": "CC-BY-4.0",
+   "archived": true,
+   "desc": "A programming framework for agentic AI",
+   "lang": "Python",
+   "sha": "8390985",
+   "date": "2026-11-12T10:19:33Z",
+   "src": "api.github.com"
+  }
+ }
+}
