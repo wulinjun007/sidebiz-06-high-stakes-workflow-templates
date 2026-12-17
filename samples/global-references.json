@@ -1,0 +1,113 @@
+{
+ "retrieved_at": "2026-12-17",
+ "items": [
+  {
+   "id": "who",
+   "cat": "医疗",
+   "accent": "blue",
+   "year": "2009",
+   "title": "WHO 手术安全核查表",
+   "metric": "11.0% → 7.0%",
+   "metricLabel": "住院并发症发生率 · 8 家医院 7,688 例",
+   "points": [
+    "19 项，卡在 3 个时点：麻醉前、切皮前、离开手术室前。",
+    "死亡 1.5% → 0.8%，并发症 11.0% → 7.0%（前后对照，不是随机试验）。",
+    "有效的不只是清单，是三个时点把团队按了暂停键。"
+   ],
+   "mapping": "开工前 / 隐蔽前 / 付款前，各设一次「暂停核对」。",
+   "source": "Haynes et al., NEJM 2009 · PMID 19144931",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19144931/",
+   "url2": "https://www.who.int/teams/integrated-health-services/patient-safety/research/safe-surgery/tool-and-resources",
+   "url2Label": "WHO 工具页"
+  },
+  {
+   "id": "aviation",
+   "cat": "航空",
+   "accent": "orange",
+   "year": "1935",
+   "title": "飞行检查单",
+   "metric": "1935",
+   "metricLabel": "一次坠毁，让检查单成为航空标准",
+   "points": [
+    "1935-10-30，波音 Model 299 因未解锁升降舵 / 方向舵锁坠毁。",
+    "调查没有发现机械故障：飞机太复杂，一个人记不住所有步骤。",
+    "随后出现分阶段飞行检查单：起飞、巡航、降落前、降落后。"
+   ],
+   "mapping": "把「记得做」变成「照着念」；READ-DO 与 DO-CONFIRM 分开。",
+   "source": "Atul Gawande · The Checklist (The New Yorker, 2007)",
+   "url": "https://www.newyorker.com/magazine/2007/12/10/the-checklist"
+  },
+  {
+   "id": "fmea",
+   "cat": "工程",
+   "accent": "red",
+   "year": "1949",
+   "title": "FMEA 失效模式分析",
+   "metric": "RPN = S × O × D",
+   "metricLabel": "严重度 × 发生频度 × 探测难度",
+   "points": [
+    "1949 年美军 MIL-P-1629；1960 年代用于 Apollo 计划。",
+    "1970 年代进入汽车业；1993 年 AIAG 发布统一手册；2019 年 AIAG-VDA 用 Action Priority 替代 RPN。",
+    "RPN 只是启发式排序：严重度高必须单独处理，不能被总分掩盖。"
+   ],
+   "mapping": "risk_cost_cny 按失败代价排序；金额是示意估算，不冒充精算。",
+   "source": "AIAG FMEA / SAE J1739",
+   "url": "https://www.aiag.org/quality/automotive-core-tools/fmea",
+   "url2": "https://www.sae.org/standards/content/j1739_202101/",
+   "url2Label": "SAE J1739"
+  },
+  {
+   "id": "poka",
+   "cat": "制造",
+   "accent": "yellow",
+   "year": "1960s",
+   "title": "Poka-Yoke 防呆",
+   "metric": "错误做不出来",
+   "metricLabel": "不是提醒小心，是让错误动作无法完成",
+   "points": [
+    "新乡重夫在丰田体系内提出；最初叫 baka-yoke，后改为 poka-yoke。",
+    "1961 年山田电机：少放一个弹簧，托盘里就多一个，立刻看见。",
+    "两类：预防（做不出来）与检测（立刻发现）。"
+   ],
+   "mapping": "闸门未完成，下一阶段的状态就选不了。",
+   "source": "Lean Enterprise Institute · Poka-Yoke",
+   "url": "https://www.lean.org/lexicon-terms/poka-yoke/"
+  },
+  {
+   "id": "sre",
+   "cat": "软件",
+   "accent": "green",
+   "year": "SRE",
+   "title": "无责复盘 Postmortem",
+   "metric": "written record",
+   "metricLabel": "把事故写成可复用的组织记忆",
+   "points": [
+    "记录影响、时间线、根因、行动项；复盘对事不对人。",
+    "无责不等于无结果：行动项必须有负责人和截止日期。",
+    "每次翻车都应该变成新的检查项或回归测试用例。"
+   ],
+   "mapping": "买家每翻一次车，模板里就多一条已知漏项。",
+   "source": "Google SRE Book · Postmortem Culture",
+   "url": "https://sre.google/sre-book/postmortem-culture/"
+  },
+  {
+   "id": "cheese",
+   "cat": "系统安全",
+   "accent": "purple",
+   "year": "1990",
+   "title": "Swiss Cheese Model",
+   "metric": "多层防线",
+   "metricLabel": "事故不是单点失败，是多层漏洞对齐",
+   "points": [
+    "James Reason：主动失误 + 潜伏条件，穿透一层层防线。",
+    "只有当各层漏洞在同一时刻对齐，事故才发生。",
+    "不是追责某个人，而是把每一层的洞补上。"
+   ],
+   "mapping": "合同、现场、验收三层，各设一道闸门。",
+   "source": "Reason 2000 · BMJ 320:768–770 · PMID 10720363",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10720363/",
+   "url2": "https://doi.org/10.1136/bmj.320.7237.768",
+   "url2Label": "BMJ 原文"
+  }
+ ]
+}

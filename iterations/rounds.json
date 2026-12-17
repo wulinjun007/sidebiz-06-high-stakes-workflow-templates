@@ -38,5 +38,45 @@
   "change": "生成 ROUND_LOG.md；3 张图都加「示意图（AI 生成）」图注，并用 base64 JS 兜底，防止 Pages 上的 jpg 加载失败；末页统一写证据口径。",
   "check": "21 个 SVG 做 XML 解析、本地引用存在性、锚点、img alt 检查",
   "result": "SVG 解析失败 0；缺失引用 0（生成后）；悬空锚点 0；无 alt 的图片 0"
+ },
+ {
+  "r": 6,
+  "title": "苹果式叙事与信息架构",
+  "found": "旧站是 2.2 万像素高的研究报告：首屏没有产品动作，交互生成器排在第 5 节，10 个章节平铺，重点被长表格淹没。",
+  "change": "参考 appleslides.com 的深色舞台、圆角卡片和侧栏目录，重排为 10 个「幻灯片」：首屏直接给风险总额与检测器入口；生成器升为第 1 节；新增全球样本、7 天验证；深色页与两段浅色数据页交替。",
+  "check": "Playwright 1440×1000 与 390×844 截图；页面 scrollHeight / scrollWidth 检查",
+  "result": "单页 10 节；1440 宽无横向溢出（1440/1440）；首屏含主标题、两枚 CTA、3 个数据卡与 1 张图卡"
+ },
+ {
+  "r": 7,
+  "title": "图像化与速读",
+  "found": "旧版表格多、视觉锚点少：全球案例与 50 个设计参考都缺位；仓库结构图与文字重复且对比弱。",
+  "change": "检测器做成浅色 app 窗口（清单 + 风险大数 + 圆环 + 风险构成条 + 先补 3 项 + CSV + 三平台字段表）；三分支改为可播放 SVG；20 个仓库各有一张深色四段结构图；新增 WHO / 航空 / FMEA / Poka-Yoke / SRE / Swiss Cheese 6 张带原创示意图的样本卡；新增 7 天判定尺与价格条形图。",
+  "check": "逐节截图（1440 与 390）；检查每节是否有一个结论型数字或图形；所有 AI 示意图保留「示意图（AI 生成）」图注",
+  "result": "9 个内容节均有图形/图表锚点；长文与逐项细节收进 details；6 个全球样本均配自绘示意与来源链接"
+ },
+ {
+  "r": 8,
+  "title": "交互与动效细节",
+  "found": "旧生成器每次勾选都重建整个列表，键盘焦点丢失；分段标签用下划线，无滑动指示；仓库无筛选；动效只用宽度过渡，没有 reduced-motion 的 JS 分支。",
+  "change": "勾选改为原位更新，焦点留在原 checkbox；分段控件用 transform 滑动指示；风险数字用 rAF 滚动 420ms；SVG 边用 pathLength=1 + stroke-dashoffset 绘制；逐步播放 680ms/步、可停止；新增仓库筛选、复制指令、键盘左右键切换 tab；全站仅动 transform / opacity / stroke-dashoffset，prefers-reduced-motion 直接到终态。",
+  "check": "Playwright 交互测试：勾选 / 重置 / 切场景 / 三平台 / 下载 CSV / 三分支 / 逐步播放 / 筛选 / 复制 / 备忘 tab / 滚动高亮 / 减弱动效",
+  "result": "全部通过；勾选后 activeElement 仍在 checkbox；减弱动效下风险即时更新、分支直接显示全路径；无 console / pageerror / 资源失败"
+ },
+ {
+  "r": 9,
+  "title": "50 个设计参考与去 AI 味",
+  "found": "「高级感」不能靠紫蓝渐变、发光或堆图标；旧版缺可核验的设计依据，也没有说明参考了什么。",
+  "change": "用 GitHub GraphQL 扫描 50 个高星设计规范/组件/动效/数据项目，落在 samples/design-references.json；只留 6 条可执行规则；改用系统字体、深色中性底 + Apple 系统色；去掉渐变球、发光、自动轮播；文案改为短句 + 具体数字，补齐 RPN 被 AP 替代、WHO 为前后对照等限定。",
+  "check": "正则审计 styles.css 与 index.html；检查内外部链接 / 锚点；对关键前景/背景色做 WCAG 对比度计算",
+  "result": "transition: all 声明 0 条；紫蓝渐变 0 处；外链字体 0 个；自动轮播 0 个；50 个参考项目可展开核对"
+ },
+ {
+  "r": 10,
+  "title": "移动端、触控与资源完整性",
+  "found": "390px 旧版首屏数字卡被压成三列；横向可滚动区域缺提示；多个按钮高度低于 44px。",
+  "change": "移动端改用顶部品牌条 + 横向章节胶囊；首屏 CTA 全宽；检测器单列；三分支 SVG 保留横向滑动并加提示；移动端 tab / 筛选 / 复制 / 导航按钮统一放大到 ≥40–44px；图卡与字段表在容器内滚动。",
+  "check": "Playwright 390×844 全节截图、scrollWidth / clientWidth、按钮高度与横向溢出检查；本地引用存在性、SVG XML 解析、img alt、空链接检查",
+  "result": "390 宽下 scrollWidth=clientWidth=390；无 JS 错误；img 无 alt 0；空链接 0；按钮无可访问名称 0；50 个参考项与 20 张仓库图全部加载"
  }
 ]

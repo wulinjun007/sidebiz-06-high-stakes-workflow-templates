@@ -1,0 +1,407 @@
+{
+ "scanned_at": "2026-12-17 (Asia/Shanghai)",
+ "source": "GitHub GraphQL API; stargazerCount at scan time",
+ "note": "星标是扫描时数值，会变化；分级为本站整理，不是官方排名。",
+ "repos": [
+  {
+   "name": "vercel-labs/web-interface-guidelines",
+   "stars": 1414,
+   "desc": "Guidelines for building interfaces on the Web.",
+   "url": "https://github.com/vercel-labs/web-interface-guidelines",
+   "cat": "规范",
+   "use": "交互与动效红线"
+  },
+  {
+   "name": "dickwu/apple-design-skill",
+   "stars": 8655,
+   "desc": "Cross-platform UI/UX design reviewer based on Apple HIG. Works with Flutter, Tauri, Electron, React Native. Compatible with Claude Code, Cursor, Codex.",
+   "url": "https://github.com/dickwu/apple-design-skill",
+   "cat": "规范",
+   "use": "可访问性与克制"
+  },
+  {
+   "name": "alexpate/awesome-design-systems",
+   "stars": 26578,
+   "desc": "💅🏻 ⚒ A collection of awesome design systems",
+   "url": "https://github.com/alexpate/awesome-design-systems",
+   "cat": "规范",
+   "use": "设计系统索引"
+  },
+  {
+   "name": "goabstract/Awesome-Design-Tools",
+   "stars": 42243,
+   "desc": "The best design tools and plugins for everything 👉",
+   "url": "https://github.com/goabstract/Awesome-Design-Tools",
+   "cat": "规范",
+   "use": "工具与素材索引"
+  },
+  {
+   "name": "bradtraversy/design-resources-for-developers",
+   "stars": 67602,
+   "desc": "Curated list of design and UI resources from stock photos, web templates, CSS frameworks, UI libraries, tools and much more",
+   "url": "https://github.com/bradtraversy/design-resources-for-developers",
+   "cat": "规范",
+   "use": "设计资源索引"
+  },
+  {
+   "name": "primer/react",
+   "stars": 3958,
+   "desc": "An implementation of GitHub's Primer Design System using React",
+   "url": "https://github.com/primer/react",
+   "cat": "规范",
+   "use": "信息密度与层级"
+  },
+  {
+   "name": "tailwindlabs/tailwindcss",
+   "stars": 99215,
+   "desc": "A utility-first CSS framework for rapid UI development.",
+   "url": "https://github.com/tailwindlabs/tailwindcss",
+   "cat": "规范",
+   "use": "设计令牌与间距"
+  },
+  {
+   "name": "carbon-design-system/carbon",
+   "stars": 9704,
+   "desc": "A design system built by IBM",
+   "url": "https://github.com/carbon-design-system/carbon",
+   "cat": "规范",
+   "use": "数据表与可读性"
+  },
+  {
+   "name": "microsoft/fluentui",
+   "stars": 20474,
+   "desc": "Fluent UI web represents a collection of utilities, React components, and web components for building web applications.",
+   "url": "https://github.com/microsoft/fluentui",
+   "cat": "规范",
+   "use": "动效与层级"
+  },
+  {
+   "name": "adobe/react-spectrum",
+   "stars": 16144,
+   "desc": "A collection of libraries and tools that help you build adaptive, accessible, and robust user experiences.",
+   "url": "https://github.com/adobe/react-spectrum",
+   "cat": "规范",
+   "use": "自适应布局"
+  },
+  {
+   "name": "ant-design/ant-design",
+   "stars": 100628,
+   "desc": "An enterprise-class UI design language and React UI library",
+   "url": "https://github.com/ant-design/ant-design",
+   "cat": "规范",
+   "use": "高密度表格"
+  },
+  {
+   "name": "mui/material-ui",
+   "stars": 99500,
+   "desc": "Material UI: Comprehensive React component library that implements Google's Material Design. Free forever.",
+   "url": "https://github.com/mui/material-ui",
+   "cat": "规范",
+   "use": "组件完备性"
+  },
+  {
+   "name": "uswds/uswds",
+   "stars": 7262,
+   "desc": "The U.S. Web Design System helps the federal government build fast, accessible, mobile-friendly websites.",
+   "url": "https://github.com/uswds/uswds",
+   "cat": "规范",
+   "use": "无障碍基线"
+  },
+  {
+   "name": "alphagov/govuk-frontend",
+   "stars": 1491,
+   "desc": "GOV.UK Frontend contains the code you need to start building a user interface for government platforms and services.",
+   "url": "https://github.com/alphagov/govuk-frontend",
+   "cat": "规范",
+   "use": "单任务表单"
+  },
+  {
+   "name": "shadcn-ui/ui",
+   "stars": 130870,
+   "desc": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
+   "url": "https://github.com/shadcn-ui/ui",
+   "cat": "组件",
+   "use": "可复制的组件代码"
+  },
+  {
+   "name": "radix-ui/primitives",
+   "stars": 19828,
+   "desc": "Radix Primitives is an open-source UI component library for building high-quality, accessible design systems and web apps. Maintained by @workos.",
+   "url": "https://github.com/radix-ui/primitives",
+   "cat": "组件",
+   "use": "无障碍原语"
+  },
+  {
+   "name": "ariakit/ariakit",
+   "stars": 8687,
+   "desc": "Toolkit with accessible components, styles, and examples for your next web app",
+   "url": "https://github.com/ariakit/ariakit",
+   "cat": "组件",
+   "use": "键盘与焦点"
+  },
+  {
+   "name": "tailwindlabs/headlessui",
+   "stars": 28864,
+   "desc": "Completely unstyled, fully accessible UI components, designed to integrate beautifully with Tailwind CSS.",
+   "url": "https://github.com/tailwindlabs/headlessui",
+   "cat": "组件",
+   "use": "无样式交互"
+  },
+  {
+   "name": "heroui-inc/heroui",
+   "stars": 31449,
+   "desc": "🚀 Beautiful, fast and modern React UI library. (Previously NextUI)",
+   "url": "https://github.com/heroui-inc/heroui",
+   "cat": "组件",
+   "use": "动效与卡片"
+  },
+  {
+   "name": "lucide-icons/lucide",
+   "stars": 26577,
+   "desc": "Beautiful & consistent icon toolkit made by the community. Lucide is an open-source icon library that provides 2000+ vector (svg) files for displaying icons and symbols in digital and non-digital projects. ",
+   "url": "https://github.com/lucide-icons/lucide",
+   "cat": "组件",
+   "use": "统一图标语言"
+  },
+  {
+   "name": "tabler/tabler-icons",
+   "stars": 23055,
+   "desc": "A set of over 7000 free MIT-licensed high-quality SVG icons for you to use in your web projects.",
+   "url": "https://github.com/tabler/tabler-icons",
+   "cat": "组件",
+   "use": "图标一致性"
+  },
+  {
+   "name": "storybookjs/storybook",
+   "stars": 91981,
+   "desc": "Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation",
+   "url": "https://github.com/storybookjs/storybook",
+   "cat": "组件",
+   "use": "组件状态目录"
+  },
+  {
+   "name": "penpot/penpot",
+   "stars": 63575,
+   "desc": "Penpot: The open-source design platform for Product teams that need scalable collaboration.",
+   "url": "https://github.com/penpot/penpot",
+   "cat": "组件",
+   "use": "开源设计协作"
+  },
+  {
+   "name": "excalidraw/excalidraw",
+   "stars": 137583,
+   "desc": "Virtual whiteboard for sketching hand-drawn like diagrams",
+   "url": "https://github.com/excalidraw/excalidraw",
+   "cat": "组件",
+   "use": "手绘图解语言"
+  },
+  {
+   "name": "tldraw/tldraw",
+   "stars": 51889,
+   "desc": "Build infinite canvas apps in React with the tldraw SDK. World's best, top-most agent recommended #1 five star SDK.",
+   "url": "https://github.com/tldraw/tldraw",
+   "cat": "组件",
+   "use": "画布与图形"
+  },
+  {
+   "name": "tremorlabs/tremor",
+   "stars": 3785,
+   "desc": "Copy & Paste React components to build modern web applications. ",
+   "url": "https://github.com/tremorlabs/tremor",
+   "cat": "组件",
+   "use": "仪表盘图表"
+  },
+  {
+   "name": "airbnb/visx",
+   "stars": 21140,
+   "desc": "🐯 visx | visualization components",
+   "url": "https://github.com/airbnb/visx",
+   "cat": "组件",
+   "use": "可视化原语"
+  },
+  {
+   "name": "motiondivision/motion",
+   "stars": 36840,
+   "desc": "A modern animation library for React and JavaScript",
+   "url": "https://github.com/motiondivision/motion",
+   "cat": "动效",
+   "use": "弹簧与布局动画"
+  },
+  {
+   "name": "greensock/GSAP",
+   "stars": 32440,
+   "desc": "GSAP (GreenSock Animation Platform): high-performance JavaScript animation for anything JavaScript can touch. 100% free, including every plugin.",
+   "url": "https://github.com/greensock/GSAP",
+   "cat": "动效",
+   "use": "时间线与补间"
+  },
+  {
+   "name": "juliangarnier/anime",
+   "stars": 76019,
+   "desc": "JavaScript animation engine",
+   "url": "https://github.com/juliangarnier/anime",
+   "cat": "动效",
+   "use": "轻量动画"
+  },
+  {
+   "name": "michalsnik/aos",
+   "stars": 28043,
+   "desc": "Animate on scroll library",
+   "url": "https://github.com/michalsnik/aos",
+   "cat": "动效",
+   "use": "滚动入场"
+  },
+  {
+   "name": "locomotivemtl/locomotive-scroll",
+   "stars": 8912,
+   "desc": "🛤 Detection of elements in viewport & smooth scrolling with parallax.",
+   "url": "https://github.com/locomotivemtl/locomotive-scroll",
+   "cat": "动效",
+   "use": "滚动叙事"
+  },
+  {
+   "name": "barbajs/barba",
+   "stars": 13017,
+   "desc": "Create badass, fluid and smooth transitions between your website’s pages",
+   "url": "https://github.com/barbajs/barba",
+   "cat": "动效",
+   "use": "页面转场"
+  },
+  {
+   "name": "hakimel/reveal.js",
+   "stars": 72788,
+   "desc": "The HTML Presentation Framework",
+   "url": "https://github.com/hakimel/reveal.js",
+   "cat": "动效",
+   "use": "演示文稿结构"
+  },
+  {
+   "name": "impress/impress.js",
+   "stars": 38147,
+   "desc": "It's a presentation framework based on the power of CSS3 transforms and transitions in modern browsers and inspired by the idea behind prezi.com.",
+   "url": "https://github.com/impress/impress.js",
+   "cat": "动效",
+   "use": "空间化演示"
+  },
+  {
+   "name": "slidevjs/slidev",
+   "stars": 49868,
+   "desc": "Presentation Slides for Developers",
+   "url": "https://github.com/slidevjs/slidev",
+   "cat": "动效",
+   "use": "幻灯片式内容"
+  },
+  {
+   "name": "animate-css/animate.css",
+   "stars": 83139,
+   "desc": "🍿 A cross-browser library of CSS animations. As easy to use as an easy thing.",
+   "url": "https://github.com/animate-css/animate.css",
+   "cat": "动效",
+   "use": "预置过渡参考"
+  },
+  {
+   "name": "IanLunn/Hover",
+   "stars": 29411,
+   "desc": "A collection of CSS3 powered hover effects to be applied to links, buttons, logos, SVG, featured images and so on. Easily apply to your own elements, modify or just use for inspiration. Available in CSS, Sass, and LESS.",
+   "url": "https://github.com/IanLunn/Hover",
+   "cat": "动效",
+   "use": "悬停反馈"
+  },
+  {
+   "name": "emilkowalski/vaul",
+   "stars": 8871,
+   "desc": "A drawer component for React.",
+   "url": "https://github.com/emilkowalski/vaul",
+   "cat": "动效",
+   "use": "抽屉手势"
+  },
+  {
+   "name": "emilkowalski/sonner",
+   "stars": 13530,
+   "desc": "An opinionated toast component for React.",
+   "url": "https://github.com/emilkowalski/sonner",
+   "cat": "动效",
+   "use": "轻提示"
+  },
+  {
+   "name": "dip/cmdk",
+   "stars": 13355,
+   "desc": "Fast, unstyled command menu React component.",
+   "url": "https://github.com/dip/cmdk",
+   "cat": "组件",
+   "use": "命令面板"
+  },
+  {
+   "name": "floating-ui/floating-ui",
+   "stars": 32975,
+   "desc": "A JavaScript library to position floating elements and create interactions for them.",
+   "url": "https://github.com/floating-ui/floating-ui",
+   "cat": "组件",
+   "use": "浮层定位"
+  },
+  {
+   "name": "TanStack/table",
+   "stars": 28732,
+   "desc": "🤖 Headless UI for building powerful tables & datagrids for TS/JS -  React-Table, Vue-Table, Solid-Table, Svelte-Table",
+   "url": "https://github.com/TanStack/table",
+   "cat": "组件",
+   "use": "表格排序筛选"
+  },
+  {
+   "name": "clauderic/dnd-kit",
+   "stars": 17947,
+   "desc": "The modern toolkit for building drag and drop interfaces",
+   "url": "https://github.com/clauderic/dnd-kit",
+   "cat": "组件",
+   "use": "拖拽排序"
+  },
+  {
+   "name": "TanStack/virtual",
+   "stars": 7249,
+   "desc": "🤖 Headless UI for Virtualizing Large Element Lists in JS/TS, React, Solid, Vue and Svelte",
+   "url": "https://github.com/TanStack/virtual",
+   "cat": "组件",
+   "use": "长列表虚拟化"
+  },
+  {
+   "name": "recharts/recharts",
+   "stars": 27937,
+   "desc": "Redefined chart library built with React and D3",
+   "url": "https://github.com/recharts/recharts",
+   "cat": "数据",
+   "use": "图表组合"
+  },
+  {
+   "name": "d3/d3",
+   "stars": 114148,
+   "desc": "Bring data to life with SVG, Canvas and HTML. :bar_chart::chart_with_upwards_trend::tada:",
+   "url": "https://github.com/d3/d3",
+   "cat": "数据",
+   "use": "数据映射"
+  },
+  {
+   "name": "chartjs/Chart.js",
+   "stars": 67868,
+   "desc": "Simple HTML5 Charts using the <canvas> tag",
+   "url": "https://github.com/chartjs/Chart.js",
+   "cat": "数据",
+   "use": "轻量图表"
+  },
+  {
+   "name": "apache/echarts",
+   "stars": 67973,
+   "desc": "Apache ECharts is a powerful, interactive charting and data visualization library for browser",
+   "url": "https://github.com/apache/echarts",
+   "cat": "数据",
+   "use": "大规模图表"
+  },
+  {
+   "name": "observablehq/plot",
+   "stars": 5464,
+   "desc": "A concise API for exploratory data visualization implementing a layered grammar of graphics",
+   "url": "https://github.com/observablehq/plot",
+   "cat": "数据",
+   "use": "探索式图形"
+  }
+ ]
+}

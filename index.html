@@ -1,254 +1,1295 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>06 · 高试错成本「可照抄」流程表 — 防呆结构研究</title>
-<meta name="description" content="装修/婚礼/上线/签证等高试错场景的防呆流程表：漏项风险检测器、20 个 GitHub 项目核验、7 天验证方案。">
-<link rel="stylesheet" href="styles.css"></head><body>
-<section id="top" class="hero"><div class="hero-txt"><p class="kicker">SIDEBIZ · 06 · 高试错成本流程表</p>
-<h1>漏做的那一步，<br>才是最贵的那一步。</h1>
-<p>装修、婚礼、跨部门上线、签证——做错一次要付几千到几万元。这里研究：怎样把一张「可照抄」的流程表做成<b>漏项无法被忽略</b>的结构，再用 7 天低成本验证它能不能卖。</p>
-<ul class="facts"><li><b>3</b><span>个直接成交样本<br>39.9–79 元</span></li><li><b>20</b><span>个 GitHub 项目<br>逐个核验 commit</span></li><li><b>29</b><span>行模板<br>通过 schema 校验</span></li></ul>
-<nav class="toc"><a href="#gen">05 生成器</a><a href="#brief">01 需求</a><a href="#salary">02 年薪</a><a href="#github">03 GitHub</a><a href="#principles">04 七问</a><a href="#scale">06 百倍</a><a href="#risks">07 风险</a><a href="#models">08 模型</a><a href="#rounds">09 迭代</a><a href="#verify">10 验证</a></nav></div>
-<figure class="hero-img"><img data-img="hero" alt="象牙白审计账本，墨绿表头，朱砂红警示印章" width="1280" height="720"><figcaption>示意图（AI 生成）</figcaption></figure></section><section id="gen"><header class="sh"><span class="no">05</span><div><h2>防呆流程表生成器 · 漏项风险检测</h2><p class="lead">选场景，勾掉已完成的项。红色总额是还没完成的项可能造成的损失（示意估算），下方同步生成多维表格字段结构，可直接下载 CSV。</p></div></header>
-<div class="gen"><div class="tabs" id="sceneTabs"></div>
-<div class="gen-grid"><div><ul class="checks" id="checks"></ul></div>
-<aside class="meter"><div class="lbl">遗漏风险成本（示意）</div><div class="big" id="riskSum">¥0</div><div class="lbl" id="doneTxt"></div>
-<div class="stack" id="stack"></div><div class="legend" id="legend"></div>
-<div class="lbl" style="margin-top:14px">最该先补的 3 项</div><ol id="top3" class="top3"></ol>
-<button id="dl" class="btn">下载此场景 CSV</button></aside></div>
-<div class="plat"><div class="tabs" id="platTabs"><button data-p="feishu_bitable" class="on">飞书多维表格</button><button data-p="notion">Notion</button><button data-p="excel">Excel</button></div><div class="tw"><table class="ledger" id="fieldTable"></table></div></div></div></section><section id="brief"><header class="sh"><span class="no">01</span><div><h2>深度重写需求</h2><p class="lead">先回答专家四问，再把原始需求改写成能被检验的版本。</p></div></header><h3>① 顶尖专家会做、但你没要求的事</h3>
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最贵的那一步 · 高试错成本防呆流程表 — SIDEBIZ 06</title>
+<meta name="description" content="装修、婚礼、跨部门上线、签证的防呆流程表：交互漏项检测器、20 个 GitHub 项目核验、全球防呆样本、7 天验证方案。">
+<meta name="theme-color" content="#08080a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="最贵的那一步 · 高试错成本防呆流程表">
+<meta property="og:description" content="装修、婚礼、跨部门上线、签证的防漏检查表：交互漏项检测器、20 个 GitHub 项目核验、全球防呆样本、7 天验证。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wulinjun007.github.io/sidebiz-06-high-stakes-workflow-templates/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Cpath d='M18 33l9 9 19-21' fill='none' stroke='%23f5f5f7' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<div class="progress" aria-hidden="true"><i id="readbar"></i></div>
+<aside class="rail" aria-label="页面目录">
+  <a class="brand" href="#top" aria-label="最贵的那一步，回到顶部">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="brand-txt"><b>最贵的那一步</b><small>SIDEBIZ · 06</small></span>
+  </a>
+  <nav class="rail-nav" aria-label="章节导航"><a href="#top" data-spy="top"><span>00</span>总览</a><a href="#detector" data-spy="detector"><span>01</span>漏项检测器</a><a href="#workflow" data-spy="workflow"><span>02</span>防呆流程</a><a href="#repos" data-spy="repos"><span>03</span>GitHub 20</a><a href="#world" data-spy="world"><span>04</span>全球样本</a><a href="#validate" data-spy="validate"><span>05</span>7 天验证</a><a href="#why" data-spy="why"><span>06</span>为什么值钱</a><a href="#scale" data-spy="scale"><span>07</span>百倍杠杆</a><a href="#notes" data-spy="notes"><span>08</span>操盘备忘</a><a href="#evidence" data-spy="evidence"><span>09</span>证据与设计</a></nav>
+  <div class="rail-foot">
+    <div class="rail-stat"><span>SCHEMA 校验</span><b>29 / 29</b><i>0 错误</i></div>
+    <div class="rail-links">
+      <a href="https://github.com/wulinjun007/sidebiz-06-high-stakes-workflow-templates" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+      <a href="report.md">完整报告 ↗</a>
+    </div>
+  </div>
+</aside>
+<header class="mbar">
+  <div class="mbar-top">
+    <a class="brand" href="#top" aria-label="最贵的那一步，回到顶部">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="brand-txt"><b>最贵的那一步</b><small>SIDEBIZ · 06</small></span>
+    </a>
+    <a class="mbar-github" href="https://github.com/wulinjun007/sidebiz-06-high-stakes-workflow-templates" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+  <nav class="mnav" aria-label="移动端章节导航"><a href="#detector" data-spy="detector"><span>01</span>漏项检测器</a><a href="#workflow" data-spy="workflow"><span>02</span>防呆流程</a><a href="#repos" data-spy="repos"><span>03</span>GitHub 20</a><a href="#world" data-spy="world"><span>04</span>全球样本</a><a href="#validate" data-spy="validate"><span>05</span>7 天验证</a><a href="#why" data-spy="why"><span>06</span>为什么值钱</a><a href="#scale" data-spy="scale"><span>07</span>百倍杠杆</a><a href="#notes" data-spy="notes"><span>08</span>操盘备忘</a><a href="#evidence" data-spy="evidence"><span>09</span>证据与设计</a></nav>
+</header><main id="main">
+<section id="top" class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow light"><span class="dot"></span>SIDEBIZ 06 · 高试错流程表</p>
+        <h1>漏做的那一步，<br><em>才是最贵的那一步。</em></h1>
+        <p class="hero-lead">装修、婚礼、跨部门上线、签证。做错一次，损失几千到几万元。我们把「别漏」做成一张会拦人的表：按失败代价排序，用证据和闸门兜底。</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#detector">现在查一遍漏项 <span aria-hidden="true">↓</span></a>
+          <a class="btn ghost" href="#repos">看 20 个 GitHub 项目</a>
+        </div>
+        <p class="hero-fine">4 个场景 · 29 行模板 · 20 个开源项目逐个核验 commit · 不编造成交与实测</p>
+      </div>
+      <figure class="hero-photo reveal">
+        <img data-img="hero" alt="象牙白审计账本、墨绿表头检查表与朱砂印章（AI 生成示意图）" width="1280" height="720">
+        <div class="hero-photo-shade" aria-hidden="true"></div>
+        <figcaption>
+          <span class="photo-pill">一张会拦人的表</span>
+          <b>最贵的一步，<br>通常不在时间表里。</b>
+          <small>示意图（AI 生成）</small>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="hero-tiles">
+      <article class="h-tile risk reveal">
+        <div class="tile-top"><span class="lbl">装修开工 · 8 项未完成</span><span class="tag-soft red">示意估算</span></div>
+        <b class="tile-big">¥72,500</b>
+        <div class="h-stack" aria-hidden="true"><i style="width:27.6%;background:#ff453a"></i><i style="width:37.2%;background:#00a6a6"></i><i style="width:24.8%;background:#0071e3"></i><i style="width:10.4%;background:#34c759"></i></div>
+        <p>资金 20,000 · 验收 27,000 · 合同 18,000 · 现场 7,500</p>
+      </article>
+      <article class="h-tile flow reveal">
+        <div class="tile-top"><span class="lbl">人工退回 · 实测</span><span class="tag-soft green">仅 C2 重跑</span></div>
+        <div class="c2-row" aria-hidden="true"><span class="c2 ok">C1 ✓</span><span class="c2 run">C2 ↻</span><span class="c2 ok">C3 ✓</span></div>
+        <p>Checkpointer 每步存档，退回哪段只重跑哪段，其余字段原样保留。</p>
+      </article>
+      <article class="h-tile proof reveal">
+        <div class="tile-top"><span class="lbl">frictionless 校验</span><span class="tag-soft blue">实测通过</span></div>
+        <b class="tile-big small">29<span>/29 行</span></b>
+        <p>4 个场景模板 0 错误；坏样例被抓出 6 处错误、4 种类型。</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="detector" class="sec">
+  <div class="wrap">
+    <header class="shead reveal"><p class="eyebrow"><span class="num">01</span>漏项检测器</p><div class="shead-row"><h2>勾掉做过的，<br>剩下的就是风险。</h2><p class="lead">选一个场景，勾选已经完成的事项。红色数字实时告诉你：还没做的事，可能让你付出多少。金额是示意估算，不是理赔或市场数据。</p></div></header>
+    <div class="app reveal" id="detectorApp">
+      <div class="app-bar">
+        <div class="app-id">
+          <span class="app-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>防呆流程表</b><span>首发场景 · v1.0</span></div>
+        </div>
+        <div class="seg scene-seg" id="sceneTabs" role="tablist" aria-label="选择场景"><span class="seg-ind" aria-hidden="true"></span></div>
+        <button class="ghost-btn light" id="resetBtn" type="button">重置勾选</button>
+      </div>
+      <div class="app-grid">
+        <div class="checks-pane">
+          <div class="pane-head"><span>检查项</span><span>漏了会怎样 · 示意成本</span></div>
+          <ul class="checks" id="checks"></ul>
+          <p class="app-hint">勾选「已完成」。没有证据的已完成，按未完成算。</p>
+        </div>
+        <aside class="meter" aria-label="风险汇总">
+          <div class="meter-top"><span class="lbl">遗漏风险成本</span><span class="tag-soft">示意估算</span></div>
+          <div class="big" id="riskSum">¥0</div>
+          <div class="meter-sub">
+            <div class="ring" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fg" id="ringFg" cx="32" cy="32" r="26"/></svg>
+              <span id="ringPct">0%</span>
+            </div>
+            <div><b id="doneTxt">已完成 0 / 8 项</b><p>已化解风险成本 <span id="resolvedTxt">0%</span></p></div>
+            <span class="sr-only" id="riskLive" aria-live="polite" aria-atomic="true"></span>
+          </div>
+          <div class="stack" id="stack" aria-hidden="true"></div>
+          <div class="legend" id="legend"></div>
+          <div class="top3-wrap">
+            <div class="lbl">最该先补的 3 项</div>
+            <ol class="top3" id="top3"></ol>
+          </div>
+          <button class="btn primary wide" id="dl" type="button">下载此场景 CSV <span aria-hidden="true">↓</span></button>
+          <p class="fine">金额用于排序与演示，是示意估算；不同场景的合计只在本场景内比较。</p>
+        </aside>
+      </div>
+      <div class="app-schema">
+        <div class="schema-bar">
+          <div><span class="lbl">同一份字段定义</span><b>9 个字段，一套规则，三端导出</b></div>
+          <div class="seg" id="platTabs" role="tablist" aria-label="选择导出平台">
+            <span class="seg-ind" aria-hidden="true"></span>
+            <button type="button" role="tab" data-p="feishu_bitable" class="on" aria-selected="true">飞书多维表格</button>
+            <button type="button" role="tab" data-p="notion" aria-selected="false">Notion</button>
+            <button type="button" role="tab" data-p="excel" aria-selected="false">Excel</button>
+          </div>
+        </div>
+        <div class="tw"><table class="schema-table"><thead><tr><th>#</th><th>字段</th><th>类型 / 公式</th></tr></thead><tbody id="fieldTbody"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="workflow" class="sec">
+  <div class="wrap">
+    <header class="shead reveal"><p class="eyebrow"><span class="num">02</span>防呆流程</p><div class="shead-row"><h2>不是提醒。<br>是拦得住。</h2><p class="lead">普通表格做到「提醒你」。防呆结构做到「没做完就过不去」：字段约束、证据字段、人工闸门，三层都在流程里。</p></div></header>
+    <div class="wf-grid">
+      <div class="wf-card reveal">
+        <div class="wf-head">
+          <div><span class="lbl">LANGGRAPH 实测链路</span><h3>三种走法，一条流程</h3></div>
+          <div class="seg" id="branchTabs" role="tablist" aria-label="选择执行分支">
+            <span class="seg-ind" aria-hidden="true"></span>
+            <button type="button" role="tab" data-b="n" class="on" aria-selected="true">正常执行</button>
+            <button type="button" role="tab" data-b="t" aria-selected="false">模型超时</button>
+            <button type="button" role="tab" data-b="r" aria-selected="false">人工退回</button>
+          </div>
+        </div>
+        <div class="svgwrap" tabindex="0" role="group" aria-label="防呆流程三分支图，可横向滚动查看"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 360" role="img" aria-label="防呆流程三分支总图：正常执行、模型超时、人工退回" class="branch-svg" data-scenario="n"><defs><marker id="arrow-idle" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5a5a5e"/></marker><marker id="arrow-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0a84ff"/></marker><marker id="arrow-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#ff9f0a"/></marker><marker id="arrow-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#bf5af2"/></marker></defs><path class="edge" data-a="in" data-b="parse" d="M136 182 H164" pathLength="1" marker-end="url(#arrow-idle)"/><path class="edge" data-a="parse" data-b="gen" d="M276 182 H304" pathLength="1" marker-end="url(#arrow-idle)"/><path class="edge" data-a="gen" data-b="val" d="M416 182 H470" pathLength="1" marker-end="url(#arrow-idle)"/><path class="edge" data-a="val" data-b="gate" d="M610 182 H650" pathLength="1" marker-end="url(#arrow-idle)"/><path class="edge" data-a="gate" data-b="out" d="M768 182 H818" pathLength="1" marker-end="url(#arrow-idle)"/><path class="edge" data-a="gen" data-b="local" d="M360 156 C360 102 478 124 478 66" pathLength="1" marker-end="url(#arrow-idle)"/><path class="edge" data-a="local" data-b="val" d="M540 90 V156" pathLength="1" marker-end="url(#arrow-idle)"/><path class="edge" data-a="gate" data-b="regen" d="M709 208 C709 252 690 290 660 290" pathLength="1" marker-end="url(#arrow-idle)"/><path class="edge" data-a="regen" data-b="val" d="M590 266 V208" pathLength="1" marker-end="url(#arrow-idle)"/><g class="nd" data-n="in" transform="translate(24,156)"><rect width="112" height="52" rx="16"/><text class="t1" x="56.0" y="23" text-anchor="middle">原始条款</text><text class="t2" x="56.0" y="39" text-anchor="middle">合同 / 翻车记录</text></g><g class="nd" data-n="parse" transform="translate(164,156)"><rect width="112" height="52" rx="16"/><text class="t1" x="56.0" y="23" text-anchor="middle">parse</text><text class="t2" x="56.0" y="39" text-anchor="middle">条款解析</text></g><g class="nd" data-n="gen" transform="translate(304,156)"><rect width="112" height="52" rx="16"/><text class="t1" x="56.0" y="23" text-anchor="middle">gen</text><text class="t2" x="56.0" y="39" text-anchor="middle">生成字段</text></g><g class="nd" data-n="val" transform="translate(470,156)"><rect width="140" height="52" rx="16"/><text class="t1" x="70.0" y="23" text-anchor="middle">validate</text><text class="t2" x="70.0" y="39" text-anchor="middle">Table Schema</text></g><g class="nd" data-n="gate" transform="translate(650,156)"><rect width="118" height="52" rx="16"/><text class="t1" x="59.0" y="23" text-anchor="middle">人工闸门</text><text class="t2" x="59.0" y="39" text-anchor="middle">interrupt</text></g><g class="nd" data-n="out" transform="translate(818,156)"><rect width="134" height="52" rx="16"/><text class="t1" x="67.0" y="23" text-anchor="middle">导出</text><text class="t2" x="67.0" y="39" text-anchor="middle">三平台模板</text></g><g class="nd" data-n="local" transform="translate(478,42)"><rect width="124" height="48" rx="16"/><text class="t1" x="62.0" y="23" text-anchor="middle">本地模型</text><text class="t2" x="62.0" y="39" text-anchor="middle">fallback</text></g><g class="nd" data-n="regen" transform="translate(520,266)"><rect width="140" height="48" rx="16"/><text class="t1" x="70.0" y="23" text-anchor="middle">只重跑 C2</text><text class="t2" x="70.0" y="39" text-anchor="middle">regen 标记</text></g><text x="24" y="342" font-size="10.5" fill="#6e6e73" font-family="SF Mono,ui-monospace,Menlo,monospace">实测来源：trials/t1_langgraph.py → t1_out.json</text></svg></div>
+        <p class="scroll-hint" aria-hidden="true">← 左右滑动查看完整流程 →</p>
+        <div class="wf-foot">
+          <p id="branchNote" class="note" aria-live="polite"></p>
+          <button type="button" class="ghost-btn" id="stepBtn">逐步播放 ▸</button>
+        </div>
+        <div class="wf-stats">
+          <div><b>7</b><span>checkpoint</span></div>
+          <div><b>0.011s</b><span>全流程（桩模型）</span></div>
+          <div><b>1</b><span>被退回段：仅 C2</span></div>
+          <div><b>0</b><span>静默失败</span></div>
+        </div>
+      </div>
+      <div class="wf-side">
+        <article class="feature light reveal">
+          <span class="tag dark">最值得移植</span>
+          <h3>退回 C2，<br>只重跑 C2。</h3>
+          <p>Checkpointer 每步存档，interrupt 把人工闸门插进流程；Command(resume) 从断点续跑。</p>
+          <div class="c2-row big" aria-hidden="true"><span class="c2 ok">C1 原值</span><span class="c2 run">C2 重跑</span><span class="c2 ok">C3 原值</span></div>
+        </article>
+        <figure class="photo-card reveal">
+          <img data-img="site" alt="卫生间闭水试验现场，夹板上放着带绿色表头的检查表（AI 生成示意图）" width="640" height="480" loading="lazy">
+          <figcaption><b>闭水试验 48 小时</b><span>典型的闸门项 · 示意图（AI 生成）</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="schema-cloud reveal">
+      <div class="sc-head"><span class="lbl">TABLE SCHEMA</span><h3>9 个字段，各干一件事。</h3></div>
+      <div class="sc-groups">
+        <div class="sc-group"><span class="sc-k">定位</span><div class="chips"><span><code>id</code>主键</span><span><code>stage</code>阶段</span><span><code>item</code>检查项</span></div></div>
+        <div class="sc-group"><span class="sc-k">判断</span><div class="chips"><span><code>kind</code>类型</span><span><code>status</code>状态</span><span><code>risk_cost_cny</code>风险成本</span></div></div>
+        <div class="sc-group"><span class="sc-k">兜底</span><div class="chips"><span><code>evidence</code>证据</span><span><code>due</code>截止日</span><span><code>why</code>漏了会怎样</span></div></div>
+      </div>
+      <div class="sc-plats"><span>同一份 schema →</span><b>飞书多维表格</b><b>Notion</b><b>Excel</b><em>导入后字段类型一致，才算交付</em></div>
+    </div>
+  </div>
+</section>
+<section id="repos" class="sec">
+  <div class="wrap">
+    <header class="shead reveal"><p class="eyebrow"><span class="num">03</span>GitHub 核验</p><div class="shead-row"><h2>20 个开源项目，<br>只有 4 个进了试跑。</h2><p class="lead">每一个都核到默认分支最新 commit。先用能跑通的，再看可借的零件；分数只用于排序，不代替试跑。</p></div></header>
+    <div class="stat-chips reveal">
+      <span><b>20</b> 个核验</span><span><b>4</b> 个试跑</span><span class="ok-t"><b>2</b> 实测通过</span><span class="lim-t"><b>2</b> 实测受限</span>
+    </div>
+    <div class="spot-grid">
+<article class="spot st-ok reveal">
+  <div class="spot-top"><span class="rank-pill">#01</span><span class="st st-ok">实测通过</span></div>
+  <h3>langchain-ai/<wbr>langgraph</h3>
+  <div class="spot-score"><b>82</b><span>/ 100</span><em>★ 46,399</em></div>
+  <p class="spot-result">7 个 checkpoint · 0.011 s</p>
+  <p>人工退回 C2 后，仅 C2 regen=true，C1/C3 保持原值。</p>
+</article>
+<article class="spot st-lim reveal">
+  <div class="spot-top"><span class="rank-pill">#02</span><span class="st st-lim">实测受限</span></div>
+  <h3>567-labs/<wbr>instructor</h3>
+  <div class="spot-score"><b>79</b><span>/ 100</span><em>★ 14,193</em></div>
+  <p class="spot-result">Schema + 2 条错误消息通过</p>
+  <p>真实 LLM 调用因无 API Key / 无 Ollama 未执行。</p>
+</article>
+<article class="spot st-lim reveal">
+  <div class="spot-top"><span class="rank-pill">#03</span><span class="st st-lim">实测受限</span></div>
+  <h3>n8n-io/<wbr>n8n</h3>
+  <div class="spot-score"><b>78</b><span>/ 100</span><em>★ 214,352</em></div>
+  <p class="spot-result">npm 2.50.14 可见</p>
+  <p>本机无 Docker，未启动服务；Error Workflow 可把异常统一收口。</p>
+</article>
+<article class="spot st-ok reveal">
+  <div class="spot-top"><span class="rank-pill">#08</span><span class="st st-ok">实测通过</span></div>
+  <h3>frictionlessdata/<wbr>frictionless-py</h3>
+  <div class="spot-score"><b>73</b><span>/ 100</span><em>★ 864</em></div>
+  <p class="spot-result">29 行 0 错误 · 坏样例 6 处 4 类</p>
+  <p>4 套模板全部 valid；坏样例被抓出约束、类型、唯一、主键错误。</p>
+</article></div>
+    <div class="repo-tools reveal">
+      <div class="filter-group" role="group" aria-label="按核验状态筛选"><button type="button" class="filter-btn on" data-f="all" aria-pressed="true">全部 20</button><button type="button" class="filter-btn" data-f="ok" aria-pressed="false">实测通过 2</button><button type="button" class="filter-btn" data-f="lim" aria-pressed="false">实测受限 2</button><button type="button" class="filter-btn" data-f="doc" aria-pressed="false">文档可见 16</button></div>
+      <div class="score-legend" aria-label="得分构成图例">
+        <span><i class="lg-fit"></i>适配 40</span><span><i class="lg-collab"></i>协同 30</span><span><i class="lg-track"></i>追踪 20</span><span><i class="lg-maint"></i>维护 10</span>
+      </div>
+    </div>
+    <p class="filter-note" id="repoCount" aria-live="polite">显示 20 / 20 个项目 · 点击任意一行展开结构图与试跑指令</p>
+    <div class="repo-list">
+<details class="repo" data-st="ok" open>
+  <summary>
+    <span class="repo-rank">01</span>
+    <span class="repo-name"><b>langchain-ai/langgraph</b><span>★ 46,399 · MIT</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 26/40，协同 26/30，追踪 20/20，维护 10/10"><i class="seg-fit" style="width:26%"></i><i class="seg-collab" style="width:26%"></i><i class="seg-track" style="width:20%"></i><i class="seg-maint" style="width:10%"></i></span>
+    <span class="repo-score">82</span>
+    <span class="st st-ok">实测通过</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-01.svg" alt="langchain-ai/langgraph 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>StateGraph 有状态图 + Checkpointer 每步存档 + interrupt() 人工闸门，Command(resume) 从断点续跑</dd></div>
+        <div><dt>可借用</dt><dd>人工退回只重跑被退回的字段段落：本机实测 C2 被退回后仅 C2 regen=true，C1/C3 保持原值</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：Python 进程 / 推理：任意 LLM 节点（本测用确定性桩） / 交接：interrupt 负载 / 存储：InMemorySaver（可换 SQLite/Postgres）</dd></div>
+        <div><dt>证据</dt><dd>trials/t1_langgraph.py → t1_out.json：7 个 checkpoint、interrupt_seen=true、0.011s</dd></div>
+      </dl>
+      <div class="cmd-row"><code>python3 -m venv v &amp;&amp; v/bin/pip install langgraph &amp;&amp; v/bin/python trials/t1_langgraph.py  # 通过条件：log 含 human_reject:C2 且 regen_flags 仅 C2 为 true</code><button type="button" class="copy-btn" data-copy="python3 -m venv v &amp;&amp; v/bin/pip install langgraph &amp;&amp; v/bin/python trials/t1_langgraph.py  # 通过条件：log 含 human_reject:C2 且 regen_flags 仅 C2 为 true">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener noreferrer">github.com/langchain-ai/langgraph ↗</a>
+        <a href="https://github.com/langchain-ai/langgraph/commit/7e673f6" target="_blank" rel="noopener noreferrer">commit 7e673f6 ↗</a>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="repo" data-st="lim">
+  <summary>
+    <span class="repo-rank">02</span>
+    <span class="repo-name"><b>567-labs/instructor</b><span>★ 14,193 · MIT</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 30/40，协同 26/30，追踪 14/20，维护 9/10"><i class="seg-fit" style="width:30%"></i><i class="seg-collab" style="width:26%"></i><i class="seg-track" style="width:14%"></i><i class="seg-maint" style="width:9%"></i></span>
+    <span class="repo-score">79</span>
+    <span class="st st-lim">实测受限</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-02.svg" alt="567-labs/instructor 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>用 Pydantic 模型约束 LLM 输出，校验失败时把错误信息回灌模型重试（max_retries），支持 OpenAI/Anthropic/Ollama 等 provider</dd></div>
+        <div><dt>可借用</dt><dd>把「防呆字段」写成 Pydantic 规则（必须至少 1 个必填 checkbox 闸门、风险成本≥0），模型输出不合规就自动重试</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：Python / 推理：远程 API 或本地 Ollama（from_provider 切换） / 交接：ValidationError 文本 / 存储：调用方自管</dd></div>
+        <div><dt>证据</dt><dd>trials/t2_instructor_schema.py：Schema 与 2 条错误消息本地通过；LLM 调用因无 API Key、无 Ollama 未执行</dd></div>
+      </dl>
+      <div class="cmd-row"><code>pip install instructor &amp;&amp; export OPENAI_API_KEY=... &amp;&amp; python trials/t2_instructor_schema.py  # 再把 good/bad 替换为 instructor.from_provider(&#x27;openai/gpt-4o-mini&#x27;).create(response_model=Template, max_retries=2)；通过条件：返回对象通过 Template 校验</code><button type="button" class="copy-btn" data-copy="pip install instructor &amp;&amp; export OPENAI_API_KEY=... &amp;&amp; python trials/t2_instructor_schema.py  # 再把 good/bad 替换为 instructor.from_provider(&#x27;openai/gpt-4o-mini&#x27;).create(response_model=Template, max_retries=2)；通过条件：返回对象通过 Template 校验">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/567-labs/instructor" target="_blank" rel="noopener noreferrer">github.com/567-labs/instructor ↗</a>
+        <a href="https://github.com/567-labs/instructor/commit/b01fff4" target="_blank" rel="noopener noreferrer">commit b01fff4 ↗</a>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="repo" data-st="lim">
+  <summary>
+    <span class="repo-rank">03</span>
+    <span class="repo-name"><b>n8n-io/n8n</b><span>★ 214,352 · Sustainable Use（非 OSI）</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 30/40，协同 24/30，追踪 17/20，维护 7/10"><i class="seg-fit" style="width:30%"></i><i class="seg-collab" style="width:24%"></i><i class="seg-track" style="width:17%"></i><i class="seg-maint" style="width:7%"></i></span>
+    <span class="repo-score">78</span>
+    <span class="st st-lim">实测受限</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-03.svg" alt="n8n-io/n8n 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>可视化节点工作流 + 执行记录（Executions）+ 节点级 Retry On Fail / Error Workflow；有飞书外的 Notion、HTTP、AI Agent 节点</dd></div>
+        <div><dt>可借用</dt><dd>Error Workflow：任何节点失败都转入同一条「异常通知 + 人工处理」流程，适合把模型超时统一收口</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：浏览器编辑器 / 推理：AI Agent 节点调远程或本地模型 / 交接：Wait 节点 + Webhook 人工确认 / 存储：SQLite 或 Postgres</dd></div>
+        <div><dt>证据</dt><dd>npm registry 可见 n8n@2.50.14；本机无 Docker、未启动服务</dd></div>
+      </dl>
+      <div class="cmd-row"><code>npx n8n@2.50.14  # 或 docker run -it --rm -p 5678:5678 n8nio/n8n ；通过条件：localhost:5678 可打开，导入含 Error Trigger 的工作流后，手动让 HTTP 节点超时能触发 Error Workflow</code><button type="button" class="copy-btn" data-copy="npx n8n@2.50.14  # 或 docker run -it --rm -p 5678:5678 n8nio/n8n ；通过条件：localhost:5678 可打开，导入含 Error Trigger 的工作流后，手动让 HTTP 节点超时能触发 Error Workflow">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener noreferrer">github.com/n8n-io/n8n ↗</a>
+        <a href="https://github.com/n8n-io/n8n/commit/646dca8" target="_blank" rel="noopener noreferrer">commit 646dca8 ↗</a>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="repo" data-st="doc">
+  <summary>
+    <span class="repo-rank">04</span>
+    <span class="repo-name"><b>langgenius/dify</b><span>★ 163,164 · Dify Open Source License（附加条件）</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 28/40，协同 26/30，追踪 15/20，维护 7/10"><i class="seg-fit" style="width:28%"></i><i class="seg-collab" style="width:26%"></i><i class="seg-track" style="width:15%"></i><i class="seg-maint" style="width:7%"></i></span>
+    <span class="repo-score">76</span>
+    <span class="st st-doc">源码或文档可见</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-04.svg" alt="langgenius/dify 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>Workflow/Chatflow 画布，节点含 LLM、代码、条件分支、迭代；模型供应商可同时接远程 API 与本地 Ollama/Xinference</dd></div>
+        <div><dt>可借用</dt><dd>节点级「失败分支 / 默认值」配置：模型超时走默认输出，不让整条流挂掉</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：Web 控制台 / 推理：多 provider / 交接：Human Input（以官方文档为准）/ 存储：Postgres + 向量库</dd></div>
+        <div><dt>证据</dt><dd>README 与 docker/ 目录可见；需 Docker Compose，本机无 Docker 未运行</dd></div>
+      </dl>
+      <div class="cmd-row"><code>git clone https://github.com/langgenius/dify &amp;&amp; cd dify/docker &amp;&amp; cp .env.example .env &amp;&amp; docker compose up -d  # 通过条件：localhost/install 可初始化</code><button type="button" class="copy-btn" data-copy="git clone https://github.com/langgenius/dify &amp;&amp; cd dify/docker &amp;&amp; cp .env.example .env &amp;&amp; docker compose up -d  # 通过条件：localhost/install 可初始化">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/langgenius/dify" target="_blank" rel="noopener noreferrer">github.com/langgenius/dify ↗</a>
+        <a href="https://github.com/langgenius/dify/commit/0c286b8" target="_blank" rel="noopener noreferrer">commit 0c286b8 ↗</a>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="repo" data-st="doc">
+  <summary>
+    <span class="repo-rank">05</span>
+    <span class="repo-name"><b>makenotion/notion-mcp-server</b><span>★ 4,750 · MIT</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 35/40，协同 22/30，追踪 10/20，维护 9/10"><i class="seg-fit" style="width:35%"></i><i class="seg-collab" style="width:22%"></i><i class="seg-track" style="width:10%"></i><i class="seg-maint" style="width:9%"></i></span>
+    <span class="repo-score">76</span>
+    <span class="st st-doc">源码或文档可见</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-05.svg" alt="makenotion/notion-mcp-server 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>Notion 官方 MCP Server，把 Notion API（建页面、建数据库、写属性）暴露为 MCP 工具</dd></div>
+        <div><dt>可借用</dt><dd>让 AI 客户端直接按 Table Schema 建 Notion 数据库，属性类型一次写对，免去手动配置</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：Cursor/Claude 等 MCP 客户端 / 推理：客户端所连模型 / 交接：MCP tool call / 存储：Notion 工作区</dd></div>
+        <div><dt>证据</dt><dd>npm registry 可见 @notionhq/notion-mcp-server@2.6.2；需 Notion Integration Token，未实测</dd></div>
+      </dl>
+      <div class="cmd-row"><code>NOTION_TOKEN=ntn_xxx npx -y @notionhq/notion-mcp-server  # 通过条件：MCP 客户端列出工具，调用建库后 Notion 中出现 Status/Number/Formula 属性</code><button type="button" class="copy-btn" data-copy="NOTION_TOKEN=ntn_xxx npx -y @notionhq/notion-mcp-server  # 通过条件：MCP 客户端列出工具，调用建库后 Notion 中出现 Status/Number/Formula 属性">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/makenotion/notion-mcp-server" target="_blank" rel="noopener noreferrer">github.com/makenotion/notion-mcp-server ↗</a>
+        <a href="https://github.com/makenotion/notion-mcp-server/commit/a4c90f6" target="_blank" rel="noopener noreferrer">commit a4c90f6 ↗</a>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="repo" data-st="doc">
+  <summary>
+    <span class="repo-rank">06</span>
+    <span class="repo-name"><b>larksuite/lark-openapi-mcp</b><span>★ 890 · MIT</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 38/40，协同 22/30，追踪 10/20，维护 6/10"><i class="seg-fit" style="width:38%"></i><i class="seg-collab" style="width:22%"></i><i class="seg-track" style="width:10%"></i><i class="seg-maint" style="width:6%"></i></span>
+    <span class="repo-score">76</span>
+    <span class="st st-doc">源码或文档可见</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-06.svg" alt="larksuite/lark-openapi-mcp 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>飞书官方 OpenAPI MCP：把多维表格（bitable）建表、增删字段、写记录等接口暴露为工具</dd></div>
+        <div><dt>可借用</dt><dd>与飞书多维表格直连：同一份字段定义直接生成单选/数字/日期/公式字段</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：MCP 客户端 / 推理：客户端所连模型 / 交接：tool call / 存储：飞书云端多维表格</dd></div>
+        <div><dt>证据</dt><dd>npm 可见 @larksuiteoapi/lark-mcp@0.5.1；默认分支最近提交 2025-08-14（维护分下调）；需飞书 App ID/Secret，未实测</dd></div>
+      </dl>
+      <div class="cmd-row"><code>npx -y @larksuiteoapi/lark-mcp mcp -a &lt;app_id&gt; -s &lt;app_secret&gt;  # 通过条件：调用 bitable 建表工具后飞书中出现对应字段</code><button type="button" class="copy-btn" data-copy="npx -y @larksuiteoapi/lark-mcp mcp -a &lt;app_id&gt; -s &lt;app_secret&gt;  # 通过条件：调用 bitable 建表工具后飞书中出现对应字段">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/larksuite/lark-openapi-mcp" target="_blank" rel="noopener noreferrer">github.com/larksuite/lark-openapi-mcp ↗</a>
+        <a href="https://github.com/larksuite/lark-openapi-mcp/commit/2192035" target="_blank" rel="noopener noreferrer">commit 2192035 ↗</a>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="repo" data-st="doc">
+  <summary>
+    <span class="repo-rank">07</span>
+    <span class="repo-name"><b>pydantic/pydantic-ai</b><span>★ 21,731 · MIT</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 24/40，协同 26/30，追踪 15/20，维护 10/10"><i class="seg-fit" style="width:24%"></i><i class="seg-collab" style="width:26%"></i><i class="seg-track" style="width:15%"></i><i class="seg-maint" style="width:10%"></i></span>
+    <span class="repo-score">75</span>
+    <span class="st st-doc">源码或文档可见</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-07.svg" alt="pydantic/pydantic-ai 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>类型安全的 Agent 框架：output_type 结构化输出、FallbackModel 模型回退、依赖注入</dd></div>
+        <div><dt>可借用</dt><dd>FallbackModel：远程模型超时自动换下一个（可以是本地模型），比手写 try/except 更清楚</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：Python / 推理：多 provider + FallbackModel / 交接：结构化 output / 存储：调用方</dd></div>
+        <div><dt>证据</dt><dd>README/文档可见，未实测（需模型 Key）</dd></div>
+      </dl>
+      <div class="cmd-row"><code>pip install pydantic-ai &amp;&amp; python -c &quot;from pydantic_ai.models.fallback import FallbackModel; print(&#x27;ok&#x27;)&quot;  # 通过条件：导入成功，再配两个模型验证回退</code><button type="button" class="copy-btn" data-copy="pip install pydantic-ai &amp;&amp; python -c &quot;from pydantic_ai.models.fallback import FallbackModel; print(&#x27;ok&#x27;)&quot;  # 通过条件：导入成功，再配两个模型验证回退">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/pydantic/pydantic-ai" target="_blank" rel="noopener noreferrer">github.com/pydantic/pydantic-ai ↗</a>
+        <a href="https://github.com/pydantic/pydantic-ai/commit/93eb5ce" target="_blank" rel="noopener noreferrer">commit 93eb5ce ↗</a>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="repo" data-st="ok">
+  <summary>
+    <span class="repo-rank">08</span>
+    <span class="repo-name"><b>frictionlessdata/frictionless-py</b><span>★ 864 · MIT</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 34/40，协同 18/30，追踪 13/20，维护 8/10"><i class="seg-fit" style="width:34%"></i><i class="seg-collab" style="width:18%"></i><i class="seg-track" style="width:13%"></i><i class="seg-maint" style="width:8%"></i></span>
+    <span class="repo-score">73</span>
+    <span class="st st-ok">实测通过</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-08.svg" alt="frictionlessdata/frictionless-py 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>Table Schema：字段类型、required/unique/enum/minimum/pattern 约束 + 主键，validate 给出逐格错误报告</dd></div>
+        <div><dt>可借用</dt><dd>把模板的「防呆规则」写成机器可校验的 schema，发货前自动跑一遍，坏行直接定位到格</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：CLI/Python，全本地 / 推理：无 / 交接：validation report / 存储：CSV + schema JSON</dd></div>
+        <div><dt>证据</dt><dd>trials/t3_template_pack.py：4 套模板 29 行全部 valid；坏样例抓到 constraint/type/unique/primary-key 4 类 6 处错误</dd></div>
+      </dl>
+      <div class="cmd-row"><code>pip install frictionless &amp;&amp; python trials/t3_template_pack.py  # 通过条件：4 个场景 valid=true，_bad_example valid=false 且含 4 类错误</code><button type="button" class="copy-btn" data-copy="pip install frictionless &amp;&amp; python trials/t3_template_pack.py  # 通过条件：4 个场景 valid=true，_bad_example valid=false 且含 4 类错误">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/frictionlessdata/frictionless-py" target="_blank" rel="noopener noreferrer">github.com/frictionlessdata/frictionless-py ↗</a>
+        <a href="https://github.com/frictionlessdata/frictionless-py/commit/a89290d" target="_blank" rel="noopener noreferrer">commit a89290d ↗</a>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="repo" data-st="doc">
+  <summary>
+    <span class="repo-rank">09</span>
+    <span class="repo-name"><b>promptfoo/promptfoo</b><span>★ 28,507 · MIT</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 24/40，协同 24/30，追踪 14/20，维护 10/10"><i class="seg-fit" style="width:24%"></i><i class="seg-collab" style="width:24%"></i><i class="seg-track" style="width:14%"></i><i class="seg-maint" style="width:10%"></i></span>
+    <span class="repo-score">72</span>
+    <span class="st st-doc">源码或文档可见</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-09.svg" alt="promptfoo/promptfoo 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>YAML 写测试用例与断言，对多个模型/提示批量跑 Eval，支持红队</dd></div>
+        <div><dt>可借用</dt><dd>给「漏项检测」建 Eval：已知漏项样本必须被检出，作为每次改提示词后的回归门槛</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：CLI + 本地 Web 报告 / 推理：远程与本地 provider / 交接：断言结果 / 存储：本地 ~/.promptfoo</dd></div>
+        <div><dt>证据</dt><dd>README 可见；需模型 Key，未实测</dd></div>
+      </dl>
+      <div class="cmd-row"><code>npx promptfoo@latest init &amp;&amp; npx promptfoo@latest eval  # 通过条件：每条已知漏项用例 assert 通过</code><button type="button" class="copy-btn" data-copy="npx promptfoo@latest init &amp;&amp; npx promptfoo@latest eval  # 通过条件：每条已知漏项用例 assert 通过">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/promptfoo/promptfoo" target="_blank" rel="noopener noreferrer">github.com/promptfoo/promptfoo ↗</a>
+        <a href="https://github.com/promptfoo/promptfoo/commit/deffcca" target="_blank" rel="noopener noreferrer">commit deffcca ↗</a>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="repo" data-st="doc">
+  <summary>
+    <span class="repo-rank">10</span>
+    <span class="repo-name"><b>teableio/teable</b><span>★ 22,103 · NOASSERTION（以仓库 LICENSE 为准）</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 34/40，协同 18/30，追踪 12/20，维护 7/10"><i class="seg-fit" style="width:34%"></i><i class="seg-collab" style="width:18%"></i><i class="seg-track" style="width:12%"></i><i class="seg-maint" style="width:7%"></i></span>
+    <span class="repo-score">71</span>
+    <span class="st st-doc">源码或文档可见</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-10.svg" alt="teableio/teable 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>基于 Postgres 的开源多维表格，字段类型/公式/视图与飞书多维表格接近，可自托管</dd></div>
+        <div><dt>可借用</dt><dd>用作「不依赖飞书账号」的演示环境：买家不会用飞书时给可视化备选</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：浏览器 / 推理：内置 AI 字段（可选）/ 交接：API / 存储：Postgres</dd></div>
+        <div><dt>证据</dt><dd>README 可见；需 Docker，未运行</dd></div>
+      </dl>
+      <div class="cmd-row"><code>参照仓库 README 的 docker compose 自托管段落启动  # 通过条件：能导入 samples/template-pack/renovation.csv 并新建公式字段</code><button type="button" class="copy-btn" data-copy="参照仓库 README 的 docker compose 自托管段落启动  # 通过条件：能导入 samples/template-pack/renovation.csv 并新建公式字段">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/teableio/teable" target="_blank" rel="noopener noreferrer">github.com/teableio/teable ↗</a>
+        <a href="https://github.com/teableio/teable/commit/2760a6c" target="_blank" rel="noopener noreferrer">commit 2760a6c ↗</a>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="repo" data-st="doc">
+  <summary>
+    <span class="repo-rank">11</span>
+    <span class="repo-name"><b>BerriAI/litellm</b><span>★ 65,154 · MIT（enterprise 目录除外）</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 16/40，协同 29/30，追踪 15/20，维护 8/10"><i class="seg-fit" style="width:16%"></i><i class="seg-collab" style="width:29%"></i><i class="seg-track" style="width:15%"></i><i class="seg-maint" style="width:8%"></i></span>
+    <span class="repo-score">68</span>
+    <span class="st st-doc">源码或文档可见</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-11.svg" alt="BerriAI/litellm 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>统一网关：100+ 模型统一成 OpenAI 格式，带 timeout、fallbacks、重试与成本记录</dd></div>
+        <div><dt>可借用</dt><dd>router 的 fallbacks + timeout：远程超时自动落到本地 Ollama，并记账</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：任意 OpenAI SDK / 推理：远程+本地 / 交接：HTTP / 存储：可选 Postgres 记录</dd></div>
+        <div><dt>证据</dt><dd>README 可见；未实测</dd></div>
+      </dl>
+      <div class="cmd-row"><code>pip install &#x27;litellm[proxy]&#x27; &amp;&amp; litellm --model ollama/qwen2.5  # 通过条件：:4000 返回 OpenAI 格式响应</code><button type="button" class="copy-btn" data-copy="pip install &#x27;litellm[proxy]&#x27; &amp;&amp; litellm --model ollama/qwen2.5  # 通过条件：:4000 返回 OpenAI 格式响应">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener noreferrer">github.com/BerriAI/litellm ↗</a>
+        <a href="https://github.com/BerriAI/litellm/commit/4bcf717" target="_blank" rel="noopener noreferrer">commit 4bcf717 ↗</a>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="repo" data-st="doc">
+  <summary>
+    <span class="repo-rank">12</span>
+    <span class="repo-name"><b>crewAIInc/crewAI</b><span>★ 61,954 · MIT</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 22/40，协同 24/30，追踪 12/20，维护 10/10"><i class="seg-fit" style="width:22%"></i><i class="seg-collab" style="width:24%"></i><i class="seg-track" style="width:12%"></i><i class="seg-maint" style="width:10%"></i></span>
+    <span class="repo-score">68</span>
+    <span class="st st-doc">源码或文档可见</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-12.svg" alt="crewAIInc/crewAI 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>角色化多 Agent（Agent/Task/Crew）+ Flow 事件编排，可接本地与远程模型</dd></div>
+        <div><dt>可借用</dt><dd>拆「条款抽取员 / 防呆审查员 / 平台导出员」三角色，审查员专门找漏项</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：Python / 推理：多 provider / 交接：Task 输出 / 存储：本地记忆可选</dd></div>
+        <div><dt>证据</dt><dd>README 可见；未实测</dd></div>
+      </dl>
+      <div class="cmd-row"><code>pip install crewai &amp;&amp; crewai create crew d06  # 通过条件：crewai run 完成 3 个 Task 并输出字段表</code><button type="button" class="copy-btn" data-copy="pip install crewai &amp;&amp; crewai create crew d06  # 通过条件：crewai run 完成 3 个 Task 并输出字段表">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/crewAIInc/crewAI" target="_blank" rel="noopener noreferrer">github.com/crewAIInc/crewAI ↗</a>
+        <a href="https://github.com/crewAIInc/crewAI/commit/5b7c413" target="_blank" rel="noopener noreferrer">commit 5b7c413 ↗</a>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="repo" data-st="doc">
+  <summary>
+    <span class="repo-rank">13</span>
+    <span class="repo-name"><b>baserow/baserow</b><span>★ 6,564 · MIT 核心 + 付费版目录</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 32/40，协同 17/30，追踪 11/20，维护 7/10"><i class="seg-fit" style="width:32%"></i><i class="seg-collab" style="width:17%"></i><i class="seg-track" style="width:11%"></i><i class="seg-maint" style="width:7%"></i></span>
+    <span class="repo-score">67</span>
+    <span class="st st-doc">源码或文档可见</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-13.svg" alt="baserow/baserow 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>开源无代码数据库，字段/公式/表单/自动化，可自托管</dd></div>
+        <div><dt>可借用</dt><dd>表单视图收集买家反馈：哪一行没看懂 → 直接回流到模板迭代</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：浏览器 / 推理：AI 字段可接模型 / 交接：Webhook / 存储：Postgres</dd></div>
+        <div><dt>证据</dt><dd>README 可见；需 Docker，未运行</dd></div>
+      </dl>
+      <div class="cmd-row"><code>docker run -v baserow_data:/baserow/data -p 80:80 baserow/baserow:latest  # 通过条件：可导入 CSV</code><button type="button" class="copy-btn" data-copy="docker run -v baserow_data:/baserow/data -p 80:80 baserow/baserow:latest  # 通过条件：可导入 CSV">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/baserow/baserow" target="_blank" rel="noopener noreferrer">github.com/baserow/baserow ↗</a>
+        <a href="https://github.com/baserow/baserow/commit/acc4439" target="_blank" rel="noopener noreferrer">commit acc4439 ↗</a>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="repo" data-st="doc">
+  <summary>
+    <span class="repo-rank">14</span>
+    <span class="repo-name"><b>leemysw/feishu-docx</b><span>★ 280 · MIT</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 33/40，协同 18/30，追踪 8/20，维护 8/10"><i class="seg-fit" style="width:33%"></i><i class="seg-collab" style="width:18%"></i><i class="seg-track" style="width:8%"></i><i class="seg-maint" style="width:8%"></i></span>
+    <span class="repo-score">67</span>
+    <span class="st st-doc">源码或文档可见</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-14.svg" alt="leemysw/feishu-docx 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>飞书文档/表格/多维表格 ↔ Markdown 双向导出写入，CLI/TUI，OAuth 2.0</dd></div>
+        <div><dt>可借用</dt><dd>把飞书模板导出为 Markdown 存进 Git，做版本对比（模板更新日志的来源）</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：CLI/TUI / 推理：无（为 Agent 提供读写）/ 交接：Markdown 文件 / 存储：本地 + 飞书</dd></div>
+        <div><dt>证据</dt><dd>README 可见；需飞书应用授权，未实测</dd></div>
+      </dl>
+      <div class="cmd-row"><code>git clone https://github.com/leemysw/feishu-docx &amp;&amp; 按 README 安装 CLI  # 通过条件：授权后能导出一张多维表格为 Markdown</code><button type="button" class="copy-btn" data-copy="git clone https://github.com/leemysw/feishu-docx &amp;&amp; 按 README 安装 CLI  # 通过条件：授权后能导出一张多维表格为 Markdown">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/leemysw/feishu-docx" target="_blank" rel="noopener noreferrer">github.com/leemysw/feishu-docx ↗</a>
+        <a href="https://github.com/leemysw/feishu-docx/commit/ce5a233" target="_blank" rel="noopener noreferrer">commit ce5a233 ↗</a>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="repo" data-st="doc">
+  <summary>
+    <span class="repo-rank">15</span>
+    <span class="repo-name"><b>nocodb/nocodb</b><span>★ 65,747 · NOASSERTION（以仓库 LICENSE 为准）</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 32/40，协同 15/30，追踪 11/20，维护 7/10"><i class="seg-fit" style="width:32%"></i><i class="seg-collab" style="width:15%"></i><i class="seg-track" style="width:11%"></i><i class="seg-maint" style="width:7%"></i></span>
+    <span class="repo-score">65</span>
+    <span class="st st-doc">源码或文档可见</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-15.svg" alt="nocodb/nocodb 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>把 MySQL/Postgres/SQLite 变成表格界面，含 Kanban/Gallery/Form 视图与 REST API</dd></div>
+        <div><dt>可借用</dt><dd>用 SQLite 单文件给买家离线备份一份同结构表格</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：浏览器 / 推理：无 / 交接：REST API / 存储：SQLite/PG</dd></div>
+        <div><dt>证据</dt><dd>README 可见；未运行</dd></div>
+      </dl>
+      <div class="cmd-row"><code>docker run -d -p 8080:8080 nocodb/nocodb:latest  # 通过条件：导入 CSV 后看板视图按 status 分组</code><button type="button" class="copy-btn" data-copy="docker run -d -p 8080:8080 nocodb/nocodb:latest  # 通过条件：导入 CSV 后看板视图按 status 分组">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/nocodb/nocodb" target="_blank" rel="noopener noreferrer">github.com/nocodb/nocodb ↗</a>
+        <a href="https://github.com/nocodb/nocodb/commit/df0c0d0" target="_blank" rel="noopener noreferrer">commit df0c0d0 ↗</a>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="repo" data-st="doc">
+  <summary>
+    <span class="repo-rank">16</span>
+    <span class="repo-name"><b>ollama/ollama</b><span>★ 190,391 · MIT</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 18/40，协同 28/30，追踪 8/20，维护 10/10"><i class="seg-fit" style="width:18%"></i><i class="seg-collab" style="width:28%"></i><i class="seg-track" style="width:8%"></i><i class="seg-maint" style="width:10%"></i></span>
+    <span class="repo-score">64</span>
+    <span class="st st-doc">源码或文档可见</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-16.svg" alt="ollama/ollama 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>本地运行开源模型，提供 OpenAI 兼容接口</dd></div>
+        <div><dt>可借用</dt><dd>作为远程超时后的本地兜底与敏感条款（合同、证件）的本地处理</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：CLI/HTTP / 推理：本机 GPU/CPU / 交接：HTTP / 存储：本地模型文件</dd></div>
+        <div><dt>证据</dt><dd>本机未安装；未实测</dd></div>
+      </dl>
+      <div class="cmd-row"><code>curl -fsSL https://ollama.com/install.sh | sh &amp;&amp; ollama run qwen2.5:7b  # 通过条件：curl localhost:11434/api/tags 返回模型列表</code><button type="button" class="copy-btn" data-copy="curl -fsSL https://ollama.com/install.sh | sh &amp;&amp; ollama run qwen2.5:7b  # 通过条件：curl localhost:11434/api/tags 返回模型列表">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/ollama/ollama" target="_blank" rel="noopener noreferrer">github.com/ollama/ollama ↗</a>
+        <a href="https://github.com/ollama/ollama/commit/2437e99" target="_blank" rel="noopener noreferrer">commit 2437e99 ↗</a>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="repo" data-st="doc">
+  <summary>
+    <span class="repo-rank">17</span>
+    <span class="repo-name"><b>fivetran/great_expectations</b><span>★ 11,992 · Apache-2.0</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 28/40，协同 12/30，追踪 15/20，维护 9/10"><i class="seg-fit" style="width:28%"></i><i class="seg-collab" style="width:12%"></i><i class="seg-track" style="width:15%"></i><i class="seg-maint" style="width:9%"></i></span>
+    <span class="repo-score">64</span>
+    <span class="st st-doc">源码或文档可见</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-17.svg" alt="fivetran/great_expectations 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>Expectation Suite 声明式数据断言 + Data Docs 报告（仓库由 great-expectations 组织迁到 fivetran，旧地址重定向）</dd></div>
+        <div><dt>可借用</dt><dd>Data Docs 式「校验报告页」：每次模板更新附一份可读的校验结果给买家</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：Python / 推理：无 / 交接：Checkpoint 结果 / 存储：本地文件或云</dd></div>
+        <div><dt>证据</dt><dd>listCommits 可见 8af0e83；未实测</dd></div>
+      </dl>
+      <div class="cmd-row"><code>pip install great_expectations  # 通过条件：对 renovation.csv 建 expect_column_values_to_be_in_set(status) 并通过</code><button type="button" class="copy-btn" data-copy="pip install great_expectations  # 通过条件：对 renovation.csv 建 expect_column_values_to_be_in_set(status) 并通过">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/fivetran/great_expectations" target="_blank" rel="noopener noreferrer">github.com/fivetran/great_expectations ↗</a>
+        <a href="https://github.com/fivetran/great_expectations/commit/8af0e83" target="_blank" rel="noopener noreferrer">commit 8af0e83 ↗</a>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="repo" data-st="doc">
+  <summary>
+    <span class="repo-rank">18</span>
+    <span class="repo-name"><b>temporalio/temporal</b><span>★ 25,110 · MIT</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 14/40，协同 18/30，追踪 20/20，维护 10/10"><i class="seg-fit" style="width:14%"></i><i class="seg-collab" style="width:18%"></i><i class="seg-track" style="width:20%"></i><i class="seg-maint" style="width:10%"></i></span>
+    <span class="repo-score">62</span>
+    <span class="st st-doc">源码或文档可见</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-18.svg" alt="temporalio/temporal 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>持久化执行：工作流每一步事件溯源，进程崩溃后从历史重放继续，Activity 自带超时与重试策略</dd></div>
+        <div><dt>可借用</dt><dd>StartToCloseTimeout + RetryPolicy 的分层超时概念，用来定义「模型超时」分支的标准</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：SDK / 推理：Activity 内调用模型 / 交接：Signal（人工） / 存储：持久化后端</dd></div>
+        <div><dt>证据</dt><dd>README 可见；未运行</dd></div>
+      </dl>
+      <div class="cmd-row"><code>temporal server start-dev  # （需先安装 temporal CLI）通过条件：Web UI :8233 可见示例工作流历史</code><button type="button" class="copy-btn" data-copy="temporal server start-dev  # （需先安装 temporal CLI）通过条件：Web UI :8233 可见示例工作流历史">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/temporalio/temporal" target="_blank" rel="noopener noreferrer">github.com/temporalio/temporal ↗</a>
+        <a href="https://github.com/temporalio/temporal/commit/6ceffa1" target="_blank" rel="noopener noreferrer">commit 6ceffa1 ↗</a>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="repo" data-st="doc">
+  <summary>
+    <span class="repo-rank">19</span>
+    <span class="repo-name"><b>apitable/apitable</b><span>★ 15,693 · AGPL-3.0</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 30/40，协同 14/30，追踪 10/20，维护 6/10"><i class="seg-fit" style="width:30%"></i><i class="seg-collab" style="width:14%"></i><i class="seg-track" style="width:10%"></i><i class="seg-maint" style="width:6%"></i></span>
+    <span class="repo-score">60</span>
+    <span class="st st-doc">源码或文档可见</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-19.svg" alt="apitable/apitable 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>API 优先的开源多维表格，支持嵌入与 REST API</dd></div>
+        <div><dt>可借用</dt><dd>参考其「字段类型 → API 结构」的设计做平台无关的中间格式</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：浏览器 / 推理：无 / 交接：REST / 存储：MySQL 等</dd></div>
+        <div><dt>证据</dt><dd>README 可见；最近提交 2026-09-06；未运行</dd></div>
+      </dl>
+      <div class="cmd-row"><code>参照 README 的 docker compose 一键安装段落  # 通过条件：可通过 API 建表</code><button type="button" class="copy-btn" data-copy="参照 README 的 docker compose 一键安装段落  # 通过条件：可通过 API 建表">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/apitable/apitable" target="_blank" rel="noopener noreferrer">github.com/apitable/apitable ↗</a>
+        <a href="https://github.com/apitable/apitable/commit/c9255a7" target="_blank" rel="noopener noreferrer">commit c9255a7 ↗</a>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="repo" data-st="doc">
+  <summary>
+    <span class="repo-rank">20</span>
+    <span class="repo-name"><b>BlueSkyXN/XTF</b><span>★ 36 · GPL-3.0</span></span>
+    <span class="scorebar" role="img" aria-label="得分构成：适配 33/40，协同 10/30，追踪 8/20，维护 6/10"><i class="seg-fit" style="width:33%"></i><i class="seg-collab" style="width:10%"></i><i class="seg-track" style="width:8%"></i><i class="seg-maint" style="width:6%"></i></span>
+    <span class="repo-score">57</span>
+    <span class="st st-doc">源码或文档可见</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="repo-body">
+    <figure class="repo-fig"><img src="diagrams/repo-20.svg" alt="BlueSkyXN/XTF 的四段结构图" width="720" height="300" loading="lazy"></figure>
+    <div class="repo-info">
+      <dl>
+        <div><dt>核心机制</dt><dd>本地 XLSX/CSV 同步到飞书多维表格与电子表格（作者原 Feishu-Bitable-Python-API 已停更并指向此仓库）</dd></div>
+        <div><dt>可借用</dt><dd>Excel 版模板一键上飞书：一份源文件，两种交付</dd></div>
+        <div><dt>位置与调度</dt><dd>客户端：本地 Python / 推理：无 / 交接：飞书 OpenAPI / 存储：飞书云端</dd></div>
+        <div><dt>证据</dt><dd>README 可见；需飞书应用凭证，未实测；GPL-3.0 不宜直接打包进售卖物</dd></div>
+      </dl>
+      <div class="cmd-row"><code>git clone https://github.com/BlueSkyXN/XTF &amp;&amp; 按 README 配置 app_id/app_secret 后同步 renovation.csv  # 通过条件：飞书中出现 8 行记录</code><button type="button" class="copy-btn" data-copy="git clone https://github.com/BlueSkyXN/XTF &amp;&amp; 按 README 配置 app_id/app_secret 后同步 renovation.csv  # 通过条件：飞书中出现 8 行记录">复制</button></div>
+      <div class="repo-links">
+        <a href="https://github.com/BlueSkyXN/XTF" target="_blank" rel="noopener noreferrer">github.com/BlueSkyXN/XTF ↗</a>
+        <a href="https://github.com/BlueSkyXN/XTF/commit/fc26633" target="_blank" rel="noopener noreferrer">commit fc26633 ↗</a>
+      </div>
+    </div>
+  </div>
+</details></div>
+    
+<details class="deep reveal">
+  <summary><span>统一样题、交付物与评分口径</span><span class="deep-hint"><span class="when-closed">展开</span><span class="when-open">收起</span></span></summary>
+  <div class="deep-body">
+    <h4 class="minihead">统一样题</h4>
+    <p>输入：一个高试错场景（首测：装修开工前）的原始条款与避坑清单（合同示范文本条款 + 个人翻车记录，脱敏）→ 本地客户端协同远程大模型 + 本地模型 + 多智能体，生成防呆字段结构、条件校验公式、异常预警规则，并导出可导入飞书多维表格 / Notion / Excel 的模板包。</p>
+    <div class="two">
+      <div><h4 class="minihead">交付物</h4><ul><li>template-pack/*.csv（每场景一份）</li><li>table-schema.json（字段约束）</li><li>platform-mapping.json（三平台字段类型与公式）</li><li>校验报告（frictionless）与运行日志（checkpoint 记录）</li></ul></div>
+      <div><h4 class="minihead">通过标准</h4><ol><li>frictionless 校验：正常模板 0 错误；坏样例必须报出 constraint / type / unique / primary-key 错误</li><li>远程模型超时 → 自动换本地模型，流程不中断，日志可见 fallback</li><li>人工退回某一段 → 只重跑该段，其余字段不变（可比对 regen 标记）</li><li>三平台导入后字段类型一致（人工截图核对，未自动化）</li></ol></div>
+    </div>
+    <p class="small">纳入范围：能参与上述链路任一环节的开源项目。排除：microsoft/autogen（已 archived）、exceljs/exceljs（最近提交 2024-01-12）。评分：业务适配 40 + 本地与远程协同 30 + 运行追踪与恢复 20 + 维护与许可 10；Stars 只在同分时参考。检索日期 2026-12-17 03:45–03:50（上海时间），每个项目经 listCommits 取默认分支最新 commit；查询词见 samples/verified-repos.json。</p>
+  </div>
+</details>
+  </div>
+</section>
+<section id="world" class="sec light">
+  <div class="wrap">
+    <header class="shead reveal"><p class="eyebrow"><span class="num">04</span>全球防呆样本</p><div class="shead-row"><h2>高试错行业，<br>早就把「别漏」<br>做成了制度。</h2><p class="lead">手术室、驾驶舱、汽车工厂、SRE 值班室——他们不靠记性，靠外部化的检查单、闸门和复盘。</p></div></header>
+    <div class="world-grid">
+<article class="wcard w-who accent-blue reveal">
+  <div class="wcard-top"><span class="wtag">医疗</span><span class="wyear">2009</span></div>
+  <h3>WHO 手术安全核查表</h3>
+  <div class="wmetric"><b>11.0% → 7.0%</b><small>住院并发症发生率 · 8 家医院 7,688 例</small></div>
+  
+<div class="who-vis" aria-hidden="true">
+  <div class="who-phases"><span><i>1</i><b>麻醉前</b><small>Sign in</small></span><em>→</em><span><i>2</i><b>切皮前</b><small>Time out</small></span><em>→</em><span><i>3</i><b>离室前</b><small>Sign out</small></span></div>
+  <div class="who-stats">
+    <div><span>并发症</span><b><s>11.0%</s> → 7.0%</b><div class="mini-bars"><i style="width:100%"></i><i class="after" style="width:64%"></i></div></div>
+    <div><span>死亡</span><b><s>1.5%</s> → 0.8%</b><div class="mini-bars"><i style="width:100%"></i><i class="after" style="width:53%"></i></div></div>
+  </div>
+</div>
+  <ul class="wpoints"><li>19 项，卡在 3 个时点：麻醉前、切皮前、离开手术室前。</li><li>死亡 1.5% → 0.8%，并发症 11.0% → 7.0%（前后对照，不是随机试验）。</li><li>有效的不只是清单，是三个时点把团队按了暂停键。</li></ul>
+  <p class="wmap"><span>→ 这张表</span>开工前 / 隐蔽前 / 付款前，各设一次「暂停核对」。</p>
+  <div class="wsrcs"><a class="wsrc" href="https://pubmed.ncbi.nlm.nih.gov/19144931/" target="_blank" rel="noopener noreferrer">Haynes et al., NEJM 2009 · PMID 19144931 ↗</a><a class="wsrc" href="https://www.who.int/teams/integrated-health-services/patient-safety/research/safe-surgery/tool-and-resources" target="_blank" rel="noopener noreferrer">WHO 工具页 ↗</a></div>
+</article>
+<article class="wcard w-aviation accent-orange reveal">
+  <div class="wcard-top"><span class="wtag">航空</span><span class="wyear">1935</span></div>
+  <h3>飞行检查单</h3>
+  <div class="wmetric"><b>1935</b><small>一次坠毁，让检查单成为航空标准</small></div>
+  
+<div class="aviation-vis" aria-hidden="true">
+  <span class="ghost-year">1935</span>
+  <div class="check-slip">
+    <div class="slip-head">起飞前检查单 <small>示意</small></div>
+    <div class="slip-row"><i>✓</i>升降舵锁 已释放</div>
+    <div class="slip-row"><i>✓</i>襟翼 已设定</div>
+    <div class="slip-row"><i>✓</i>配平 已确认</div>
+    <div class="slip-row"><i>✓</i>燃油 已核对</div>
+  </div>
+</div>
+  <ul class="wpoints"><li>1935-10-30，波音 Model 299 因未解锁升降舵 / 方向舵锁坠毁。</li><li>调查没有发现机械故障：飞机太复杂，一个人记不住所有步骤。</li><li>随后出现分阶段飞行检查单：起飞、巡航、降落前、降落后。</li></ul>
+  <p class="wmap"><span>→ 这张表</span>把「记得做」变成「照着念」；READ-DO 与 DO-CONFIRM 分开。</p>
+  <div class="wsrcs"><a class="wsrc" href="https://www.newyorker.com/magazine/2007/12/10/the-checklist" target="_blank" rel="noopener noreferrer">Atul Gawande · The Checklist (The New Yorker, 2007) ↗</a></div>
+</article>
+<article class="wcard w-fmea accent-red reveal">
+  <div class="wcard-top"><span class="wtag">工程</span><span class="wyear">1949</span></div>
+  <h3>FMEA 失效模式分析</h3>
+  <div class="wmetric"><b>RPN = S × O × D</b><small>严重度 × 发生频度 × 探测难度</small></div>
+  
+<div class="fmea-vis" aria-hidden="true">
+  <div class="fmea-eq"><span><b>S</b><small>严重度</small></span><em>×</em><span><b>O</b><small>频度</small></span><em>×</em><span><b>D</b><small>探测度</small></span><em>=</em><strong>RPN</strong></div>
+  <div class="fmea-scale"><i>1</i><i>2</i><i>3</i><i class="hot">4</i><i class="hot">5</i><i class="hot">6</i><i class="hot">7</i><i class="hot">8</i><i class="hot">9</i><i class="hot">10</i></div>
+</div>
+  <ul class="wpoints"><li>1949 年美军 MIL-P-1629；1960 年代用于 Apollo 计划。</li><li>1970 年代进入汽车业；1993 年 AIAG 发布统一手册；2019 年 AIAG-VDA 用 Action Priority 替代 RPN。</li><li>RPN 只是启发式排序：严重度高必须单独处理，不能被总分掩盖。</li></ul>
+  <p class="wmap"><span>→ 这张表</span>risk_cost_cny 按失败代价排序；金额是示意估算，不冒充精算。</p>
+  <div class="wsrcs"><a class="wsrc" href="https://www.aiag.org/quality/automotive-core-tools/fmea" target="_blank" rel="noopener noreferrer">AIAG FMEA / SAE J1739 ↗</a><a class="wsrc" href="https://www.sae.org/standards/content/j1739_202101/" target="_blank" rel="noopener noreferrer">SAE J1739 ↗</a></div>
+</article>
+<article class="wcard w-poka accent-yellow reveal">
+  <div class="wcard-top"><span class="wtag">制造</span><span class="wyear">1960s</span></div>
+  <h3>Poka-Yoke 防呆</h3>
+  <div class="wmetric"><b>错误做不出来</b><small>不是提醒小心，是让错误动作无法完成</small></div>
+  
+<div class="poka-vis" aria-hidden="true">
+  <div class="poka-row"><span>阶段 2 · 水电</span><i>2 / 4</i></div>
+  <div class="poka-bar"><i></i></div>
+  <div class="poka-lock"><span class="lock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><div><b>进入下一阶段</b><small>闸门未完成，选不了</small></div></div>
+</div>
+  <ul class="wpoints"><li>新乡重夫在丰田体系内提出；最初叫 baka-yoke，后改为 poka-yoke。</li><li>1961 年山田电机：少放一个弹簧，托盘里就多一个，立刻看见。</li><li>两类：预防（做不出来）与检测（立刻发现）。</li></ul>
+  <p class="wmap"><span>→ 这张表</span>闸门未完成，下一阶段的状态就选不了。</p>
+  <div class="wsrcs"><a class="wsrc" href="https://www.lean.org/lexicon-terms/poka-yoke/" target="_blank" rel="noopener noreferrer">Lean Enterprise Institute · Poka-Yoke ↗</a></div>
+</article>
+<article class="wcard w-sre accent-green reveal">
+  <div class="wcard-top"><span class="wtag">软件</span><span class="wyear">SRE</span></div>
+  <h3>无责复盘 Postmortem</h3>
+  <div class="wmetric"><b>written record</b><small>把事故写成可复用的组织记忆</small></div>
+  
+<div class="sre-vis" aria-hidden="true">
+  <div class="sre-steps"><span>发现</span><span>止损</span><span>根因</span><span class="last">行动项</span></div>
+  <div class="sre-track"><i></i><i></i><i></i><i></i></div>
+  <p>“written record of an incident…”<small>— Google SRE Book</small></p>
+</div>
+  <ul class="wpoints"><li>记录影响、时间线、根因、行动项；复盘对事不对人。</li><li>无责不等于无结果：行动项必须有负责人和截止日期。</li><li>每次翻车都应该变成新的检查项或回归测试用例。</li></ul>
+  <p class="wmap"><span>→ 这张表</span>买家每翻一次车，模板里就多一条已知漏项。</p>
+  <div class="wsrcs"><a class="wsrc" href="https://sre.google/sre-book/postmortem-culture/" target="_blank" rel="noopener noreferrer">Google SRE Book · Postmortem Culture ↗</a></div>
+</article>
+<article class="wcard w-cheese accent-purple reveal">
+  <div class="wcard-top"><span class="wtag">系统安全</span><span class="wyear">1990</span></div>
+  <h3>Swiss Cheese Model</h3>
+  <div class="wmetric"><b>多层防线</b><small>事故不是单点失败，是多层漏洞对齐</small></div>
+  
+<div class="cheese-vis" aria-hidden="true">
+  <i></i><i></i><i></i><i></i><span class="cheese-line"></span>
+</div>
+  <ul class="wpoints"><li>James Reason：主动失误 + 潜伏条件，穿透一层层防线。</li><li>只有当各层漏洞在同一时刻对齐，事故才发生。</li><li>不是追责某个人，而是把每一层的洞补上。</li></ul>
+  <p class="wmap"><span>→ 这张表</span>合同、现场、验收三层，各设一道闸门。</p>
+  <div class="wsrcs"><a class="wsrc" href="https://pubmed.ncbi.nlm.nih.gov/10720363/" target="_blank" rel="noopener noreferrer">Reason 2000 · BMJ 320:768–770 · PMID 10720363 ↗</a><a class="wsrc" href="https://doi.org/10.1136/bmj.320.7237.768" target="_blank" rel="noopener noreferrer">BMJ 原文 ↗</a></div>
+</article></div>
+    <p class="world-foot reveal"><span>所以，这张表不是灵感。</span>它是把手术室、驾驶舱和汽车工厂的防错机制，压进 9 个字段。</p>
+  </div>
+</section>
+<section id="validate" class="sec">
+  <div class="wrap">
+    <header class="shead reveal"><p class="eyebrow"><span class="num">05</span>7 天验证</p><div class="shead-row"><h2>先卖 7 天，<br>再决定要不要继续。</h2><p class="lead">不靠感觉。上架草稿后只看三个数：咨询、成交、买家提问。下面的线是建议值，不是市场数据。</p></div></header>
+    <div class="val-grid">
+      <article class="test-card light reveal">
+        <div class="card-top"><span class="tag dark">7 天判定尺</span><span class="lbl">建议值，不是保证</span></div>
+        <h3>咨询不到 3 就停；<br>过 10 且成交 3 单才继续。</h3>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 190" class="gauge" role="img" aria-label="7 天咨询数判定尺：少于 3 咨询止损，10 及以上且成交 3 单为成功"><defs><clipPath id="gclip"><rect x="48" y="82" width="600" height="34" rx="17"/></clipPath></defs><g clip-path="url(#gclip)"><rect x="48" y="82" width="150.0" height="34" fill="#ffe4e0"/><rect x="198.0" y="82" width="350.0" height="34" fill="#ececf0"/><rect x="548.0" y="82" width="100.0" height="34" fill="#d9f4e2"/></g><rect x="48" y="82" width="600" height="34" rx="17" fill="none" stroke="rgba(0,0,0,.12)"/><text x="123.0" y="104" text-anchor="middle" font-size="11" fill="#c9342b" font-weight="600">止损区</text><text x="373.0" y="104" text-anchor="middle" font-size="11" fill="#6e6e73" font-weight="600">观察区</text><text x="598.0" y="104" text-anchor="middle" font-size="11" fill="#1f7a3a" font-weight="600">成功区</text><line x1="48.0" y1="122" x2="48.0" y2="128" stroke="#8e8e93"/><text x="48.0" y="144" text-anchor="middle" font-size="11" fill="#6e6e73" font-family="SF Mono,ui-monospace,Menlo,monospace">0</text><line x1="198.0" y1="122" x2="198.0" y2="128" stroke="#8e8e93"/><text x="198.0" y="144" text-anchor="middle" font-size="11" fill="#6e6e73" font-family="SF Mono,ui-monospace,Menlo,monospace">3</text><line x1="348.0" y1="122" x2="348.0" y2="128" stroke="#8e8e93"/><text x="348.0" y="144" text-anchor="middle" font-size="11" fill="#6e6e73" font-family="SF Mono,ui-monospace,Menlo,monospace">6</text><line x1="498.0" y1="122" x2="498.0" y2="128" stroke="#8e8e93"/><text x="498.0" y="144" text-anchor="middle" font-size="11" fill="#6e6e73" font-family="SF Mono,ui-monospace,Menlo,monospace">9</text><line x1="648.0" y1="122" x2="648.0" y2="128" stroke="#8e8e93"/><text x="648.0" y="144" text-anchor="middle" font-size="11" fill="#6e6e73" font-family="SF Mono,ui-monospace,Menlo,monospace">12</text><line x1="198.0" y1="62" x2="198.0" y2="122" stroke="#ff3b30" stroke-width="2"/><circle cx="198.0" cy="62" r="4" fill="#ff3b30"/><text x="198.0" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#c9342b">止损线 3</text><line x1="548.0" y1="62" x2="548.0" y2="122" stroke="#1f9d45" stroke-width="2"/><circle cx="548.0" cy="62" r="4" fill="#1f9d45"/><text x="548.0" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#1f7a3a">成功线 10</text><text x="48" y="176" font-size="11" fill="#6e6e73">7 天咨询数（人）</text><text x="648" y="176" text-anchor="end" font-size="11" fill="#6e6e73">另：成交 ≥ 3 单才算过线</text></svg>
+        <div class="rule-two">
+          <div class="rule-box stop"><span>止损线</span><b>7 天咨询 &lt; 3</b><small>或首批买家提问 &gt; 2 次 / 单</small></div>
+          <div class="rule-box go"><span>成功线</span><b>咨询 ≥ 10 且 成交 ≥ 3</b><small>最坏结果：7 天 0 成交，损失约 10–15 小时</small></div>
+        </div>
+      </article>
+      <article class="price-card reveal">
+        <div class="card-top"><span class="tag dark">价格对照</span><span class="lbl">第三方榜单口径</span></div>
+        <h3>39.9–79 元，<br>已经有人卖得动。</h3>
+        <div class="price-list">
+<div class="price-row">
+  <div class="price-meta"><b>昕昕子的家</b><span>飞书表</span></div>
+  <div class="price-bar"><i class="pb-blue" style="width:100%"></i></div>
+  <div class="price-num"><b>39.9 元</b><span>累计已售 ≈ 1.7 万</span></div>
+</div>
+<div class="price-row">
+  <div class="price-meta"><b>张路飞</b><span>垂直表</span></div>
+  <div class="price-bar"><i class="pb-green" style="width:33%"></i></div>
+  <div class="price-num"><b>79 元</b><span>累计已售 5,565</span></div>
+</div>
+<div class="price-row">
+  <div class="price-meta"><b>安AN</b><span>飞书模板</span></div>
+  <div class="price-bar"><i class="pb-orange" style="width:10%"></i></div>
+  <div class="price-num"><b>69 元</b><span>累计已售 1,616</span></div>
+</div></div>
+        <div class="baseline"><span>通用 Excel 模板</span><b>中位价 3.43 元</b><small>对照，不是同类垂直表</small></div>
+        <div class="rec-price"><span>建议首发价</span><b>29.9–39.9 元</b></div>
+        <p class="fine">数字为第三方榜单「累计已售」，不是月销；标价 × 已售不等于收入，也未核对评价与开店时长。</p>
+      </article>
+    </div>
+    <div class="steps3 reveal">
+      <div><span class="step-n">01</span><b>写 10 条已知漏项</b><p>例如「没做闭水试验」「尾款先付」。做成漏项测试集。</p></div>
+      <div><span class="step-n">02</span><b>上架草稿，本人确认</b><p>只给草稿，不自动发布；1 张表 + 10 条用例 + 4 张截图 = 可上架。</p></div>
+      <div><span class="step-n">03</span><b>第 7 天看三个数</b><p>咨询、成交、提问；不看「感觉准备好了」。</p></div>
+    </div>
+  </div>
+</section>
+<section id="why" class="sec">
+  <div class="wrap">
+    <header class="shead reveal"><p class="eyebrow"><span class="num">06</span>为什么值钱</p><div class="shead-row"><h2>一张表卖 39.9 元，<br>贵在哪？</h2><p class="lead">通用 Excel 模板中位 3.43 元；垂直流程表卖 39.9–79 元。差价不来自表格，来自「已经有人替你踩过坑」的信任。</p></div></header>
+    <div class="why-grid">
+      <aside class="why-visual light reveal">
+        <figure class="photo-card dark-frame">
+          <img data-img="war" alt="上线作战室，软木板上钉着带红色标记的发布检查表（AI 生成示意图）" width="640" height="480" loading="lazy">
+          <figcaption><b>跨部门上线</b><span>回滚预案是风险成本最高的一行 · 示意图（AI 生成）</span></figcaption>
+        </figure>
+        <div class="why-quote">
+          <span class="lbl">第一性原理</span>
+          <blockquote>损失发生在<br>「漏做的那一步」。</blockquote>
+          <p>所以结构按失败代价排，不按时间顺序排。</p>
+          <div class="why-chips"><span>按失败代价排序</span><span>证据字段</span><span>闸门阻断</span></div>
+        </div>
+      </aside>
+      <div class="q-list reveal">
+<details class="q" open>
+  <summary><span class="q-num">1</span><span class="q-q">惯例与真相</span><span class="q-a">按失败代价排，不按时间顺序</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="q-body"><p>照搬惯例：按时间顺序排步骤、用颜色表示进度、卖「大而全」合集。只是历史习惯：表格必须在 Excel 里、必须配视频教程。客观约束只有一条：损失发生在「漏做的那一步」，所以结构应按失败代价排，而不是按时间排。</p></div>
+</details>
+<details class="q">
+  <summary><span class="q-num">2</span><span class="q-q">基础单元与成本</span><span class="q-a">检查项 ×（证据 + 闸门 + 风险成本）</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="q-body"><p>基础单元＝检查项×（证据字段+闸门规则+风险成本）。基础成本＝收集一手条款 + 结构化 + 三平台适配，机器时间可忽略（本机 4 套 29 行生成+校验 0.16 s）。溢价来自「已经有人帮你踩过坑」的信任，不来自表格本身。</p></div>
+</details>
+<details class="q">
+  <summary><span class="q-num">3</span><span class="q-q">需求是谁的</span><span class="q-a">第一次做、做错很贵的人</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="q-body"><p>是「第一次做、做错很贵」的人。原始问题（漏项和顺序错）依然存在。可直接删：装饰性封面、超过 3 个的视图、讲表格操作的长视频。先删再优化，最后才上自动化（MCP 直建表）。</p></div>
+</details>
+<details class="q">
+  <summary><span class="q-num">4</span><span class="q-q">规模极大时</span><span class="q-a">一份 schema + 条款库，脚本生成三端</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="q-body"><p>如果卖 10 万份，问题变成「条款会过期、平台字段会变」。从零重做：只维护一份 schema + 条款库，三平台版本都由脚本生成，每次更新跑校验和漏项测试。</p></div>
+</details>
+<details class="q">
+  <summary><span class="q-num">5</span><span class="q-q">护城河</span><span class="q-a">漏项测试集 × 条款出处库 × 更新节奏</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="q-body"><p>静态表格一天就能被抄。能留下来的是：漏项测试集、条款出处库、更新节奏、买家反馈回流。对手抄走 v1，你在发 v3 和更新日志。</p></div>
+</details>
+<details class="q">
+  <summary><span class="q-num">6</span><span class="q-q">赚钱还是创造价值</span><span class="q-a">先减少真实损失，赚钱是结果</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="q-body"><p>目标是减少真实损失，赚钱是结果。最坏结果：7 天 0 成交，损失约 10–15 小时。能接受。不愿面对的坏消息：买家可能更想要「有人帮我看」的服务而不是表格；你在装修领域不是专家，需要条款出处来补可信度。沉没成本：前 5 个方向的建站时间不应影响本方向的止损判断。</p></div>
+</details>
+<details class="q">
+  <summary><span class="q-num">7</span><span class="q-q">砍掉 30% 冗余</span><span class="q-a">砍视图、合集、长教程、自研平台</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="q-body"><p>砍：多余视图、泛场景合集、长教程、自研平台。驱动力：把设计里的「状态与反馈」能力换成可卖的结构化产品，并为 HMI 作品集积累「状态机+防呆」的案例。危机处理：平台规则变动时，先下架争议内容，保留 schema 与条款库，换渠道发布。</p></div>
+</details></div>
+    </div>
+    <div class="action-strip reveal">
+      <div><span class="lbl">结论与行动</span><h3>先做一张表，别做一套平台。</h3></div>
+      <ol>
+        <li>首发只做「装修开工前 30 天」一张表，三平台同源生成。</li>
+        <li>本周写完 10 条已知漏项用例和条款出处表，再开始做截图。</li>
+        <li>上架草稿交给本人确认；7 天按成功线 / 止损线（建议值）判定。</li>
+      </ol>
+    </div>
+    <details class="deep reveal">
+      <summary><span>产品底稿：专家四问、一手素材与重写后的需求</span><span class="deep-hint"><span class="when-closed">展开</span><span class="when-open">收起</span></span></summary>
+      <div class="deep-body prose"><h4 class="minihead">① 顶尖专家会做、但你没要求的事</h4>
 <ol><li>先做失败模式清单（FMEA）：每一步写「漏了会怎样、多久才发现、损失多少」。排序依据是严重度×发生频度×难发现程度，不按装修/婚礼的时间顺序。</li><li>区分「检查项」和「闸门」：闸门没勾完，下一阶段的状态就选不了（防呆，Poka-Yoke）。普通表格只做到提醒，专家做到阻断。</li><li>每一行写清证据字段：拍照、签字、合同条款页码。没有证据的「已完成」按未完成算。</li><li>给模板配一份「已知漏项」测试集（例如：没做闭水试验、尾款先付），每次改模板都跑一遍，确认这些漏项仍然会被标红。</li><li>写退出条件：什么情况下这张表不适用（如精装房只做软装），避免买家误用后差评。</li><li>做版本号和变更日志：平台字段或公式变了要能追溯，这样复购和更新服务才说得清。</li></ol>
-<h3>② 应该从哪些原始一手素材入手</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>素材</th><th>为什么是一手</th><th>获取方式（不碰风控）</th></tr></thead><tbody><tr><td class="n">01</td><td>标准合同示范文本（如住宅装饰装修施工合同示范文本）</td><td>条款原文，责任与付款节点的出处</td><td>政府/行业协会公开下载</td></tr><tr><td class="n">02</td><td>国家/行业验收规范（如 GB 50210 建筑装饰装修工程质量验收标准、GB 50327 住宅装饰装修工程施工规范）</td><td>闭水、隐蔽工程等检查点的原始要求</td><td>标准公开信息平台检索条目号，引用条款编号即可</td></tr><tr><td class="n">03</td><td>使馆/签证中心官方材料清单</td><td>签证场景唯一权威来源</td><td>官网 PDF，按日期存档</td></tr><tr><td class="n">04</td><td>真实翻车复盘：自己或亲友的聊天记录、付款截图、返工单（脱敏）</td><td>漏项发生的真实位置与损失金额</td><td>本人提供，不爬取平台</td></tr><tr><td class="n">05</td><td>上线事故复盘（Postmortem）公开文档</td><td>跨部门上线场景的失败链条</td><td>公司公开博客、Google SRE 书等</td></tr><tr><td class="n">06</td><td>已购竞品表格的结构（字段/视图/公式数量），只记结构不搬内容</td><td>判断差异点</td><td>本人购买后自用拆解，不转售</td></tr></tbody></table></div>
-<h3>③ 具体方法与专业工具</h3>
+<h4 class="minihead">② 应该从哪些原始一手素材入手</h4>
+<div class="tw"><table class="data-table"><thead><tr><th class="n">#</th><th>素材</th><th>为什么是一手</th><th>获取方式（不碰风控）</th></tr></thead><tbody><tr><td class="n">01</td><td>标准合同示范文本（如住宅装饰装修施工合同示范文本）</td><td>条款原文，责任与付款节点的出处</td><td>政府/行业协会公开下载</td></tr><tr><td class="n">02</td><td>国家/行业验收规范（如 GB 50210 建筑装饰装修工程质量验收标准、GB 50327 住宅装饰装修工程施工规范）</td><td>闭水、隐蔽工程等检查点的原始要求</td><td>标准公开信息平台检索条目号，引用条款编号即可</td></tr><tr><td class="n">03</td><td>使馆/签证中心官方材料清单</td><td>签证场景唯一权威来源</td><td>官网 PDF，按日期存档</td></tr><tr><td class="n">04</td><td>真实翻车复盘：自己或亲友的聊天记录、付款截图、返工单（脱敏）</td><td>漏项发生的真实位置与损失金额</td><td>本人提供，不爬取平台</td></tr><tr><td class="n">05</td><td>上线事故复盘（Postmortem）公开文档</td><td>跨部门上线场景的失败链条</td><td>公司公开博客、Google SRE 书等</td></tr><tr><td class="n">06</td><td>已购竞品表格的结构（字段/视图/公式数量），只记结构不搬内容</td><td>判断差异点</td><td>本人购买后自用拆解，不转售</td></tr></tbody></table></div>
+<h4 class="minihead">③ 具体方法与专业工具</h4>
 <ul><li>方法：FMEA（RPN=严重度×频度×探测度）、检查清单设计（READ-DO / DO-CONFIRM 两类，Gawande《清单革命》）、Poka-Yoke 防呆、Pre-mortem 事前验尸、状态机建模（未开始→进行中→待验收→已完成/已退回）。</li><li>表格工程：Table Schema（frictionless）定义字段约束；飞书多维表格的单选/公式/自动化；Notion Status/Formula/Relation；Excel 数据验证 + 条件格式。</li><li>AI 侧：结构化输出校验（instructor / pydantic-ai），模型回退（litellm fallbacks / FallbackModel），Eval 回归（promptfoo），人工闸门（LangGraph interrupt）。</li><li>度量：首次使用完成率、漏项检出率（对已知漏项集）、买家提问次数/单、退款率。</li></ul>
-<h3>④ 你我之外的客观依据</h3>
+<h4 class="minihead">④ 你我之外的客观依据</h4>
 <ul><li>机器可复现：frictionless 校验报告（本站 trials/t3_out.json）——坏数据必须被拦下，好数据必须通过。</li><li>规范可对照：每个检查项能回指到合同示范文本条款或国标条款编号；回指不上的标「经验项」。</li><li>市场可观察：同类商品已售量（第三方榜单累计口径，非月销）——昕昕子的家 39.9 元/≈1.7万、张路飞 79 元/5565、安AN 飞书模板 69 元/1616；通用 Excel 模板中位 3.43 元作对照。</li><li>用户行为可测：7 天上架草稿后的咨询数、成交数、退款数，以及买家在表格中实际勾选的进度（需买家授权分享）。</li></ul>
-<h3>重写后的需求</h3>
+<h4 class="minihead">重写后的需求</h4>
 <p>为处在高试错成本节点的人（首发：装修开工前 30 天的业主；候选：婚礼筹备、跨部门上线、签证递签），做一套「可照抄」的流程表模板包：同一份 Table Schema 生成飞书多维表格、Notion、Excel 三个版本。</p>
-<ul><li>每一行检查项必须带：阶段、类型（合同/现场/验收/资金/风险/材料）、状态、风险成本估算（标明「推断」）、证据字段、依据出处（条款号或「经验项」）。</li><li>关键节点设为闸门：闸门项未完成时，遗漏风险公式把该阶段标红，付款类节点必须有签字证据。</li><li>发货前必须通过：frictionless 校验 0 错误；已知漏项测试集（≥10 条）全部被标红；三个平台导入后字段类型一致（人工截图核对）。</li><li>7 天验证：成功线建议值＝咨询≥10 且成交≥3；止损线建议值＝7 天咨询&lt;3 或首批买家提问&gt;2 次/单。以上为建议值，不是市场数据。</li><li>不做：医疗/财务承诺、搬运他人表格、低于 9.9 元的通用表；所有上架与对外动作只给草稿，由本人确认后执行。</li></ul><figure class="inline-img"><img data-img="site" alt="卫生间闭水试验现场，夹板上是绿色表头检查表" width="640" height="480"><figcaption>闭水试验 48 小时：典型的「闸门项」（示意图，AI 生成）</figcaption></figure></section><section id="salary"><header class="sh"><span class="no">02</span><div><h2>四档年薪的 AI 用法</h2><p class="lead">区别不在 prompt，而在谁定义裁判、谁掌握验证回路。下面每一档都落到方向 06 上。</p></div></header><div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>层级</th><th>AI 角色</th><th>人做什么</th><th>方向 06 的具体工作流</th><th>护城河</th></tr></thead><tbody><tr><td class="n">01</td><td>30–80w</td><td>生成初稿、整理条款</td><td>定字段框架、全量审核</td><td>AI 把合同示范文本拆成检查项草稿 → 人删改 → frictionless 校验 → 导入三平台截图</td><td>交付速度和细节准确</td></tr><tr><td class="n">02</td><td>100–300w</td><td>自动化实验台</td><td>设计假设、读失败案例</td><td>同一场景让 2 个模型各生成一版字段 → promptfoo 用已知漏项集打分 → 只看没检出的漏项</td><td>有自己的漏项测试集，别人没有</td></tr><tr><td class="n">03</td><td>500w–千万</td><td>红队与评估设计者</td><td>定义「什么算漏项」的新标尺</td><td>建立 RPN 评分标准并公开方法；让 AI 扮演偷工减料的施工方、临时加需求的业务方去攻击模板</td><td>评估标准本身成为行业参照</td></tr><tr><td class="n">04</td><td>上亿</td><td>决策沙盘</td><td>决定押哪条路线</td><td>用 AI 推演：装修/婚礼/签证/上线哪个场景复购高、平台政策风险低、可扩到 B 端；只给概率和反方论点</td><td>路线判断与资源分配权</td></tr></tbody></table></div>
-<h3>现在就能跑的工作流（个人、零额外资源）</h3>
-<ol><li>裁判先行：写 10 条已知漏项用例（如「尾款在竣工验收前支付」），存成 evals/known_misses.yaml。</li><li>生成：让模型按 Table Schema 输出 JSON（instructor 校验，不合规自动重试 2 次）。</li><li>验证：frictionless 跑 0 错误 + 漏项用例全部标红，才算一版合格。</li><li>对抗：换一个模型扮演「最想省钱的施工方」，找它能钻的空子，补成新用例。</li><li>交付：同一 schema 导出三平台；变更写入 CHANGELOG，版本号+1。</li></ol>
-<p class="note">对你转 HMI 的直接迁移：座舱交互方案也可以这样做——先写「驾驶分心 &gt; 2 秒」之类的判定用例，再让 AI 批量生成方案去撞这些用例。</p></section><section id="github"><header class="sh"><span class="no">03</span><div><h2>GitHub 20 个项目：统一样题与排名</h2><p class="lead">检索日期 2026-12-17 03:45–03:50（上海时间）；查询词见 samples/verified-repos.json。每个项目都经 listCommits 取到默认分支最新 commit。</p></div></header>
-<div class="unified"><h3>统一样题</h3><p>输入：一个高试错场景（首测：装修开工前）的原始条款与避坑清单（合同示范文本条款 + 个人翻车记录，脱敏）→ 本地客户端协同远程大模型 + 本地模型 + 多智能体，生成防呆字段结构、条件校验公式、异常预警规则，并导出可导入飞书多维表格 / Notion / Excel 的模板包。</p>
-<div class="two"><div><h4>交付物</h4><ul><li>template-pack/*.csv（每场景一份）</li><li>table-schema.json（字段约束）</li><li>platform-mapping.json（三平台字段类型与公式）</li><li>校验报告（frictionless）与运行日志（checkpoint 记录）</li></ul></div>
-<div><h4>通过标准</h4><ol><li>frictionless 校验：正常模板 0 错误；坏样例必须报出 constraint / type / unique / primary-key 错误</li><li>远程模型超时 → 自动换本地模型，流程不中断，日志可见 fallback</li><li>人工退回某一段 → 只重跑该段，其余字段不变（可比对 regen 标记）</li><li>三平台导入后字段类型一致（人工截图核对，未自动化）</li></ol></div></div>
-<p class="small">纳入范围：能参与上述链路任一环节的开源项目。排除：microsoft/autogen（已 archived）、exceljs/exceljs（最近提交 2024-01-12）。评分：业务适配 40 + 本地与远程协同 30 + 运行追踪与恢复 20 + 维护与许可 10，Stars 只在同分时参考。实纳 20 个。</p></div>
-<h3>加权得分</h3><div class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" role="img" aria-label="20 个项目加权得分" font-family="PingFang SC,Noto Sans SC,sans-serif">
-<text x="250" y="24" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">01 langchain-ai/langgraph</text>
-<rect x="260.0" y="12" width="145.6" height="16" fill="#1f4a3a"/>
-<rect x="405.6" y="12" width="145.6" height="16" fill="#2f6450"/>
-<rect x="551.2" y="12" width="112.0" height="16" fill="#8a9a7b"/>
-<rect x="663.2" y="12" width="56.0" height="16" fill="#b3341f"/>
-<text x="727.2" y="25" font-size="12" fill="#1d211e" font-weight="700">82</text>
-<text x="890" y="25" text-anchor="end" font-size="11" fill="#1f4a3a">实测通过</text>
-<text x="250" y="50" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">02 567-labs/instructor</text>
-<rect x="260.0" y="38" width="168.0" height="16" fill="#1f4a3a"/>
-<rect x="428.0" y="38" width="145.6" height="16" fill="#2f6450"/>
-<rect x="573.6" y="38" width="78.4" height="16" fill="#8a9a7b"/>
-<rect x="652.0" y="38" width="50.4" height="16" fill="#b3341f"/>
-<text x="710.4" y="51" font-size="12" fill="#1d211e" font-weight="700">79</text>
-<text x="890" y="51" text-anchor="end" font-size="11" fill="#b3341f">实测受限</text>
-<text x="250" y="76" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">03 n8n-io/n8n</text>
-<rect x="260.0" y="64" width="168.0" height="16" fill="#1f4a3a"/>
-<rect x="428.0" y="64" width="134.4" height="16" fill="#2f6450"/>
-<rect x="562.4" y="64" width="95.2" height="16" fill="#8a9a7b"/>
-<rect x="657.6" y="64" width="39.2" height="16" fill="#b3341f"/>
-<text x="704.8" y="77" font-size="12" fill="#1d211e" font-weight="700">78</text>
-<text x="890" y="77" text-anchor="end" font-size="11" fill="#b3341f">实测受限</text>
-<text x="250" y="102" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">04 langgenius/dify</text>
-<rect x="260.0" y="90" width="156.8" height="16" fill="#1f4a3a"/>
-<rect x="416.8" y="90" width="145.6" height="16" fill="#2f6450"/>
-<rect x="562.4" y="90" width="84.0" height="16" fill="#8a9a7b"/>
-<rect x="646.4" y="90" width="39.2" height="16" fill="#b3341f"/>
-<text x="693.6" y="103" font-size="12" fill="#1d211e" font-weight="700">76</text>
-<text x="890" y="103" text-anchor="end" font-size="11" fill="#5d625b">源码或文档可见</text>
-<text x="250" y="128" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">05 makenotion/notion-mcp-server</text>
-<rect x="260.0" y="116" width="196.0" height="16" fill="#1f4a3a"/>
-<rect x="456.0" y="116" width="123.2" height="16" fill="#2f6450"/>
-<rect x="579.2" y="116" width="56.0" height="16" fill="#8a9a7b"/>
-<rect x="635.2" y="116" width="50.4" height="16" fill="#b3341f"/>
-<text x="693.6" y="129" font-size="12" fill="#1d211e" font-weight="700">76</text>
-<text x="890" y="129" text-anchor="end" font-size="11" fill="#5d625b">源码或文档可见</text>
-<text x="250" y="154" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">06 larksuite/lark-openapi-mcp</text>
-<rect x="260.0" y="142" width="212.8" height="16" fill="#1f4a3a"/>
-<rect x="472.8" y="142" width="123.2" height="16" fill="#2f6450"/>
-<rect x="596.0" y="142" width="56.0" height="16" fill="#8a9a7b"/>
-<rect x="652.0" y="142" width="33.6" height="16" fill="#b3341f"/>
-<text x="693.6" y="155" font-size="12" fill="#1d211e" font-weight="700">76</text>
-<text x="890" y="155" text-anchor="end" font-size="11" fill="#5d625b">源码或文档可见</text>
-<text x="250" y="180" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">07 pydantic/pydantic-ai</text>
-<rect x="260.0" y="168" width="134.4" height="16" fill="#1f4a3a"/>
-<rect x="394.4" y="168" width="145.6" height="16" fill="#2f6450"/>
-<rect x="540.0" y="168" width="84.0" height="16" fill="#8a9a7b"/>
-<rect x="624.0" y="168" width="56.0" height="16" fill="#b3341f"/>
-<text x="688.0" y="181" font-size="12" fill="#1d211e" font-weight="700">75</text>
-<text x="890" y="181" text-anchor="end" font-size="11" fill="#5d625b">源码或文档可见</text>
-<text x="250" y="206" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">08 frictionlessdata/frictionless-py</text>
-<rect x="260.0" y="194" width="190.4" height="16" fill="#1f4a3a"/>
-<rect x="450.4" y="194" width="100.8" height="16" fill="#2f6450"/>
-<rect x="551.2" y="194" width="72.8" height="16" fill="#8a9a7b"/>
-<rect x="624.0" y="194" width="44.8" height="16" fill="#b3341f"/>
-<text x="676.8" y="207" font-size="12" fill="#1d211e" font-weight="700">73</text>
-<text x="890" y="207" text-anchor="end" font-size="11" fill="#1f4a3a">实测通过</text>
-<text x="250" y="232" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">09 promptfoo/promptfoo</text>
-<rect x="260.0" y="220" width="134.4" height="16" fill="#1f4a3a"/>
-<rect x="394.4" y="220" width="134.4" height="16" fill="#2f6450"/>
-<rect x="528.8" y="220" width="78.4" height="16" fill="#8a9a7b"/>
-<rect x="607.2" y="220" width="56.0" height="16" fill="#b3341f"/>
-<text x="671.2" y="233" font-size="12" fill="#1d211e" font-weight="700">72</text>
-<text x="890" y="233" text-anchor="end" font-size="11" fill="#5d625b">源码或文档可见</text>
-<text x="250" y="258" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">10 teableio/teable</text>
-<rect x="260.0" y="246" width="190.4" height="16" fill="#1f4a3a"/>
-<rect x="450.4" y="246" width="100.8" height="16" fill="#2f6450"/>
-<rect x="551.2" y="246" width="67.2" height="16" fill="#8a9a7b"/>
-<rect x="618.4" y="246" width="39.2" height="16" fill="#b3341f"/>
-<text x="665.6" y="259" font-size="12" fill="#1d211e" font-weight="700">71</text>
-<text x="890" y="259" text-anchor="end" font-size="11" fill="#5d625b">源码或文档可见</text>
-<text x="250" y="284" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">11 BerriAI/litellm</text>
-<rect x="260.0" y="272" width="89.6" height="16" fill="#1f4a3a"/>
-<rect x="349.6" y="272" width="162.4" height="16" fill="#2f6450"/>
-<rect x="512.0" y="272" width="84.0" height="16" fill="#8a9a7b"/>
-<rect x="596.0" y="272" width="44.8" height="16" fill="#b3341f"/>
-<text x="648.8" y="285" font-size="12" fill="#1d211e" font-weight="700">68</text>
-<text x="890" y="285" text-anchor="end" font-size="11" fill="#5d625b">源码或文档可见</text>
-<text x="250" y="310" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">12 crewAIInc/crewAI</text>
-<rect x="260.0" y="298" width="123.2" height="16" fill="#1f4a3a"/>
-<rect x="383.2" y="298" width="134.4" height="16" fill="#2f6450"/>
-<rect x="517.6" y="298" width="67.2" height="16" fill="#8a9a7b"/>
-<rect x="584.8" y="298" width="56.0" height="16" fill="#b3341f"/>
-<text x="648.8" y="311" font-size="12" fill="#1d211e" font-weight="700">68</text>
-<text x="890" y="311" text-anchor="end" font-size="11" fill="#5d625b">源码或文档可见</text>
-<text x="250" y="336" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">13 baserow/baserow</text>
-<rect x="260.0" y="324" width="179.2" height="16" fill="#1f4a3a"/>
-<rect x="439.2" y="324" width="95.2" height="16" fill="#2f6450"/>
-<rect x="534.4" y="324" width="61.6" height="16" fill="#8a9a7b"/>
-<rect x="596.0" y="324" width="39.2" height="16" fill="#b3341f"/>
-<text x="643.2" y="337" font-size="12" fill="#1d211e" font-weight="700">67</text>
-<text x="890" y="337" text-anchor="end" font-size="11" fill="#5d625b">源码或文档可见</text>
-<text x="250" y="362" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">14 leemysw/feishu-docx</text>
-<rect x="260.0" y="350" width="184.8" height="16" fill="#1f4a3a"/>
-<rect x="444.8" y="350" width="100.8" height="16" fill="#2f6450"/>
-<rect x="545.6" y="350" width="44.8" height="16" fill="#8a9a7b"/>
-<rect x="590.4" y="350" width="44.8" height="16" fill="#b3341f"/>
-<text x="643.2" y="363" font-size="12" fill="#1d211e" font-weight="700">67</text>
-<text x="890" y="363" text-anchor="end" font-size="11" fill="#5d625b">源码或文档可见</text>
-<text x="250" y="388" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">15 nocodb/nocodb</text>
-<rect x="260.0" y="376" width="179.2" height="16" fill="#1f4a3a"/>
-<rect x="439.2" y="376" width="84.0" height="16" fill="#2f6450"/>
-<rect x="523.2" y="376" width="61.6" height="16" fill="#8a9a7b"/>
-<rect x="584.8" y="376" width="39.2" height="16" fill="#b3341f"/>
-<text x="632.0" y="389" font-size="12" fill="#1d211e" font-weight="700">65</text>
-<text x="890" y="389" text-anchor="end" font-size="11" fill="#5d625b">源码或文档可见</text>
-<text x="250" y="414" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">16 ollama/ollama</text>
-<rect x="260.0" y="402" width="100.8" height="16" fill="#1f4a3a"/>
-<rect x="360.8" y="402" width="156.8" height="16" fill="#2f6450"/>
-<rect x="517.6" y="402" width="44.8" height="16" fill="#8a9a7b"/>
-<rect x="562.4" y="402" width="56.0" height="16" fill="#b3341f"/>
-<text x="626.4" y="415" font-size="12" fill="#1d211e" font-weight="700">64</text>
-<text x="890" y="415" text-anchor="end" font-size="11" fill="#5d625b">源码或文档可见</text>
-<text x="250" y="440" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">17 fivetran/great_expectations</text>
-<rect x="260.0" y="428" width="156.8" height="16" fill="#1f4a3a"/>
-<rect x="416.8" y="428" width="67.2" height="16" fill="#2f6450"/>
-<rect x="484.0" y="428" width="84.0" height="16" fill="#8a9a7b"/>
-<rect x="568.0" y="428" width="50.4" height="16" fill="#b3341f"/>
-<text x="626.4" y="441" font-size="12" fill="#1d211e" font-weight="700">64</text>
-<text x="890" y="441" text-anchor="end" font-size="11" fill="#5d625b">源码或文档可见</text>
-<text x="250" y="466" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">18 temporalio/temporal</text>
-<rect x="260.0" y="454" width="78.4" height="16" fill="#1f4a3a"/>
-<rect x="338.4" y="454" width="100.8" height="16" fill="#2f6450"/>
-<rect x="439.2" y="454" width="112.0" height="16" fill="#8a9a7b"/>
-<rect x="551.2" y="454" width="56.0" height="16" fill="#b3341f"/>
-<text x="615.2" y="467" font-size="12" fill="#1d211e" font-weight="700">62</text>
-<text x="890" y="467" text-anchor="end" font-size="11" fill="#5d625b">源码或文档可见</text>
-<text x="250" y="492" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">19 apitable/apitable</text>
-<rect x="260.0" y="480" width="168.0" height="16" fill="#1f4a3a"/>
-<rect x="428.0" y="480" width="78.4" height="16" fill="#2f6450"/>
-<rect x="506.4" y="480" width="56.0" height="16" fill="#8a9a7b"/>
-<rect x="562.4" y="480" width="33.6" height="16" fill="#b3341f"/>
-<text x="604.0" y="493" font-size="12" fill="#1d211e" font-weight="700">60</text>
-<text x="890" y="493" text-anchor="end" font-size="11" fill="#5d625b">源码或文档可见</text>
-<text x="250" y="518" text-anchor="end" font-size="12" fill="#1d211e" font-family="IBM Plex Mono,ui-monospace,monospace">20 BlueSkyXN/XTF</text>
-<rect x="260.0" y="506" width="184.8" height="16" fill="#1f4a3a"/>
-<rect x="444.8" y="506" width="56.0" height="16" fill="#2f6450"/>
-<rect x="500.8" y="506" width="44.8" height="16" fill="#8a9a7b"/>
-<rect x="545.6" y="506" width="33.6" height="16" fill="#b3341f"/>
-<text x="587.2" y="519" font-size="12" fill="#1d211e" font-weight="700">57</text>
-<text x="890" y="519" text-anchor="end" font-size="11" fill="#5d625b">源码或文档可见</text>
-<rect x="260" y="534" width="10" height="10" fill="#1f4a3a"/><text x="274" y="543" font-size="11" fill="#5d625b">业务适配</text>
-<rect x="380" y="534" width="10" height="10" fill="#2f6450"/><text x="394" y="543" font-size="11" fill="#5d625b">本地远程协同</text>
-<rect x="500" y="534" width="10" height="10" fill="#8a9a7b"/><text x="514" y="543" font-size="11" fill="#5d625b">运行追踪恢复</text>
-<rect x="620" y="534" width="10" height="10" fill="#b3341f"/><text x="634" y="543" font-size="11" fill="#5d625b">维护许可</text>
-</svg></div>
-<h3>排名总表</h3>
-<div class="tw"><table class="ledger dense"><thead><tr><th class="n">#</th><th>项目</th><th>commit</th><th>得分</th><th>状态</th><th>核心机制</th></tr></thead><tbody><tr class="hot"><td class="n">01</td><td><a href="#r01">langchain-ai/langgraph</a><br><span class="small">★46399 · MIT</span></td><td class="mono">7e673f6<br><span class="small">2026-12-16</span></td><td class="mono b">82</td><td><span class="st st-ok">实测通过</span></td><td>StateGraph 有状态图 + Checkpointer 每步存档 + interrupt() 人工闸门，Command(resume) 从断点续跑</td></tr><tr class="hot"><td class="n">02</td><td><a href="#r02">567-labs/instructor</a><br><span class="small">★14193 · MIT</span></td><td class="mono">b01fff4<br><span class="small">2026-11-26</span></td><td class="mono b">79</td><td><span class="st st-lim">实测受限</span></td><td>用 Pydantic 模型约束 LLM 输出，校验失败时把错误信息回灌模型重试（max_retries），支持 OpenAI/Anthropic/Ollama 等 provider</td></tr><tr class="hot"><td class="n">03</td><td><a href="#r03">n8n-io/n8n</a><br><span class="small">★214352 · Sustainable Use（非 OSI）</span></td><td class="mono">646dca8<br><span class="small">2026-12-16</span></td><td class="mono b">78</td><td><span class="st st-lim">实测受限</span></td><td>可视化节点工作流 + 执行记录（Executions）+ 节点级 Retry On Fail / Error Workflow；有飞书外的 Notion、HTTP、AI Agent 节点</td></tr><tr class=""><td class="n">04</td><td><a href="#r04">langgenius/dify</a><br><span class="small">★163164 · Dify Open Source License（附加条件）</span></td><td class="mono">0c286b8<br><span class="small">2026-12-16</span></td><td class="mono b">76</td><td><span class="st st-doc">源码或文档可见</span></td><td>Workflow/Chatflow 画布，节点含 LLM、代码、条件分支、迭代；模型供应商可同时接远程 API 与本地 Ollama/Xinference</td></tr><tr class=""><td class="n">05</td><td><a href="#r05">makenotion/notion-mcp-server</a><br><span class="small">★4750 · MIT</span></td><td class="mono">a4c90f6<br><span class="small">2026-12-10</span></td><td class="mono b">76</td><td><span class="st st-doc">源码或文档可见</span></td><td>Notion 官方 MCP Server，把 Notion API（建页面、建数据库、写属性）暴露为 MCP 工具</td></tr><tr class=""><td class="n">06</td><td><a href="#r06">larksuite/lark-openapi-mcp</a><br><span class="small">★890 · MIT</span></td><td class="mono">2192035<br><span class="small">2025-08-14</span></td><td class="mono b">76</td><td><span class="st st-doc">源码或文档可见</span></td><td>飞书官方 OpenAPI MCP：把多维表格（bitable）建表、增删字段、写记录等接口暴露为工具</td></tr><tr class=""><td class="n">07</td><td><a href="#r07">pydantic/pydantic-ai</a><br><span class="small">★21731 · MIT</span></td><td class="mono">93eb5ce<br><span class="small">2026-12-16</span></td><td class="mono b">75</td><td><span class="st st-doc">源码或文档可见</span></td><td>类型安全的 Agent 框架：output_type 结构化输出、FallbackModel 模型回退、依赖注入</td></tr><tr class=""><td class="n">08</td><td><a href="#r08">frictionlessdata/frictionless-py</a><br><span class="small">★864 · MIT</span></td><td class="mono">a89290d<br><span class="small">2026-11-24</span></td><td class="mono b">73</td><td><span class="st st-ok">实测通过</span></td><td>Table Schema：字段类型、required/unique/enum/minimum/pattern 约束 + 主键，validate 给出逐格错误报告</td></tr><tr class=""><td class="n">09</td><td><a href="#r09">promptfoo/promptfoo</a><br><span class="small">★28507 · MIT</span></td><td class="mono">deffcca<br><span class="small">2026-12-16</span></td><td class="mono b">72</td><td><span class="st st-doc">源码或文档可见</span></td><td>YAML 写测试用例与断言，对多个模型/提示批量跑 Eval，支持红队</td></tr><tr class=""><td class="n">10</td><td><a href="#r10">teableio/teable</a><br><span class="small">★22103 · NOASSERTION（以仓库 LICENSE 为准）</span></td><td class="mono">2760a6c<br><span class="small">2026-12-16</span></td><td class="mono b">71</td><td><span class="st st-doc">源码或文档可见</span></td><td>基于 Postgres 的开源多维表格，字段类型/公式/视图与飞书多维表格接近，可自托管</td></tr><tr class=""><td class="n">11</td><td><a href="#r11">BerriAI/litellm</a><br><span class="small">★65154 · MIT（enterprise 目录除外）</span></td><td class="mono">4bcf717<br><span class="small">2026-12-16</span></td><td class="mono b">68</td><td><span class="st st-doc">源码或文档可见</span></td><td>统一网关：100+ 模型统一成 OpenAI 格式，带 timeout、fallbacks、重试与成本记录</td></tr><tr class=""><td class="n">12</td><td><a href="#r12">crewAIInc/crewAI</a><br><span class="small">★61954 · MIT</span></td><td class="mono">5b7c413<br><span class="small">2026-12-16</span></td><td class="mono b">68</td><td><span class="st st-doc">源码或文档可见</span></td><td>角色化多 Agent（Agent/Task/Crew）+ Flow 事件编排，可接本地与远程模型</td></tr><tr class=""><td class="n">13</td><td><a href="#r13">baserow/baserow</a><br><span class="small">★6564 · MIT 核心 + 付费版目录</span></td><td class="mono">acc4439<br><span class="small">2026-12-16</span></td><td class="mono b">67</td><td><span class="st st-doc">源码或文档可见</span></td><td>开源无代码数据库，字段/公式/表单/自动化，可自托管</td></tr><tr class=""><td class="n">14</td><td><a href="#r14">leemysw/feishu-docx</a><br><span class="small">★280 · MIT</span></td><td class="mono">ce5a233<br><span class="small">2026-11-15</span></td><td class="mono b">67</td><td><span class="st st-doc">源码或文档可见</span></td><td>飞书文档/表格/多维表格 ↔ Markdown 双向导出写入，CLI/TUI，OAuth 2.0</td></tr><tr class=""><td class="n">15</td><td><a href="#r15">nocodb/nocodb</a><br><span class="small">★65747 · NOASSERTION（以仓库 LICENSE 为准）</span></td><td class="mono">df0c0d0<br><span class="small">2026-12-16</span></td><td class="mono b">65</td><td><span class="st st-doc">源码或文档可见</span></td><td>把 MySQL/Postgres/SQLite 变成表格界面，含 Kanban/Gallery/Form 视图与 REST API</td></tr><tr class=""><td class="n">16</td><td><a href="#r16">ollama/ollama</a><br><span class="small">★190391 · MIT</span></td><td class="mono">2437e99<br><span class="small">2026-12-16</span></td><td class="mono b">64</td><td><span class="st st-doc">源码或文档可见</span></td><td>本地运行开源模型，提供 OpenAI 兼容接口</td></tr><tr class=""><td class="n">17</td><td><a href="#r17">fivetran/great_expectations</a><br><span class="small">★11992 · Apache-2.0</span></td><td class="mono">8af0e83<br><span class="small">2026-12-15</span></td><td class="mono b">64</td><td><span class="st st-doc">源码或文档可见</span></td><td>Expectation Suite 声明式数据断言 + Data Docs 报告（仓库由 great-expectations 组织迁到 fivetran，旧地址重定向）</td></tr><tr class=""><td class="n">18</td><td><a href="#r18">temporalio/temporal</a><br><span class="small">★25110 · MIT</span></td><td class="mono">6ceffa1<br><span class="small">2026-12-16</span></td><td class="mono b">62</td><td><span class="st st-doc">源码或文档可见</span></td><td>持久化执行：工作流每一步事件溯源，进程崩溃后从历史重放继续，Activity 自带超时与重试策略</td></tr><tr class=""><td class="n">19</td><td><a href="#r19">apitable/apitable</a><br><span class="small">★15693 · AGPL-3.0</span></td><td class="mono">c9255a7<br><span class="small">2026-09-06</span></td><td class="mono b">60</td><td><span class="st st-doc">源码或文档可见</span></td><td>API 优先的开源多维表格，支持嵌入与 REST API</td></tr><tr class=""><td class="n">20</td><td><a href="#r20">BlueSkyXN/XTF</a><br><span class="small">★36 · GPL-3.0</span></td><td class="mono">fc26633<br><span class="small">2026-09-11</span></td><td class="mono b">57</td><td><span class="st st-doc">源码或文档可见</span></td><td>本地 XLSX/CSV 同步到飞书多维表格与电子表格（作者原 Feishu-Bitable-Python-API 已停更并指向此仓库）</td></tr></tbody></table></div>
-<h3>三分支总图</h3>
-<div class="branch" id="branch"><div class="tabs" role="tablist">
-<button class="on" data-b="n" role="tab">正常执行</button><button data-b="t" role="tab">模型超时</button><button data-b="r" role="tab">人工退回</button>
-<button class="step" id="stepBtn">逐步播放 ▸</button></div>
-<div class="svgwrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" role="img" aria-label="正常执行/模型超时/人工退回 三分支总图" class="branch-svg" font-family="PingFang SC,Noto Sans SC,sans-serif">
-<rect width="960" height="340" fill="#f4efe3"/>
-<line class="e n t r" data-a="in" data-b="parse" x1="140" y1="170" x2="170" y2="170" stroke="#c8bea6" stroke-width="2.5"/>
-<line class="e n t r" data-a="parse" data-b="gen" x1="290" y1="170" x2="320" y2="170" stroke="#c8bea6" stroke-width="2.5"/>
-<line class="e n r" data-a="gen" data-b="val" x1="440" y1="170" x2="500" y2="170" stroke="#c8bea6" stroke-width="2.5"/>
-<line class="e n t r" data-a="val" data-b="gate" x1="620" y1="170" x2="660" y2="170" stroke="#c8bea6" stroke-width="2.5"/>
-<line class="e n t r" data-a="gate" data-b="out" x1="780" y1="170" x2="820" y2="170" stroke="#c8bea6" stroke-width="2.5"/>
-<line class="e t" data-a="gen" data-b="local" x1="380" y1="150" x2="380" y2="80" stroke="#c8bea6" stroke-width="2.5"/>
-<line class="e t" data-a="local" data-b="val" x1="440" y1="60" x2="500" y2="170" stroke="#c8bea6" stroke-width="2.5"/>
-<line class="e r" data-a="gate" data-b="regen" x1="720" y1="190" x2="560" y2="270" stroke="#c8bea6" stroke-width="2.5"/>
-<line class="e r" data-a="regen" data-b="val" x1="560" y1="270" x2="560" y2="190" stroke="#c8bea6" stroke-width="2.5"/>
-<g class="nd" data-n="in"><rect x="20" y="150" width="120" height="40" fill="#fbf8f0" stroke="#1d211e"/>
-<text x="80" y="167" text-anchor="middle" font-size="12" fill="#1d211e">原始条款/避坑清单</text>
-</g>
-<g class="nd" data-n="parse"><rect x="170" y="150" width="120" height="40" fill="#fbf8f0" stroke="#1d211e"/>
-<text x="230" y="167" text-anchor="middle" font-size="12" fill="#1d211e">parse 条款解析</text>
-</g>
-<g class="nd" data-n="gen"><rect x="320" y="150" width="120" height="40" fill="#fbf8f0" stroke="#1d211e"/>
-<text x="380" y="167" text-anchor="middle" font-size="12" fill="#1d211e">gen 远程模型</text>
-<text x="380" y="182" text-anchor="middle" font-size="12" fill="#1d211e">生成字段</text>
-</g>
-<g class="nd" data-n="val"><rect x="500" y="150" width="120" height="40" fill="#fbf8f0" stroke="#1d211e"/>
-<text x="560" y="167" text-anchor="middle" font-size="12" fill="#1d211e">validate</text>
-<text x="560" y="182" text-anchor="middle" font-size="12" fill="#1d211e">Table Schema</text>
-</g>
-<g class="nd" data-n="gate"><rect x="660" y="150" width="120" height="40" fill="#fbf8f0" stroke="#1d211e"/>
-<text x="720" y="167" text-anchor="middle" font-size="12" fill="#1d211e">interrupt</text>
-<text x="720" y="182" text-anchor="middle" font-size="12" fill="#1d211e">人工闸门</text>
-</g>
-<g class="nd" data-n="out"><rect x="820" y="150" width="120" height="40" fill="#fbf8f0" stroke="#1d211e"/>
-<text x="880" y="167" text-anchor="middle" font-size="12" fill="#1d211e">导出模板包</text>
-</g>
-<g class="nd" data-n="local"><rect x="320" y="40" width="120" height="40" fill="#fbf8f0" stroke="#1d211e"/>
-<text x="380" y="57" text-anchor="middle" font-size="12" fill="#1d211e">fallback</text>
-<text x="380" y="72" text-anchor="middle" font-size="12" fill="#1d211e">本地模型</text>
-</g>
-<g class="nd" data-n="regen"><rect x="500" y="270" width="120" height="40" fill="#fbf8f0" stroke="#1d211e"/>
-<text x="560" y="287" text-anchor="middle" font-size="12" fill="#1d211e">只重跑被退回段</text>
-<text x="560" y="302" text-anchor="middle" font-size="12" fill="#1d211e">C2</text>
-</g>
-<text x="20" y="325" font-size="12" fill="#5d625b">绿＝正常执行 · 朱砂＝模型超时 · 墨绿虚线＝人工退回 ｜ 依据：trials/t1_langgraph.py 实测日志</text></svg></div>
-<p id="branchNote" class="note"></p></div>
-<h3>Top 3 试跑结果</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>项目</th><th>做了什么</th><th>结果</th></tr></thead><tbody>
-<tr><td class="n">01</td><td>langgraph 1.3.4</td><td>StateGraph + InMemorySaver + interrupt，桩模型模拟远程超时与人工退回 C2</td><td><span class="st st-ok">实测通过</span> log = parse→gen→remote_timeout→fallback_local→human_reject:C2→gen→human_approve；只有 C2 被重跑；7 个 checkpoint；0.011 s</td></tr>
-<tr><td class="n">02</td><td>instructor 1.18.0</td><td>用 Pydantic 写防呆规则，校验好/坏两份输出</td><td><span class="st st-lim">实测受限</span> 校验与错误消息本地通过（类型不在枚举、风险成本为负）；真实 LLM 调用因无 API Key / 无 Ollama 未执行</td></tr>
-<tr><td class="n">03</td><td>n8n</td><td>确认 npm 包版本 2.50.14</td><td><span class="st st-lim">实测受限</span> 本机无 Docker，未启动；复现命令见卡片 #03</td></tr>
-<tr><td class="n">+</td><td>frictionless 5.21.0（#08）</td><td>4 场景模板 + 坏样例校验</td><td><span class="st st-ok">实测通过</span> 29 行 0 错误；坏样例 6 处错误、4 类</td></tr>
-</tbody></table></div>
-<p class="note">最值得移植的一项机制：<b>LangGraph 的 checkpoint + interrupt 人工闸门</b>。人工退回时只重跑被退回的那一段，其余字段原样保留——这也正是高试错流程表要教给买家的做法。</p>
-<h3>逐项图解与试跑指令</h3><div class="cards"><article class="card" id="r01"><object data="diagrams/repo-01.svg" type="image/svg+xml" aria-label="langchain-ai/langgraph 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/langchain-ai/langgraph">github.com/langchain-ai/langgraph</a> · <a href="https://github.com/langchain-ai/langgraph/commit/7e673f6">commit 7e673f6</a></dd><dt>核心机制</dt><dd>StateGraph 有状态图 + Checkpointer 每步存档 + interrupt() 人工闸门，Command(resume) 从断点续跑</dd><dt>可借用</dt><dd>人工退回只重跑被退回的字段段落：本机实测 C2 被退回后仅 C2 regen=true，C1/C3 保持原值</dd><dt>位置与调度</dt><dd>客户端：Python 进程 / 推理：任意 LLM 节点（本测用确定性桩） / 交接：interrupt 负载 / 存储：InMemorySaver（可换 SQLite/Postgres）</dd><dt>证据</dt><dd>trials/t1_langgraph.py → t1_out.json：7 个 checkpoint、interrupt_seen=true、0.011s</dd><dt>试跑指令</dt><dd><code>python3 -m venv v &amp;&amp; v/bin/pip install langgraph &amp;&amp; v/bin/python trials/t1_langgraph.py  # 通过条件：log 含 human_reject:C2 且 regen_flags 仅 C2 为 true</code></dd></dl></article><article class="card" id="r02"><object data="diagrams/repo-02.svg" type="image/svg+xml" aria-label="567-labs/instructor 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/567-labs/instructor">github.com/567-labs/instructor</a> · <a href="https://github.com/567-labs/instructor/commit/b01fff4">commit b01fff4</a></dd><dt>核心机制</dt><dd>用 Pydantic 模型约束 LLM 输出，校验失败时把错误信息回灌模型重试（max_retries），支持 OpenAI/Anthropic/Ollama 等 provider</dd><dt>可借用</dt><dd>把「防呆字段」写成 Pydantic 规则（必须至少 1 个必填 checkbox 闸门、风险成本≥0），模型输出不合规就自动重试</dd><dt>位置与调度</dt><dd>客户端：Python / 推理：远程 API 或本地 Ollama（from_provider 切换） / 交接：ValidationError 文本 / 存储：调用方自管</dd><dt>证据</dt><dd>trials/t2_instructor_schema.py：Schema 与 2 条错误消息本地通过；LLM 调用因无 API Key、无 Ollama 未执行</dd><dt>试跑指令</dt><dd><code>pip install instructor &amp;&amp; export OPENAI_API_KEY=... &amp;&amp; python trials/t2_instructor_schema.py  # 再把 good/bad 替换为 instructor.from_provider(&#x27;openai/gpt-4o-mini&#x27;).create(response_model=Template, max_retries=2)；通过条件：返回对象通过 Template 校验</code></dd></dl></article><article class="card" id="r03"><object data="diagrams/repo-03.svg" type="image/svg+xml" aria-label="n8n-io/n8n 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/n8n-io/n8n">github.com/n8n-io/n8n</a> · <a href="https://github.com/n8n-io/n8n/commit/646dca8">commit 646dca8</a></dd><dt>核心机制</dt><dd>可视化节点工作流 + 执行记录（Executions）+ 节点级 Retry On Fail / Error Workflow；有飞书外的 Notion、HTTP、AI Agent 节点</dd><dt>可借用</dt><dd>Error Workflow：任何节点失败都转入同一条「异常通知 + 人工处理」流程，适合把模型超时统一收口</dd><dt>位置与调度</dt><dd>客户端：浏览器编辑器 / 推理：AI Agent 节点调远程或本地模型 / 交接：Wait 节点 + Webhook 人工确认 / 存储：SQLite 或 Postgres</dd><dt>证据</dt><dd>npm registry 可见 n8n@2.50.14；本机无 Docker、未启动服务</dd><dt>试跑指令</dt><dd><code>npx n8n@2.50.14  # 或 docker run -it --rm -p 5678:5678 n8nio/n8n ；通过条件：localhost:5678 可打开，导入含 Error Trigger 的工作流后，手动让 HTTP 节点超时能触发 Error Workflow</code></dd></dl></article><article class="card" id="r04"><object data="diagrams/repo-04.svg" type="image/svg+xml" aria-label="langgenius/dify 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/langgenius/dify">github.com/langgenius/dify</a> · <a href="https://github.com/langgenius/dify/commit/0c286b8">commit 0c286b8</a></dd><dt>核心机制</dt><dd>Workflow/Chatflow 画布，节点含 LLM、代码、条件分支、迭代；模型供应商可同时接远程 API 与本地 Ollama/Xinference</dd><dt>可借用</dt><dd>节点级「失败分支 / 默认值」配置：模型超时走默认输出，不让整条流挂掉</dd><dt>位置与调度</dt><dd>客户端：Web 控制台 / 推理：多 provider / 交接：Human Input（以官方文档为准）/ 存储：Postgres + 向量库</dd><dt>证据</dt><dd>README 与 docker/ 目录可见；需 Docker Compose，本机无 Docker 未运行</dd><dt>试跑指令</dt><dd><code>git clone https://github.com/langgenius/dify &amp;&amp; cd dify/docker &amp;&amp; cp .env.example .env &amp;&amp; docker compose up -d  # 通过条件：localhost/install 可初始化</code></dd></dl></article><article class="card" id="r05"><object data="diagrams/repo-05.svg" type="image/svg+xml" aria-label="makenotion/notion-mcp-server 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/makenotion/notion-mcp-server">github.com/makenotion/notion-mcp-server</a> · <a href="https://github.com/makenotion/notion-mcp-server/commit/a4c90f6">commit a4c90f6</a></dd><dt>核心机制</dt><dd>Notion 官方 MCP Server，把 Notion API（建页面、建数据库、写属性）暴露为 MCP 工具</dd><dt>可借用</dt><dd>让 AI 客户端直接按 Table Schema 建 Notion 数据库，属性类型一次写对，免去手动配置</dd><dt>位置与调度</dt><dd>客户端：Cursor/Claude 等 MCP 客户端 / 推理：客户端所连模型 / 交接：MCP tool call / 存储：Notion 工作区</dd><dt>证据</dt><dd>npm registry 可见 @notionhq/notion-mcp-server@2.6.2；需 Notion Integration Token，未实测</dd><dt>试跑指令</dt><dd><code>NOTION_TOKEN=ntn_xxx npx -y @notionhq/notion-mcp-server  # 通过条件：MCP 客户端列出工具，调用建库后 Notion 中出现 Status/Number/Formula 属性</code></dd></dl></article><article class="card" id="r06"><object data="diagrams/repo-06.svg" type="image/svg+xml" aria-label="larksuite/lark-openapi-mcp 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/larksuite/lark-openapi-mcp">github.com/larksuite/lark-openapi-mcp</a> · <a href="https://github.com/larksuite/lark-openapi-mcp/commit/2192035">commit 2192035</a></dd><dt>核心机制</dt><dd>飞书官方 OpenAPI MCP：把多维表格（bitable）建表、增删字段、写记录等接口暴露为工具</dd><dt>可借用</dt><dd>与飞书多维表格直连：同一份字段定义直接生成单选/数字/日期/公式字段</dd><dt>位置与调度</dt><dd>客户端：MCP 客户端 / 推理：客户端所连模型 / 交接：tool call / 存储：飞书云端多维表格</dd><dt>证据</dt><dd>npm 可见 @larksuiteoapi/lark-mcp@0.5.1；默认分支最近提交 2025-08-14（维护分下调）；需飞书 App ID/Secret，未实测</dd><dt>试跑指令</dt><dd><code>npx -y @larksuiteoapi/lark-mcp mcp -a &lt;app_id&gt; -s &lt;app_secret&gt;  # 通过条件：调用 bitable 建表工具后飞书中出现对应字段</code></dd></dl></article><article class="card" id="r07"><object data="diagrams/repo-07.svg" type="image/svg+xml" aria-label="pydantic/pydantic-ai 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/pydantic/pydantic-ai">github.com/pydantic/pydantic-ai</a> · <a href="https://github.com/pydantic/pydantic-ai/commit/93eb5ce">commit 93eb5ce</a></dd><dt>核心机制</dt><dd>类型安全的 Agent 框架：output_type 结构化输出、FallbackModel 模型回退、依赖注入</dd><dt>可借用</dt><dd>FallbackModel：远程模型超时自动换下一个（可以是本地模型），比手写 try/except 更清楚</dd><dt>位置与调度</dt><dd>客户端：Python / 推理：多 provider + FallbackModel / 交接：结构化 output / 存储：调用方</dd><dt>证据</dt><dd>README/文档可见，未实测（需模型 Key）</dd><dt>试跑指令</dt><dd><code>pip install pydantic-ai &amp;&amp; python -c &quot;from pydantic_ai.models.fallback import FallbackModel; print(&#x27;ok&#x27;)&quot;  # 通过条件：导入成功，再配两个模型验证回退</code></dd></dl></article><article class="card" id="r08"><object data="diagrams/repo-08.svg" type="image/svg+xml" aria-label="frictionlessdata/frictionless-py 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/frictionlessdata/frictionless-py">github.com/frictionlessdata/frictionless-py</a> · <a href="https://github.com/frictionlessdata/frictionless-py/commit/a89290d">commit a89290d</a></dd><dt>核心机制</dt><dd>Table Schema：字段类型、required/unique/enum/minimum/pattern 约束 + 主键，validate 给出逐格错误报告</dd><dt>可借用</dt><dd>把模板的「防呆规则」写成机器可校验的 schema，发货前自动跑一遍，坏行直接定位到格</dd><dt>位置与调度</dt><dd>客户端：CLI/Python，全本地 / 推理：无 / 交接：validation report / 存储：CSV + schema JSON</dd><dt>证据</dt><dd>trials/t3_template_pack.py：4 套模板 29 行全部 valid；坏样例抓到 constraint/type/unique/primary-key 4 类 6 处错误</dd><dt>试跑指令</dt><dd><code>pip install frictionless &amp;&amp; python trials/t3_template_pack.py  # 通过条件：4 个场景 valid=true，_bad_example valid=false 且含 4 类错误</code></dd></dl></article><article class="card" id="r09"><object data="diagrams/repo-09.svg" type="image/svg+xml" aria-label="promptfoo/promptfoo 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/promptfoo/promptfoo">github.com/promptfoo/promptfoo</a> · <a href="https://github.com/promptfoo/promptfoo/commit/deffcca">commit deffcca</a></dd><dt>核心机制</dt><dd>YAML 写测试用例与断言，对多个模型/提示批量跑 Eval，支持红队</dd><dt>可借用</dt><dd>给「漏项检测」建 Eval：已知漏项样本必须被检出，作为每次改提示词后的回归门槛</dd><dt>位置与调度</dt><dd>客户端：CLI + 本地 Web 报告 / 推理：远程与本地 provider / 交接：断言结果 / 存储：本地 ~/.promptfoo</dd><dt>证据</dt><dd>README 可见；需模型 Key，未实测</dd><dt>试跑指令</dt><dd><code>npx promptfoo@latest init &amp;&amp; npx promptfoo@latest eval  # 通过条件：每条已知漏项用例 assert 通过</code></dd></dl></article><article class="card" id="r10"><object data="diagrams/repo-10.svg" type="image/svg+xml" aria-label="teableio/teable 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/teableio/teable">github.com/teableio/teable</a> · <a href="https://github.com/teableio/teable/commit/2760a6c">commit 2760a6c</a></dd><dt>核心机制</dt><dd>基于 Postgres 的开源多维表格，字段类型/公式/视图与飞书多维表格接近，可自托管</dd><dt>可借用</dt><dd>用作「不依赖飞书账号」的演示环境：买家不会用飞书时给可视化备选</dd><dt>位置与调度</dt><dd>客户端：浏览器 / 推理：内置 AI 字段（可选）/ 交接：API / 存储：Postgres</dd><dt>证据</dt><dd>README 可见；需 Docker，未运行</dd><dt>试跑指令</dt><dd><code>参照仓库 README 的 docker compose 自托管段落启动  # 通过条件：能导入 samples/template-pack/renovation.csv 并新建公式字段</code></dd></dl></article><article class="card" id="r11"><object data="diagrams/repo-11.svg" type="image/svg+xml" aria-label="BerriAI/litellm 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/BerriAI/litellm">github.com/BerriAI/litellm</a> · <a href="https://github.com/BerriAI/litellm/commit/4bcf717">commit 4bcf717</a></dd><dt>核心机制</dt><dd>统一网关：100+ 模型统一成 OpenAI 格式，带 timeout、fallbacks、重试与成本记录</dd><dt>可借用</dt><dd>router 的 fallbacks + timeout：远程超时自动落到本地 Ollama，并记账</dd><dt>位置与调度</dt><dd>客户端：任意 OpenAI SDK / 推理：远程+本地 / 交接：HTTP / 存储：可选 Postgres 记录</dd><dt>证据</dt><dd>README 可见；未实测</dd><dt>试跑指令</dt><dd><code>pip install &#x27;litellm[proxy]&#x27; &amp;&amp; litellm --model ollama/qwen2.5  # 通过条件：:4000 返回 OpenAI 格式响应</code></dd></dl></article><article class="card" id="r12"><object data="diagrams/repo-12.svg" type="image/svg+xml" aria-label="crewAIInc/crewAI 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/crewAIInc/crewAI">github.com/crewAIInc/crewAI</a> · <a href="https://github.com/crewAIInc/crewAI/commit/5b7c413">commit 5b7c413</a></dd><dt>核心机制</dt><dd>角色化多 Agent（Agent/Task/Crew）+ Flow 事件编排，可接本地与远程模型</dd><dt>可借用</dt><dd>拆「条款抽取员 / 防呆审查员 / 平台导出员」三角色，审查员专门找漏项</dd><dt>位置与调度</dt><dd>客户端：Python / 推理：多 provider / 交接：Task 输出 / 存储：本地记忆可选</dd><dt>证据</dt><dd>README 可见；未实测</dd><dt>试跑指令</dt><dd><code>pip install crewai &amp;&amp; crewai create crew d06  # 通过条件：crewai run 完成 3 个 Task 并输出字段表</code></dd></dl></article><article class="card" id="r13"><object data="diagrams/repo-13.svg" type="image/svg+xml" aria-label="baserow/baserow 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/baserow/baserow">github.com/baserow/baserow</a> · <a href="https://github.com/baserow/baserow/commit/acc4439">commit acc4439</a></dd><dt>核心机制</dt><dd>开源无代码数据库，字段/公式/表单/自动化，可自托管</dd><dt>可借用</dt><dd>表单视图收集买家反馈：哪一行没看懂 → 直接回流到模板迭代</dd><dt>位置与调度</dt><dd>客户端：浏览器 / 推理：AI 字段可接模型 / 交接：Webhook / 存储：Postgres</dd><dt>证据</dt><dd>README 可见；需 Docker，未运行</dd><dt>试跑指令</dt><dd><code>docker run -v baserow_data:/baserow/data -p 80:80 baserow/baserow:latest  # 通过条件：可导入 CSV</code></dd></dl></article><article class="card" id="r14"><object data="diagrams/repo-14.svg" type="image/svg+xml" aria-label="leemysw/feishu-docx 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/leemysw/feishu-docx">github.com/leemysw/feishu-docx</a> · <a href="https://github.com/leemysw/feishu-docx/commit/ce5a233">commit ce5a233</a></dd><dt>核心机制</dt><dd>飞书文档/表格/多维表格 ↔ Markdown 双向导出写入，CLI/TUI，OAuth 2.0</dd><dt>可借用</dt><dd>把飞书模板导出为 Markdown 存进 Git，做版本对比（模板更新日志的来源）</dd><dt>位置与调度</dt><dd>客户端：CLI/TUI / 推理：无（为 Agent 提供读写）/ 交接：Markdown 文件 / 存储：本地 + 飞书</dd><dt>证据</dt><dd>README 可见；需飞书应用授权，未实测</dd><dt>试跑指令</dt><dd><code>git clone https://github.com/leemysw/feishu-docx &amp;&amp; 按 README 安装 CLI  # 通过条件：授权后能导出一张多维表格为 Markdown</code></dd></dl></article><article class="card" id="r15"><object data="diagrams/repo-15.svg" type="image/svg+xml" aria-label="nocodb/nocodb 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/nocodb/nocodb">github.com/nocodb/nocodb</a> · <a href="https://github.com/nocodb/nocodb/commit/df0c0d0">commit df0c0d0</a></dd><dt>核心机制</dt><dd>把 MySQL/Postgres/SQLite 变成表格界面，含 Kanban/Gallery/Form 视图与 REST API</dd><dt>可借用</dt><dd>用 SQLite 单文件给买家离线备份一份同结构表格</dd><dt>位置与调度</dt><dd>客户端：浏览器 / 推理：无 / 交接：REST API / 存储：SQLite/PG</dd><dt>证据</dt><dd>README 可见；未运行</dd><dt>试跑指令</dt><dd><code>docker run -d -p 8080:8080 nocodb/nocodb:latest  # 通过条件：导入 CSV 后看板视图按 status 分组</code></dd></dl></article><article class="card" id="r16"><object data="diagrams/repo-16.svg" type="image/svg+xml" aria-label="ollama/ollama 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/ollama/ollama">github.com/ollama/ollama</a> · <a href="https://github.com/ollama/ollama/commit/2437e99">commit 2437e99</a></dd><dt>核心机制</dt><dd>本地运行开源模型，提供 OpenAI 兼容接口</dd><dt>可借用</dt><dd>作为远程超时后的本地兜底与敏感条款（合同、证件）的本地处理</dd><dt>位置与调度</dt><dd>客户端：CLI/HTTP / 推理：本机 GPU/CPU / 交接：HTTP / 存储：本地模型文件</dd><dt>证据</dt><dd>本机未安装；未实测</dd><dt>试跑指令</dt><dd><code>curl -fsSL https://ollama.com/install.sh | sh &amp;&amp; ollama run qwen2.5:7b  # 通过条件：curl localhost:11434/api/tags 返回模型列表</code></dd></dl></article><article class="card" id="r17"><object data="diagrams/repo-17.svg" type="image/svg+xml" aria-label="fivetran/great_expectations 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/fivetran/great_expectations">github.com/fivetran/great_expectations</a> · <a href="https://github.com/fivetran/great_expectations/commit/8af0e83">commit 8af0e83</a></dd><dt>核心机制</dt><dd>Expectation Suite 声明式数据断言 + Data Docs 报告（仓库由 great-expectations 组织迁到 fivetran，旧地址重定向）</dd><dt>可借用</dt><dd>Data Docs 式「校验报告页」：每次模板更新附一份可读的校验结果给买家</dd><dt>位置与调度</dt><dd>客户端：Python / 推理：无 / 交接：Checkpoint 结果 / 存储：本地文件或云</dd><dt>证据</dt><dd>listCommits 可见 8af0e83；未实测</dd><dt>试跑指令</dt><dd><code>pip install great_expectations  # 通过条件：对 renovation.csv 建 expect_column_values_to_be_in_set(status) 并通过</code></dd></dl></article><article class="card" id="r18"><object data="diagrams/repo-18.svg" type="image/svg+xml" aria-label="temporalio/temporal 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/temporalio/temporal">github.com/temporalio/temporal</a> · <a href="https://github.com/temporalio/temporal/commit/6ceffa1">commit 6ceffa1</a></dd><dt>核心机制</dt><dd>持久化执行：工作流每一步事件溯源，进程崩溃后从历史重放继续，Activity 自带超时与重试策略</dd><dt>可借用</dt><dd>StartToCloseTimeout + RetryPolicy 的分层超时概念，用来定义「模型超时」分支的标准</dd><dt>位置与调度</dt><dd>客户端：SDK / 推理：Activity 内调用模型 / 交接：Signal（人工） / 存储：持久化后端</dd><dt>证据</dt><dd>README 可见；未运行</dd><dt>试跑指令</dt><dd><code>temporal server start-dev  # （需先安装 temporal CLI）通过条件：Web UI :8233 可见示例工作流历史</code></dd></dl></article><article class="card" id="r19"><object data="diagrams/repo-19.svg" type="image/svg+xml" aria-label="apitable/apitable 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/apitable/apitable">github.com/apitable/apitable</a> · <a href="https://github.com/apitable/apitable/commit/c9255a7">commit c9255a7</a></dd><dt>核心机制</dt><dd>API 优先的开源多维表格，支持嵌入与 REST API</dd><dt>可借用</dt><dd>参考其「字段类型 → API 结构」的设计做平台无关的中间格式</dd><dt>位置与调度</dt><dd>客户端：浏览器 / 推理：无 / 交接：REST / 存储：MySQL 等</dd><dt>证据</dt><dd>README 可见；最近提交 2026-09-06；未运行</dd><dt>试跑指令</dt><dd><code>参照 README 的 docker compose 一键安装段落  # 通过条件：可通过 API 建表</code></dd></dl></article><article class="card" id="r20"><object data="diagrams/repo-20.svg" type="image/svg+xml" aria-label="BlueSkyXN/XTF 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/BlueSkyXN/XTF">github.com/BlueSkyXN/XTF</a> · <a href="https://github.com/BlueSkyXN/XTF/commit/fc26633">commit fc26633</a></dd><dt>核心机制</dt><dd>本地 XLSX/CSV 同步到飞书多维表格与电子表格（作者原 Feishu-Bitable-Python-API 已停更并指向此仓库）</dd><dt>可借用</dt><dd>Excel 版模板一键上飞书：一份源文件，两种交付</dd><dt>位置与调度</dt><dd>客户端：本地 Python / 推理：无 / 交接：飞书 OpenAPI / 存储：飞书云端</dd><dt>证据</dt><dd>README 可见；需飞书应用凭证，未实测；GPL-3.0 不宜直接打包进售卖物</dd><dt>试跑指令</dt><dd><code>git clone https://github.com/BlueSkyXN/XTF &amp;&amp; 按 README 配置 app_id/app_secret 后同步 renovation.csv  # 通过条件：飞书中出现 8 行记录</code></dd></dl></article></div>
-</section><section id="principles"><header class="sh"><span class="no">04</span><div><h2>第一性原理 7 问</h2><p class="lead">问题：一张「可照抄」的高试错流程表，凭什么值 39.9–79 元，而通用表只值 3.43 元？</p></div></header><div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>问题</th><th>回答</th></tr></thead><tbody><tr><td class="n">01</td><td>1 惯例与真相</td><td>照搬惯例：按时间顺序排步骤、用颜色表示进度、卖「大而全」合集。只是历史习惯：表格必须在 Excel 里、必须配视频教程。客观约束只有一条：损失发生在「漏做的那一步」，所以结构应按失败代价排，而不是按时间排。</td></tr><tr><td class="n">02</td><td>2 基础单元与成本</td><td>基础单元＝检查项×（证据字段+闸门规则+风险成本）。基础成本＝收集一手条款 + 结构化 + 三平台适配，机器时间可忽略（本机 4 套 29 行生成+校验 0.16 s）。溢价来自「已经有人帮你踩过坑」的信任，不来自表格本身。</td></tr><tr><td class="n">03</td><td>3 需求是谁的</td><td>是「第一次做、做错很贵」的人。原始问题（漏项和顺序错）依然存在。可直接删：装饰性封面、超过 3 个的视图、讲表格操作的长视频。先删再优化，最后才上自动化（MCP 直建表）。</td></tr><tr><td class="n">04</td><td>4 规模极大时</td><td>如果卖 10 万份，问题变成「条款会过期、平台字段会变」。从零重做：只维护一份 schema + 条款库，三平台版本都由脚本生成，每次更新跑校验和漏项测试。</td></tr><tr><td class="n">05</td><td>5 护城河</td><td>静态表格一天就能被抄。能留下来的是：漏项测试集、条款出处库、更新节奏、买家反馈回流。对手抄走 v1，你在发 v3 和更新日志。</td></tr><tr><td class="n">06</td><td>6 赚钱还是创造价值</td><td>目标是减少真实损失，赚钱是结果。最坏结果：7 天 0 成交，损失约 10–15 小时。能接受。不愿面对的坏消息：买家可能更想要「有人帮我看」的服务而不是表格；你在装修领域不是专家，需要条款出处来补可信度。沉没成本：前 5 个方向的建站时间不应影响本方向的止损判断。</td></tr><tr><td class="n">07</td><td>7 砍掉 30% 冗余</td><td>砍：多余视图、泛场景合集、长教程、自研平台。驱动力：把设计里的「状态与反馈」能力换成可卖的结构化产品，并为 HMI 作品集积累「状态机+防呆」的案例。危机处理：平台规则变动时，先下架争议内容，保留 schema 与条款库，换渠道发布。</td></tr></tbody></table></div>
-<h3>结论与行动</h3>
-<ol><li>首发只做「装修开工前 30 天」一张表，三平台同源生成。</li><li>本周写完 10 条已知漏项用例和条款出处表，再开始做截图。</li><li>上架草稿交给本人确认；7 天按成功线/止损线（建议值）判定。</li></ol></section><section id="scale"><header class="sh"><span class="no">06</span><div><h2>100 倍能力提升分析（未改代码）</h2><p class="lead">对象：模板生产与校验链路。目标能力：每周可交付的「已校验」模板数，同时漏项检出率不下降。</p></div></header><h3>真实运行数据（本机）</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>环节</th><th>实测/估算</th><th>来源</th></tr></thead><tbody><tr><td class="n">01</td><td>4 场景 29 行 CSV 生成 + frictionless 校验</td><td>0.16 s</td><td>trials/t3_out.json（实测）</td></tr><tr><td class="n">02</td><td>LangGraph 生成→退回→重跑→批准全流程（桩模型）</td><td>0.011 s，7 个 checkpoint</td><td>trials/t1_out.json（实测）</td></tr><tr><td class="n">03</td><td>坏样例错误定位</td><td>6 处错误，精确到行和字段</td><td>trials/t3_out.json（实测）</td></tr><tr><td class="n">04</td><td>人工收集条款与核对出处</td><td>每场景约 4–8 h</td><td>推断，待计时验证</td></tr><tr><td class="n">05</td><td>三平台手动建字段与截图</td><td>每场景约 2–3 h</td><td>推断，待计时验证</td></tr></tbody></table></div>
+<ul><li>每一行检查项必须带：阶段、类型（合同/现场/验收/资金/风险/材料）、状态、风险成本估算（标明「推断」）、证据字段、依据出处（条款号或「经验项」）。</li><li>关键节点设为闸门：闸门项未完成时，遗漏风险公式把该阶段标红，付款类节点必须有签字证据。</li><li>发货前必须通过：frictionless 校验 0 错误；已知漏项测试集（≥10 条）全部被标红；三个平台导入后字段类型一致（人工截图核对）。</li><li>7 天验证：成功线建议值＝咨询≥10 且成交≥3；止损线建议值＝7 天咨询&lt;3 或首批买家提问&gt;2 次/单。以上为建议值，不是市场数据。</li><li>不做：医疗/财务承诺、搬运他人表格、低于 9.9 元的通用表；所有上架与对外动作只给草稿，由本人确认后执行。</li></ul></div>
+    </details>
+  </div>
+</section>
+<section id="scale" class="sec light">
+  <div class="wrap">
+    <header class="shead reveal"><p class="eyebrow"><span class="num">07</span>百倍杠杆</p><div class="shead-row"><h2>100 倍提升，<br>不在代码里。</h2><p class="lead">机器环节已经是毫秒级：4 场景 29 行生成 + 校验 0.16 秒；LangGraph 全流程 0.011 秒。瓶颈 99% 在人工。</p></div></header>
+    <div class="scale-grid">
+      <article class="scale-hero reveal">
+        <span class="tag-soft dark">真实运行数据（本机）</span>
+        <b class="huge">99%</b>
+        <h3>的瓶颈在人工。</h3>
+        <p>要提升 100 倍，不是让代码更快，而是删掉或复用人工步骤。</p>
+        <div class="metric-pair"><div><b>0.16 s</b><span>生成 + 校验 29 行</span></div><div><b>0.011 s</b><span>LangGraph 全流程</span></div><div><b>6 处</b><span>坏样例错误定位</span></div></div>
+      </article>
+      <article class="levers reveal">
+        <div class="card-top"><span class="tag dark">四个杠杆</span><span class="lbl">A × B × C 叠加估算</span></div>
+        
+<div class="lever">
+  <span class="lever-k">A</span>
+  <div class="lever-main"><div class="lever-top"><b>单一来源</b><strong>30×</strong></div><p>一份 Table Schema 生成三平台；手工建字段 2–3 h → 约 5 min</p><div class="lever-bar"><i class="lb-blue" style="width:86%"></i></div></div>
+</div>
+<div class="lever">
+  <span class="lever-k">B</span>
+  <div class="lever-main"><div class="lever-top"><b>防呆原子库</b><strong>2×</strong></div><p>付款节点、签字验收、证据拍照跨场景复用；15/29 行是同类结构</p><div class="lever-bar"><i class="lb-green" style="width:58%"></i></div></div>
+</div>
+<div class="lever">
+  <span class="lever-k">C</span>
+  <div class="lever-main"><div class="lever-top"><b>只审差异</b><strong>5×</strong></div><p>AI 起草 + 校验通过后，人只看被 Eval 标出的行；审核 1 h → 10–15 min</p><div class="lever-bar"><i class="lb-purple" style="width:69%"></i></div></div>
+</div>
+<div class="lever">
+  <span class="lever-k">D</span>
+  <div class="lever-main"><div class="lever-top"><b>漏项回归</b><strong>持续</strong></div><p>CI 跑 frictionless + 漏项用例；回看时间趋近 0</p><div class="lever-bar"><i class="lb-orange" style="width:100%"></i></div></div>
+</div>
+      </article>
+    </div>
+    <div class="formula-strip reveal">
+      <div><span>理论叠加上限</span><b>30 × 2 × 5 ≈ <em>300×</em></b></div>
+      <div><span>保守目标</span><b><em>100×</em></b></div>
+      <div><span>状态</span><b class="not-done">未改代码 · 待本人确认</b></div>
+    </div>
+    <details class="deep reveal">
+      <summary><span>完整数据与 A/B/C/D 验证方法</span><span class="deep-hint"><span class="when-closed">展开</span><span class="when-open">收起</span></span></summary>
+      <div class="deep-body prose"><h4 class="minihead">真实运行数据（本机）</h4>
+<div class="tw"><table class="data-table"><thead><tr><th class="n">#</th><th>环节</th><th>实测/估算</th><th>来源</th></tr></thead><tbody><tr><td class="n">01</td><td>4 场景 29 行 CSV 生成 + frictionless 校验</td><td>0.16 s</td><td>trials/t3_out.json（实测）</td></tr><tr><td class="n">02</td><td>LangGraph 生成→退回→重跑→批准全流程（桩模型）</td><td>0.011 s，7 个 checkpoint</td><td>trials/t1_out.json（实测）</td></tr><tr><td class="n">03</td><td>坏样例错误定位</td><td>6 处错误，精确到行和字段</td><td>trials/t3_out.json（实测）</td></tr><tr><td class="n">04</td><td>人工收集条款与核对出处</td><td>每场景约 4–8 h</td><td>推断，待计时验证</td></tr><tr><td class="n">05</td><td>三平台手动建字段与截图</td><td>每场景约 2–3 h</td><td>推断，待计时验证</td></tr></tbody></table></div>
 <p>结论：机器环节已经是毫秒级，瓶颈 99% 在人工。要提升 100 倍，不是让代码更快，而是删掉或复用人工步骤。</p>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>方案</th><th>第一性依据</th><th>预计收益</th><th>验证方法</th></tr></thead><tbody><tr><td class="n">01</td><td>A 单一来源：一份 Table Schema 生成三平台</td><td>三平台字段本质相同，只是名字不同</td><td>手工建字段 2–3 h → 约 5 min（≈30×）</td><td>计时 3 次取中位；导入后字段类型逐一比对</td></tr><tr><td class="n">02</td><td>B 防呆原子库：付款节点、签字验收、证据拍照等跨场景复用</td><td>4 个场景中约 1/3 行是同类结构（本站数据：资金/验收/合同类 15/29 行）</td><td>新场景人工量减少约 40–50%</td><td>新场景从原子库起步，记录新增行占比</td></tr><tr><td class="n">03</td><td>C 只审差异：AI 起草 + 校验通过后，人只看被 Eval 标出的行</td><td>人工全量审核是最大耗时</td><td>审核 1 h → 10–15 min（≈5×）</td><td>对比全量审与差异审的漏项检出率，不得下降</td></tr><tr><td class="n">04</td><td>D 漏项测试集做回归</td><td>每次改动都手工回看不可持续</td><td>回看时间趋近 0</td><td>CI 中跑 frictionless + 漏项用例</td></tr></tbody></table></div>
+<div class="tw"><table class="data-table"><thead><tr><th class="n">#</th><th>方案</th><th>第一性依据</th><th>预计收益</th><th>验证方法</th></tr></thead><tbody><tr><td class="n">01</td><td>A 单一来源：一份 Table Schema 生成三平台</td><td>三平台字段本质相同，只是名字不同</td><td>手工建字段 2–3 h → 约 5 min（≈30×）</td><td>计时 3 次取中位；导入后字段类型逐一比对</td></tr><tr><td class="n">02</td><td>B 防呆原子库：付款节点、签字验收、证据拍照等跨场景复用</td><td>4 个场景中约 1/3 行是同类结构（本站数据：资金/验收/合同类 15/29 行）</td><td>新场景人工量减少约 40–50%</td><td>新场景从原子库起步，记录新增行占比</td></tr><tr><td class="n">03</td><td>C 只审差异：AI 起草 + 校验通过后，人只看被 Eval 标出的行</td><td>人工全量审核是最大耗时</td><td>审核 1 h → 10–15 min（≈5×）</td><td>对比全量审与差异审的漏项检出率，不得下降</td></tr><tr><td class="n">04</td><td>D 漏项测试集做回归</td><td>每次改动都手工回看不可持续</td><td>回看时间趋近 0</td><td>CI 中跑 frictionless + 漏项用例</td></tr></tbody></table></div>
 <p>A×B×C 叠加的估算：约 30 × 2 × 5 ≈ 300 倍（理论上限，推断）。保守取 100 倍作为目标，需用实际计时日志验证。资源不增加：全部为本地脚本与已有免费工具。</p>
-<p class="note">没有改动任何代码；以上方案待本人确认后再实施。</p><figure class="inline-img"><img data-img="war" alt="上线作战室，软木板上钉着带红色标记的发布检查表" width="640" height="480"><figcaption>跨部门上线：回滚预案是风险成本最高的一行（示意图，AI 生成）</figcaption></figure></section><section id="risks"><header class="sh"><span class="no">07</span><div><h2>20 项风险：方向 06 × HMI 主线</h2><p class="lead">每一项给出在本方向上的具体做法和可检测信号。</p></div></header><div class="tw"><table class="ledger dense"><thead><tr><th class="n">#</th><th>风险</th><th>本方向做法</th><th>检测信号</th></tr></thead><tbody><tr><td class="n">01</td><td class="b">信息过载型分析瘫痪</td><td>方向 06 不再收集更多竞品，只用已有 3 个样本</td><td>每天记录「新增调研时长」，&gt;30 min 触发提醒</td></tr><tr><td class="n">02</td><td class="b">完美主义作品集陷阱</td><td>首发只做 1 张装修表 v1</td><td>发布日写死在 README，过期即上架草稿</td></tr><tr><td class="n">03</td><td class="b">城市选择过度优化</td><td>与本方向无关；HMI 投递按原计划成都/重庆同投</td><td>每周投递数≥10</td></tr><tr><td class="n">04</td><td class="b">薪酬锚定过高</td><td>副业定价同理：先 29.9–39.9 建议价验证</td><td>7 天成交&lt;3 再调价</td></tr><tr><td class="n">05</td><td class="b">沉没成本绑定游戏经验</td><td>作品集里把本方向写成「防呆状态机设计」案例，而不是游戏转型</td><td>简历首屏是否出现「游戏转」字样</td></tr><tr><td class="n">06</td><td class="b">全有或全无</td><td>副业不需要替代主业，月入 300 元也算验证通过</td><td>按周记录收入，不按「能否辞职」评价</td></tr><tr><td class="n">07</td><td class="b">工具跳跃症</td><td>只用飞书多维表格首发，Notion/Excel 由脚本生成</td><td>本月新增工具数=0</td></tr><tr><td class="n">08</td><td class="b">确认偏误</td><td>主动记录不利证据：与背景相关的选题无直接成交样本</td><td>每周写 1 条反面证据</td></tr><tr><td class="n">09</td><td class="b">并行项目分散</td><td>本方向限 7 天、每天 ≤1.5 h，不挤占 HMI 主线</td><td>时间日志中本方向占比 ≤25%</td></tr><tr><td class="n">10</td><td class="b">外部验证依赖</td><td>用咨询数/成交数代替「感觉准备好了」</td><td>7 天后看数字，不看完成度</td></tr><tr><td class="n">11</td><td class="b">年龄焦虑放大</td><td>以 90 天为单位看副业与求职进展</td><td>90 天复盘表</td></tr><tr><td class="n">12</td><td class="b">低估量产与组织经验</td><td>把「跨部门上线」模板当成了解车企流程的入口：评审、冻结、回滚</td><td>面试能讲出 1 个上线流程闸门</td></tr><tr><td class="n">13</td><td class="b">FOMO</td><td>新方向先进入「下周再看」清单</td><td>清单项是否在当周被启动</td></tr><tr><td class="n">14</td><td class="b">短期可量化 vs 长期积累</td><td>每天 1 个不可见动作：补 1 条条款出处或 1 条漏项用例</td><td>条款库条数周增长</td></tr><tr><td class="n">15</td><td class="b">自我叙事固化</td><td>标题用问题导向：「怎样让漏做的那一步无法被忽略」</td><td>标题审查</td></tr><tr><td class="n">16</td><td class="b">风险规避伪装成准备</td><td>硬指标：1 张表 + 10 条漏项用例 + 4 张截图 = 可上架草稿</td><td>达标当天提交草稿给本人</td></tr><tr><td class="n">17</td><td class="b">比较对象错位</td><td>对标卖 39.9–79 元垂直表格的个人卖家，不对标 SaaS 公司</td><td>对标清单只含个人卖家</td></tr><tr><td class="n">18</td><td class="b">AI 能力高估</td><td>AI 只起草；每条条款需人工回指出处</td><td>无出处条目占比 ≤20% 且标「经验项」</td></tr><tr><td class="n">19</td><td class="b">目标漂移</td><td>一句话目标：7 天验证装修表能否成交 3 单</td><td>每次新增功能先对照这句话</td></tr><tr><td class="n">20</td><td class="b">负面自我对话循环</td><td>「还没准备好」→ 立刻做 1 个最小动作：补 1 行、截 1 张图</td><td>动作日志</td></tr></tbody></table></div></section><section id="models"><header class="sh"><span class="no">08</span><div><h2>20 个思维模型核对</h2><p class="lead">逐项对照网站内容；原清单缺少针对「防错」的模型，补充 6 个。</p></div></header><div class="tw"><table class="ledger dense"><thead><tr><th class="n">#</th><th>模型</th><th>在方向 06 的落点</th><th>核对</th></tr></thead><tbody><tr><td class="n">01</td><td class="b">第一性原理</td><td>损失发生在漏做的那一步 → 按失败代价排结构</td><td class="mono">✔ 已用于 7 问</td></tr><tr><td class="n">02</td><td class="b">系统思维</td><td>条款库→schema→三平台→买家反馈→条款库，形成回路</td><td class="mono">✔ 方案 A/B</td></tr><tr><td class="n">03</td><td class="b">概率思维</td><td>成功线/止损线是概率判断，不是保证</td><td class="mono">✔ 7 天验证</td></tr><tr><td class="n">04</td><td class="b">复利思维</td><td>条款库与漏项集越用越厚；单张表是一次性收益</td><td class="mono">✔ 护城河</td></tr><tr><td class="n">05</td><td class="b">逆向思维</td><td>先列「怎样让买家装修翻车」，再倒推检查项</td><td class="mono">✔ FMEA</td></tr><tr><td class="n">06</td><td class="b">二阶思维</td><td>免费送表引流 → 拉低品类价格带 → 伤害自己</td><td class="mono">✔ 不做低于 9.9 元</td></tr><tr><td class="n">07</td><td class="b">机会成本</td><td>每天 1.5 h 的上限保护 HMI 主线</td><td class="mono">✔ 风险 9</td></tr><tr><td class="n">08</td><td class="b">边际思维</td><td>第 9 个视图的边际价值≈0，第 1 个闸门价值最高</td><td class="mono">✔ 砍冗余</td></tr><tr><td class="n">09</td><td class="b">均值回归</td><td>1.7 万已售是头部样本，新店不能按此预期</td><td class="mono">✔ 证据口径</td></tr><tr><td class="n">10</td><td class="b">帕累托 80/20</td><td>约 20% 的检查项（防水、付款节点、合同增项）占大部分风险成本</td><td class="mono">✔ 生成器排序</td></tr><tr><td class="n">11</td><td class="b">奥卡姆剃刀</td><td>卖不动先怀疑标题与封面，再怀疑品类</td><td class="mono">✔ 复盘顺序</td></tr><tr><td class="n">12</td><td class="b">证实偏差</td><td>与背景相关的选题没有成交证据，必须写出来</td><td class="mono">✔ 已标注</td></tr><tr><td class="n">13</td><td class="b">认知偏误清单</td><td>损失厌恶：用「漏项可能损失 X 元」比「省心」更能触发</td><td class="mono">✔ 生成器文案</td></tr><tr><td class="n">14</td><td class="b">峰终定律</td><td>买家第一次打开就看到红色风险总额（峰），最后看到全部变绿（终）</td><td class="mono">✔ 交互设计</td></tr><tr><td class="n">15</td><td class="b">福格行为模型</td><td>触发=开工前30天；能力=复制链接即用；动机=怕返工</td><td class="mono">✔ 受众</td></tr><tr><td class="n">16</td><td class="b">地图≠疆域</td><td>表格是地图，现场才是疆域：证据字段要求拍照</td><td class="mono">✔ 证据字段</td></tr><tr><td class="n">17</td><td class="b">能力圈</td><td>装修不是你的专业 → 用条款出处与规范补可信度</td><td class="mono">✔ 依据字段</td></tr><tr><td class="n">18</td><td class="b">囚徒困境</td><td>卖家互相压价至 3 元带；用更新服务而不是价格竞争</td><td class="mono">✔ 定价</td></tr><tr><td class="n">19</td><td class="b">代理问题</td><td>施工方与业主目标不一致 → 付款节点闸门</td><td class="mono">✔ 闸门设计</td></tr><tr><td class="n">20</td><td class="b">反脆弱</td><td>每次买家翻车反馈都变成新的漏项用例，模板越用越强</td><td class="mono">✔ 回流机制</td></tr></tbody></table></div><h3>补充模型</h3><div class="tw"><table class="ledger"><thead><tr><th class="n">+</th><th>模型</th><th>怎么用</th></tr></thead><tbody><tr><td class="n">+1</td><td class="b">防呆 Poka-Yoke</td><td>让错误无法发生：闸门未完成，下一阶段状态不可选</td></tr><tr><td class="n">+2</td><td class="b">检查清单革命（Gawande）</td><td>区分 READ-DO 与 DO-CONFIRM；每张清单 5–9 项、60 秒内能过完</td></tr><tr><td class="n">+3</td><td class="b">FMEA / RPN</td><td>严重度×频度×探测度排序，决定哪几行标红</td></tr><tr><td class="n">+4</td><td class="b">瑞士奶酪模型</td><td>事故是多层防线的洞对齐：合同、现场、验收三层各设一道</td></tr><tr><td class="n">+5</td><td class="b">事前验尸 Pre-mortem</td><td>假设三个月后买家差评，倒推原因写进 FAQ</td></tr><tr><td class="n">+6</td><td class="b">Jobs-to-be-Done</td><td>买家雇用这张表的任务是「不被坑」，不是「做表格」</td></tr></tbody></table></div></section><section id="rounds"><header class="sh"><span class="no">09</span><div><h2>去 AI 味：5 轮迭代记录</h2><p class="lead">每轮写发现、改动、检查结果。检查由脚本跑出，原始记录见 iterations/ROUND_LOG.md。</p></div></header><ol class="rounds"><li><b>R1 · 视觉基调与布局</b><p>发现：首版截图里，最该先补的 3 行套用了 .big 类，和风险总额的 .big 样式冲突，行内文字被放大成 44px 红字；阶段列 64px 太窄，「设计 · 合同」被折成三行。</p><p>改动：行内类改名为 .top，只保留浅朱砂底色；阶段列加宽到 86px。整体沿用象牙纸 + 墨绿表头 + 朱砂警示，不使用紫蓝渐变、毛玻璃或发光效果。</p><p class="mono small">检查：screenshots/r1-home.png 人工比对；grep styles.css 中 purple/violet/neon/backdrop-filter/glow → 冲突已修复；CSS 中 AI 风关键词 0 个</p></li><li><b>R2 · 文案去套话</b><p>发现：脚本扫描 21 个套话/表情词，正文命中 1 处「闭环」（风险 20 的标题）。</p><p>改动：改成「负面自我对话循环」；全站保持短句和具体数字，凡是推断都标「推断」或「建议值」。</p><p class="mono small">检查：python 正则扫描 index.html 正文（不含 SVG） → 命中 0 处</p></li><li><b>R3 · 可读性与对比度</b><p>发现：高密度账本表格最怕次要文字太淡；偶数行底色会进一步拉低对比度。</p><p>改动：次要文字定为 #5d625b，表头序号用 #cfe0d6，偶数行底色调浅到 45% 透明。</p><p class="mono small">检查：WCAG 对比度计算 8 组颜色 → 全部 ≥4.5:1（最低 5.15，muted/偶数行）</p></li><li><b>R4 · 移动端</b><p>发现：390px 宽截图（screenshots/r4-mobile.png）中，首屏三个数字卡挤在一行，说明文字每行只剩 2–4 个字。</p><p>改动：≤860px 时数字卡改为纵向排列；生成器隐藏阶段列，表格放进可横向滚动的容器。</p><p class="mono small">检查：Chrome headless 390×2600 截图复看 → 数字卡单列，正文无横向溢出（表格容器内滚动除外）</p></li><li><b>R5 · 资源完整性与真实感</b><p>发现：本地引用里 iterations/ROUND_LOG.md 还不存在；照片必须标明是 AI 生成的示意图，不能冒充现场照片。</p><p>改动：生成 ROUND_LOG.md；3 张图都加「示意图（AI 生成）」图注，并用 base64 JS 兜底，防止 Pages 上的 jpg 加载失败；末页统一写证据口径。</p><p class="mono small">检查：21 个 SVG 做 XML 解析、本地引用存在性、锚点、img alt 检查 → SVG 解析失败 0；缺失引用 0（生成后）；悬空锚点 0；无 alt 的图片 0</p></li></ol></section><section id="verify" class="verify"><header class="sh"><span class="no">10</span><div><h2>价值、有效性与数据验证</h2><p class="lead">本页是全站唯一的验证说明页。</p></div></header><h3>这个网站的价值</h3>
+<p class="note">没有改动任何代码；以上方案待本人确认后再实施。</p></div>
+    </details>
+  </div>
+</section>
+<section id="notes" class="sec">
+  <div class="wrap">
+    <header class="shead reveal"><p class="eyebrow"><span class="num">08</span>操盘备忘</p><div class="shead-row"><h2>把这件事做成之前，<br>先拆掉 20 个坑。</h2><p class="lead">每一项风险都给出本方向的具体做法和可检测信号；思维模型逐项核对，缺的补上；四档年薪的用法也放在这里。</p></div></header>
+    <div class="seg notes-seg reveal" id="notesTabs" role="tablist" aria-label="切换操盘备忘">
+      <span class="seg-ind" aria-hidden="true"></span>
+      <button type="button" role="tab" data-tab="risks" class="on" aria-selected="true">20 个风险</button>
+      <button type="button" role="tab" data-tab="models" aria-selected="false">26 个思维模型</button>
+      <button type="button" role="tab" data-tab="salary" aria-selected="false">四档年薪的用法</button>
+    </div>
+    <div class="tab-panel" id="panel-risks" role="tabpanel">
+      <div class="risk-grid reveal">
+<article class="risk-item">
+  <span class="rno">01</span>
+  <div><h3>信息过载型分析瘫痪</h3><p><b>做法</b>方向 06 不再收集更多竞品，只用已有 3 个样本</p><p><b>信号</b>每天记录「新增调研时长」，&gt;30 min 触发提醒</p></div>
+</article>
+<article class="risk-item">
+  <span class="rno">02</span>
+  <div><h3>完美主义作品集陷阱</h3><p><b>做法</b>首发只做 1 张装修表 v1</p><p><b>信号</b>发布日写死在 README，过期即上架草稿</p></div>
+</article>
+<article class="risk-item">
+  <span class="rno">03</span>
+  <div><h3>城市选择过度优化</h3><p><b>做法</b>与本方向无关；HMI 投递按原计划成都/重庆同投</p><p><b>信号</b>每周投递数≥10</p></div>
+</article>
+<article class="risk-item">
+  <span class="rno">04</span>
+  <div><h3>薪酬锚定过高</h3><p><b>做法</b>副业定价同理：先 29.9–39.9 建议价验证</p><p><b>信号</b>7 天成交&lt;3 再调价</p></div>
+</article>
+<article class="risk-item">
+  <span class="rno">05</span>
+  <div><h3>沉没成本绑定游戏经验</h3><p><b>做法</b>作品集里把本方向写成「防呆状态机设计」案例，而不是游戏转型</p><p><b>信号</b>简历首屏是否出现「游戏转」字样</p></div>
+</article>
+<article class="risk-item">
+  <span class="rno">06</span>
+  <div><h3>全有或全无</h3><p><b>做法</b>副业不需要替代主业，月入 300 元也算验证通过</p><p><b>信号</b>按周记录收入，不按「能否辞职」评价</p></div>
+</article>
+<article class="risk-item">
+  <span class="rno">07</span>
+  <div><h3>工具跳跃症</h3><p><b>做法</b>只用飞书多维表格首发，Notion/Excel 由脚本生成</p><p><b>信号</b>本月新增工具数=0</p></div>
+</article>
+<article class="risk-item">
+  <span class="rno">08</span>
+  <div><h3>确认偏误</h3><p><b>做法</b>主动记录不利证据：与背景相关的选题无直接成交样本</p><p><b>信号</b>每周写 1 条反面证据</p></div>
+</article>
+<article class="risk-item">
+  <span class="rno">09</span>
+  <div><h3>并行项目分散</h3><p><b>做法</b>本方向限 7 天、每天 ≤1.5 h，不挤占 HMI 主线</p><p><b>信号</b>时间日志中本方向占比 ≤25%</p></div>
+</article>
+<article class="risk-item">
+  <span class="rno">10</span>
+  <div><h3>外部验证依赖</h3><p><b>做法</b>用咨询数/成交数代替「感觉准备好了」</p><p><b>信号</b>7 天后看数字，不看完成度</p></div>
+</article>
+<article class="risk-item">
+  <span class="rno">11</span>
+  <div><h3>年龄焦虑放大</h3><p><b>做法</b>以 90 天为单位看副业与求职进展</p><p><b>信号</b>90 天复盘表</p></div>
+</article>
+<article class="risk-item">
+  <span class="rno">12</span>
+  <div><h3>低估量产与组织经验</h3><p><b>做法</b>把「跨部门上线」模板当成了解车企流程的入口：评审、冻结、回滚</p><p><b>信号</b>面试能讲出 1 个上线流程闸门</p></div>
+</article>
+<article class="risk-item">
+  <span class="rno">13</span>
+  <div><h3>FOMO</h3><p><b>做法</b>新方向先进入「下周再看」清单</p><p><b>信号</b>清单项是否在当周被启动</p></div>
+</article>
+<article class="risk-item">
+  <span class="rno">14</span>
+  <div><h3>短期可量化 vs 长期积累</h3><p><b>做法</b>每天 1 个不可见动作：补 1 条条款出处或 1 条漏项用例</p><p><b>信号</b>条款库条数周增长</p></div>
+</article>
+<article class="risk-item">
+  <span class="rno">15</span>
+  <div><h3>自我叙事固化</h3><p><b>做法</b>标题用问题导向：「怎样让漏做的那一步无法被忽略」</p><p><b>信号</b>标题审查</p></div>
+</article>
+<article class="risk-item">
+  <span class="rno">16</span>
+  <div><h3>风险规避伪装成准备</h3><p><b>做法</b>硬指标：1 张表 + 10 条漏项用例 + 4 张截图 = 可上架草稿</p><p><b>信号</b>达标当天提交草稿给本人</p></div>
+</article>
+<article class="risk-item">
+  <span class="rno">17</span>
+  <div><h3>比较对象错位</h3><p><b>做法</b>对标卖 39.9–79 元垂直表格的个人卖家，不对标 SaaS 公司</p><p><b>信号</b>对标清单只含个人卖家</p></div>
+</article>
+<article class="risk-item">
+  <span class="rno">18</span>
+  <div><h3>AI 能力高估</h3><p><b>做法</b>AI 只起草；每条条款需人工回指出处</p><p><b>信号</b>无出处条目占比 ≤20% 且标「经验项」</p></div>
+</article>
+<article class="risk-item">
+  <span class="rno">19</span>
+  <div><h3>目标漂移</h3><p><b>做法</b>一句话目标：7 天验证装修表能否成交 3 单</p><p><b>信号</b>每次新增功能先对照这句话</p></div>
+</article>
+<article class="risk-item">
+  <span class="rno">20</span>
+  <div><h3>负面自我对话循环</h3><p><b>做法</b>「还没准备好」→ 立刻做 1 个最小动作：补 1 行、截 1 张图</p><p><b>信号</b>动作日志</p></div>
+</article></div>
+    </div>
+    <div class="tab-panel" id="panel-models" role="tabpanel" hidden>
+      <p class="panel-lead">20 个原始模型逐项对照网站内容；原清单缺少针对「防错」的模型，补充 6 个。</p>
+      <div class="model-grid reveal"><article class="model"><div class="model-top"><span class="mno">01</span><b>第一性原理</b></div><p>损失发生在漏做的那一步 → 按失败代价排结构</p><span class="mcheck">✔ 已用于 7 问</span></article><article class="model"><div class="model-top"><span class="mno">02</span><b>系统思维</b></div><p>条款库→schema→三平台→买家反馈→条款库，形成回路</p><span class="mcheck">✔ 方案 A/B</span></article><article class="model"><div class="model-top"><span class="mno">03</span><b>概率思维</b></div><p>成功线/止损线是概率判断，不是保证</p><span class="mcheck">✔ 7 天验证</span></article><article class="model"><div class="model-top"><span class="mno">04</span><b>复利思维</b></div><p>条款库与漏项集越用越厚；单张表是一次性收益</p><span class="mcheck">✔ 护城河</span></article><article class="model"><div class="model-top"><span class="mno">05</span><b>逆向思维</b></div><p>先列「怎样让买家装修翻车」，再倒推检查项</p><span class="mcheck">✔ FMEA</span></article><article class="model"><div class="model-top"><span class="mno">06</span><b>二阶思维</b></div><p>免费送表引流 → 拉低品类价格带 → 伤害自己</p><span class="mcheck">✔ 不做低于 9.9 元</span></article><article class="model"><div class="model-top"><span class="mno">07</span><b>机会成本</b></div><p>每天 1.5 h 的上限保护 HMI 主线</p><span class="mcheck">✔ 风险 9</span></article><article class="model"><div class="model-top"><span class="mno">08</span><b>边际思维</b></div><p>第 9 个视图的边际价值≈0，第 1 个闸门价值最高</p><span class="mcheck">✔ 砍冗余</span></article><article class="model"><div class="model-top"><span class="mno">09</span><b>均值回归</b></div><p>1.7 万已售是头部样本，新店不能按此预期</p><span class="mcheck">✔ 证据口径</span></article><article class="model"><div class="model-top"><span class="mno">10</span><b>帕累托 80/20</b></div><p>约 20% 的检查项（防水、付款节点、合同增项）占大部分风险成本</p><span class="mcheck">✔ 生成器排序</span></article><article class="model"><div class="model-top"><span class="mno">11</span><b>奥卡姆剃刀</b></div><p>卖不动先怀疑标题与封面，再怀疑品类</p><span class="mcheck">✔ 复盘顺序</span></article><article class="model"><div class="model-top"><span class="mno">12</span><b>证实偏差</b></div><p>与背景相关的选题没有成交证据，必须写出来</p><span class="mcheck">✔ 已标注</span></article><article class="model"><div class="model-top"><span class="mno">13</span><b>认知偏误清单</b></div><p>损失厌恶：用「漏项可能损失 X 元」比「省心」更能触发</p><span class="mcheck">✔ 生成器文案</span></article><article class="model"><div class="model-top"><span class="mno">14</span><b>峰终定律</b></div><p>买家第一次打开就看到红色风险总额（峰），最后看到全部变绿（终）</p><span class="mcheck">✔ 交互设计</span></article><article class="model"><div class="model-top"><span class="mno">15</span><b>福格行为模型</b></div><p>触发=开工前30天；能力=复制链接即用；动机=怕返工</p><span class="mcheck">✔ 受众</span></article><article class="model"><div class="model-top"><span class="mno">16</span><b>地图≠疆域</b></div><p>表格是地图，现场才是疆域：证据字段要求拍照</p><span class="mcheck">✔ 证据字段</span></article><article class="model"><div class="model-top"><span class="mno">17</span><b>能力圈</b></div><p>装修不是你的专业 → 用条款出处与规范补可信度</p><span class="mcheck">✔ 依据字段</span></article><article class="model"><div class="model-top"><span class="mno">18</span><b>囚徒困境</b></div><p>卖家互相压价至 3 元带；用更新服务而不是价格竞争</p><span class="mcheck">✔ 定价</span></article><article class="model"><div class="model-top"><span class="mno">19</span><b>代理问题</b></div><p>施工方与业主目标不一致 → 付款节点闸门</p><span class="mcheck">✔ 闸门设计</span></article><article class="model"><div class="model-top"><span class="mno">20</span><b>反脆弱</b></div><p>每次买家翻车反馈都变成新的漏项用例，模板越用越强</p><span class="mcheck">✔ 回流机制</span></article><article class="model extra"><div class="model-top"><span class="mno">+1</span><b>防呆 Poka-Yoke</b></div><p>让错误无法发生：闸门未完成，下一阶段状态不可选</p><span class="mcheck">补充</span></article><article class="model extra"><div class="model-top"><span class="mno">+2</span><b>检查清单革命（Gawande）</b></div><p>区分 READ-DO 与 DO-CONFIRM；每张清单 5–9 项、60 秒内能过完</p><span class="mcheck">补充</span></article><article class="model extra"><div class="model-top"><span class="mno">+3</span><b>FMEA / RPN</b></div><p>严重度×频度×探测度排序，决定哪几行标红</p><span class="mcheck">补充</span></article><article class="model extra"><div class="model-top"><span class="mno">+4</span><b>瑞士奶酪模型</b></div><p>事故是多层防线的洞对齐：合同、现场、验收三层各设一道</p><span class="mcheck">补充</span></article><article class="model extra"><div class="model-top"><span class="mno">+5</span><b>事前验尸 Pre-mortem</b></div><p>假设三个月后买家差评，倒推原因写进 FAQ</p><span class="mcheck">补充</span></article><article class="model extra"><div class="model-top"><span class="mno">+6</span><b>Jobs-to-be-Done</b></div><p>买家雇用这张表的任务是「不被坑」，不是「做表格」</p><span class="mcheck">补充</span></article></div>
+    </div>
+    <div class="tab-panel prose panel-salary" id="panel-salary" role="tabpanel" hidden>
+      <p class="panel-lead">区别不在 prompt，而在谁定义裁判、谁掌握验证回路。下面每一档都落到方向 06 上。</p>
+      <div class="tw"><table class="data-table"><thead><tr><th class="n">#</th><th>层级</th><th>AI 角色</th><th>人做什么</th><th>方向 06 的具体工作流</th><th>护城河</th></tr></thead><tbody><tr><td class="n">01</td><td>30–80w</td><td>生成初稿、整理条款</td><td>定字段框架、全量审核</td><td>AI 把合同示范文本拆成检查项草稿 → 人删改 → frictionless 校验 → 导入三平台截图</td><td>交付速度和细节准确</td></tr><tr><td class="n">02</td><td>100–300w</td><td>自动化实验台</td><td>设计假设、读失败案例</td><td>同一场景让 2 个模型各生成一版字段 → promptfoo 用已知漏项集打分 → 只看没检出的漏项</td><td>有自己的漏项测试集，别人没有</td></tr><tr><td class="n">03</td><td>500w–千万</td><td>红队与评估设计者</td><td>定义「什么算漏项」的新标尺</td><td>建立 RPN 评分标准并公开方法；让 AI 扮演偷工减料的施工方、临时加需求的业务方去攻击模板</td><td>评估标准本身成为行业参照</td></tr><tr><td class="n">04</td><td>上亿</td><td>决策沙盘</td><td>决定押哪条路线</td><td>用 AI 推演：装修/婚礼/签证/上线哪个场景复购高、平台政策风险低、可扩到 B 端；只给概率和反方论点</td><td>路线判断与资源分配权</td></tr></tbody></table></div>
+<h4 class="minihead">现在就能跑的工作流（个人、零额外资源）</h4>
+<ol><li>裁判先行：写 10 条已知漏项用例（如「尾款在竣工验收前支付」），存成 evals/known_misses.yaml。</li><li>生成：让模型按 Table Schema 输出 JSON（instructor 校验，不合规自动重试 2 次）。</li><li>验证：frictionless 跑 0 错误 + 漏项用例全部标红，才算一版合格。</li><li>对抗：换一个模型扮演「最想省钱的施工方」，找它能钻的空子，补成新用例。</li><li>交付：同一 schema 导出三平台；变更写入 CHANGELOG，版本号+1。</li></ol>
+<p class="note">对你转 HMI 的直接迁移：座舱交互方案也可以这样做——先写「驾驶分心 &gt; 2 秒」之类的判定用例，再让 AI 批量生成方案去撞这些用例。</p>
+    </div>
+  </div>
+</section>
+<section id="evidence" class="sec">
+  <div class="wrap">
+    <header class="shead reveal"><p class="eyebrow"><span class="num">09</span>证据与设计</p><div class="shead-row"><h2>方法和证据，<br>全部摊开。</h2><p class="lead">不编造成交、价格或实测结果。金额是示意估算，照片是 AI 示意图；每条推断都标出来，每个文件都能点开。</p></div></header>
+    <div class="ev-grid">
+      <div class="dl-card light reveal">
+        <div class="card-top"><span class="tag dark">下载与复核</span><span class="lbl">全部为仓库内静态文件</span></div>
+        <h3>不用信我们，直接跑。</h3>
+        <div class="file-grid">
+<a class="file" href="samples/template-pack/renovation.csv" target="_blank" rel="noopener">
+  <span class="ftype">CSV</span><b>4 个场景模板</b><small>renovation · wedding · launch · visa</small>
+</a>
+<a class="file" href="samples/table-schema.json" target="_blank" rel="noopener">
+  <span class="ftype">JSON</span><b>table-schema.json</b><small>9 个字段约束 + primaryKey</small>
+</a>
+<a class="file" href="samples/platform-mapping.json" target="_blank" rel="noopener">
+  <span class="ftype">JSON</span><b>platform-mapping.json</b><small>飞书 / Notion / Excel 映射</small>
+</a>
+<a class="file" href="samples/ranked-repos.json" target="_blank" rel="noopener">
+  <span class="ftype">JSON</span><b>ranked-repos.json</b><small>20 个项目的评分与证据</small>
+</a>
+<a class="file" href="report.md" target="_blank" rel="noopener">
+  <span class="ftype">MD</span><b>report.md</b><small>完整长文报告</small>
+</a>
+<a class="file" href="trials/t1_out.json" target="_blank" rel="noopener">
+  <span class="ftype">JSON</span><b>t1_out.json</b><small>LangGraph 7 个 checkpoint</small>
+</a>
+<a class="file" href="trials/t2_out.json" target="_blank" rel="noopener">
+  <span class="ftype">JSON</span><b>t2_out.json</b><small>instructor 校验输出</small>
+</a>
+<a class="file" href="trials/t3_out.json" target="_blank" rel="noopener">
+  <span class="ftype">JSON</span><b>t3_out.json</b><small>frictionless 校验报告</small>
+</a></div>
+        <p class="small">脚本：<a href="trials/t1_langgraph.py">t1_langgraph.py</a> · <a href="trials/t2_instructor_schema.py">t2_instructor_schema.py</a> · <a href="trials/t3_template_pack.py">t3_template_pack.py</a> · <a href="samples/table-schema.json">table-schema.json</a> · <a href="iterations/ROUND_LOG.md">ROUND_LOG.md</a></p>
+      </div>
+      <div class="ev-stats reveal">
+        <div class="ev-stat"><b>29<span>/29</span></b><span>行模板校验通过</span><i>frictionless</i></div>
+        <div class="ev-stat"><b>6<span>处</span></b><span>坏样例错误定位</span><i>4 种错误类型</i></div>
+        <div class="ev-stat"><b>7<span>个</span></b><span>LangGraph checkpoint</span><i>interrupt 可续跑</i></div>
+        <div class="ev-stat"><b>0.011<span>s</span></b><span>全流程（桩模型）</span><i>实测日志</i></div>
+      </div>
+    </div>
+    <div class="design-block reveal">
+<div class="design-head reveal">
+  <span class="lbl">DESIGN NOTES · 2026-12-17</span>
+  <h3>扫了 50 个 GitHub 高星设计项目，<br>最后只留下 6 条规则。</h3>
+  <p>参考对象包括 Vercel Web Interface Guidelines、Apple HIG 审核 Skill、Radix、Headless UI、shadcn/ui、Motion、GSAP、Reveal.js、Slidev、Excalidraw、D3 / ECharts、Carbon、GOV.UK 等。<b>不是换一套皮，是把交互和动效的红线写进实现。</b></p>
+  <div class="audit-chips"><span>0 个 transition: all</span><span>0 个紫蓝渐变</span><span>0 个自动轮播</span><span>0 个无标签图标按钮</span><span>0 个依赖外部字体</span></div>
+</div>
+<div class="rule-grid reveal">
+<article class="rule">
+  <span class="rule-n">01</span>
+  <h3>只动 transform 和 opacity</h3>
+  <p>出现、切换、路径绘制、数字滚动，全部不触发布局；CSS 里没有一条 transition: all。</p>
+  <div class="rule-src"><span>WIG</span><span>Motion</span><span>GSAP</span></div>
+</article>
+<article class="rule">
+  <span class="rule-n">02</span>
+  <h3>圆角同心，边框清楚</h3>
+  <p>外卡 28px → 内卡 18px → 控件胶囊；半透明描边 + 双层阴影，不靠发光。</p>
+  <div class="rule-src"><span>Apple HIG</span><span>Radix</span><span>Tailwind</span></div>
+</article>
+<article class="rule">
+  <span class="rule-n">03</span>
+  <h3>状态不只靠颜色</h3>
+  <p>通过 / 受限 / 文档可见，同时给文字标签、色块和图形符号；色弱也能读。</p>
+  <div class="rule-src"><span>USWDS</span><span>GOV.UK</span><span>Carbon</span></div>
+</article>
+<article class="rule">
+  <span class="rule-n">04</span>
+  <h3>键盘与触控优先</h3>
+  <p>原生 button / a / details；:focus-visible 清晰可见；移动端点击区 ≥ 44px。</p>
+  <div class="rule-src"><span>Ariakit</span><span>Headless UI</span><span>Primer</span></div>
+</article>
+<article class="rule">
+  <span class="rule-n">05</span>
+  <h3>图像必须带信息</h3>
+  <p>每张图配一句结论式图注；AI 示意图明确标注，不冒充现场照片。</p>
+  <div class="rule-src"><span>Excalidraw</span><span>Tldraw</span><span>appleslides 参考</span></div>
+</article>
+<article class="rule">
+  <span class="rule-n">06</span>
+  <h3>动效有节制且可关闭</h3>
+  <p>只用于状态切换与因果反馈；prefers-reduced-motion 下直接到终态，不自动轮播。</p>
+  <div class="rule-src"><span>WIG</span><span>Reveal.js</span><span>Slidev</span></div>
+</article></div>
+<details class="deep reveal">
+  <summary><span>展开 50 个设计参考项目（含星标与可借鉴点）</span><span class="deep-hint"><span class="when-closed">展开</span><span class="when-open">收起</span></span></summary>
+  <div class="deep-body">
+    <p class="small">星标是扫描时数值，会变化；分级为本站整理，不是官方排名。 数据文件：<a href="samples/design-references.json">samples/design-references.json</a></p>
+    <div class="ref-grid"><div class="ref-col"><h4>规范<span>14</span></h4><ol><li><a href="https://github.com/ant-design/ant-design" target="_blank" rel="noopener noreferrer"><b>ant-design/ant-design</b><span>★ 100,628 · 高密度表格</span></a></li><li><a href="https://github.com/mui/material-ui" target="_blank" rel="noopener noreferrer"><b>mui/material-ui</b><span>★ 99,500 · 组件完备性</span></a></li><li><a href="https://github.com/tailwindlabs/tailwindcss" target="_blank" rel="noopener noreferrer"><b>tailwindlabs/tailwindcss</b><span>★ 99,215 · 设计令牌与间距</span></a></li><li><a href="https://github.com/bradtraversy/design-resources-for-developers" target="_blank" rel="noopener noreferrer"><b>bradtraversy/design-resources-for-developers</b><span>★ 67,602 · 设计资源索引</span></a></li><li><a href="https://github.com/goabstract/Awesome-Design-Tools" target="_blank" rel="noopener noreferrer"><b>goabstract/Awesome-Design-Tools</b><span>★ 42,243 · 工具与素材索引</span></a></li><li><a href="https://github.com/alexpate/awesome-design-systems" target="_blank" rel="noopener noreferrer"><b>alexpate/awesome-design-systems</b><span>★ 26,578 · 设计系统索引</span></a></li><li><a href="https://github.com/microsoft/fluentui" target="_blank" rel="noopener noreferrer"><b>microsoft/fluentui</b><span>★ 20,474 · 动效与层级</span></a></li><li><a href="https://github.com/adobe/react-spectrum" target="_blank" rel="noopener noreferrer"><b>adobe/react-spectrum</b><span>★ 16,144 · 自适应布局</span></a></li><li><a href="https://github.com/carbon-design-system/carbon" target="_blank" rel="noopener noreferrer"><b>carbon-design-system/carbon</b><span>★ 9,704 · 数据表与可读性</span></a></li><li><a href="https://github.com/dickwu/apple-design-skill" target="_blank" rel="noopener noreferrer"><b>dickwu/apple-design-skill</b><span>★ 8,655 · 可访问性与克制</span></a></li><li><a href="https://github.com/uswds/uswds" target="_blank" rel="noopener noreferrer"><b>uswds/uswds</b><span>★ 7,262 · 无障碍基线</span></a></li><li><a href="https://github.com/primer/react" target="_blank" rel="noopener noreferrer"><b>primer/react</b><span>★ 3,958 · 信息密度与层级</span></a></li><li><a href="https://github.com/alphagov/govuk-frontend" target="_blank" rel="noopener noreferrer"><b>alphagov/govuk-frontend</b><span>★ 1,491 · 单任务表单</span></a></li><li><a href="https://github.com/vercel-labs/web-interface-guidelines" target="_blank" rel="noopener noreferrer"><b>vercel-labs/web-interface-guidelines</b><span>★ 1,414 · 交互与动效红线</span></a></li></ol></div><div class="ref-col"><h4>组件<span>18</span></h4><ol><li><a href="https://github.com/excalidraw/excalidraw" target="_blank" rel="noopener noreferrer"><b>excalidraw/excalidraw</b><span>★ 137,583 · 手绘图解语言</span></a></li><li><a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noopener noreferrer"><b>shadcn-ui/ui</b><span>★ 130,870 · 可复制的组件代码</span></a></li><li><a href="https://github.com/storybookjs/storybook" target="_blank" rel="noopener noreferrer"><b>storybookjs/storybook</b><span>★ 91,981 · 组件状态目录</span></a></li><li><a href="https://github.com/penpot/penpot" target="_blank" rel="noopener noreferrer"><b>penpot/penpot</b><span>★ 63,575 · 开源设计协作</span></a></li><li><a href="https://github.com/tldraw/tldraw" target="_blank" rel="noopener noreferrer"><b>tldraw/tldraw</b><span>★ 51,889 · 画布与图形</span></a></li><li><a href="https://github.com/floating-ui/floating-ui" target="_blank" rel="noopener noreferrer"><b>floating-ui/floating-ui</b><span>★ 32,975 · 浮层定位</span></a></li><li><a href="https://github.com/heroui-inc/heroui" target="_blank" rel="noopener noreferrer"><b>heroui-inc/heroui</b><span>★ 31,449 · 动效与卡片</span></a></li><li><a href="https://github.com/tailwindlabs/headlessui" target="_blank" rel="noopener noreferrer"><b>tailwindlabs/headlessui</b><span>★ 28,864 · 无样式交互</span></a></li><li><a href="https://github.com/TanStack/table" target="_blank" rel="noopener noreferrer"><b>TanStack/table</b><span>★ 28,732 · 表格排序筛选</span></a></li><li><a href="https://github.com/lucide-icons/lucide" target="_blank" rel="noopener noreferrer"><b>lucide-icons/lucide</b><span>★ 26,577 · 统一图标语言</span></a></li><li><a href="https://github.com/tabler/tabler-icons" target="_blank" rel="noopener noreferrer"><b>tabler/tabler-icons</b><span>★ 23,055 · 图标一致性</span></a></li><li><a href="https://github.com/airbnb/visx" target="_blank" rel="noopener noreferrer"><b>airbnb/visx</b><span>★ 21,140 · 可视化原语</span></a></li><li><a href="https://github.com/radix-ui/primitives" target="_blank" rel="noopener noreferrer"><b>radix-ui/primitives</b><span>★ 19,828 · 无障碍原语</span></a></li><li><a href="https://github.com/clauderic/dnd-kit" target="_blank" rel="noopener noreferrer"><b>clauderic/dnd-kit</b><span>★ 17,947 · 拖拽排序</span></a></li><li><a href="https://github.com/dip/cmdk" target="_blank" rel="noopener noreferrer"><b>dip/cmdk</b><span>★ 13,355 · 命令面板</span></a></li><li><a href="https://github.com/ariakit/ariakit" target="_blank" rel="noopener noreferrer"><b>ariakit/ariakit</b><span>★ 8,687 · 键盘与焦点</span></a></li><li><a href="https://github.com/TanStack/virtual" target="_blank" rel="noopener noreferrer"><b>TanStack/virtual</b><span>★ 7,249 · 长列表虚拟化</span></a></li><li><a href="https://github.com/tremorlabs/tremor" target="_blank" rel="noopener noreferrer"><b>tremorlabs/tremor</b><span>★ 3,785 · 仪表盘图表</span></a></li></ol></div><div class="ref-col"><h4>动效<span>13</span></h4><ol><li><a href="https://github.com/animate-css/animate.css" target="_blank" rel="noopener noreferrer"><b>animate-css/animate.css</b><span>★ 83,139 · 预置过渡参考</span></a></li><li><a href="https://github.com/juliangarnier/anime" target="_blank" rel="noopener noreferrer"><b>juliangarnier/anime</b><span>★ 76,019 · 轻量动画</span></a></li><li><a href="https://github.com/hakimel/reveal.js" target="_blank" rel="noopener noreferrer"><b>hakimel/reveal.js</b><span>★ 72,788 · 演示文稿结构</span></a></li><li><a href="https://github.com/slidevjs/slidev" target="_blank" rel="noopener noreferrer"><b>slidevjs/slidev</b><span>★ 49,868 · 幻灯片式内容</span></a></li><li><a href="https://github.com/impress/impress.js" target="_blank" rel="noopener noreferrer"><b>impress/impress.js</b><span>★ 38,147 · 空间化演示</span></a></li><li><a href="https://github.com/motiondivision/motion" target="_blank" rel="noopener noreferrer"><b>motiondivision/motion</b><span>★ 36,840 · 弹簧与布局动画</span></a></li><li><a href="https://github.com/greensock/GSAP" target="_blank" rel="noopener noreferrer"><b>greensock/GSAP</b><span>★ 32,440 · 时间线与补间</span></a></li><li><a href="https://github.com/IanLunn/Hover" target="_blank" rel="noopener noreferrer"><b>IanLunn/Hover</b><span>★ 29,411 · 悬停反馈</span></a></li><li><a href="https://github.com/michalsnik/aos" target="_blank" rel="noopener noreferrer"><b>michalsnik/aos</b><span>★ 28,043 · 滚动入场</span></a></li><li><a href="https://github.com/emilkowalski/sonner" target="_blank" rel="noopener noreferrer"><b>emilkowalski/sonner</b><span>★ 13,530 · 轻提示</span></a></li><li><a href="https://github.com/barbajs/barba" target="_blank" rel="noopener noreferrer"><b>barbajs/barba</b><span>★ 13,017 · 页面转场</span></a></li><li><a href="https://github.com/locomotivemtl/locomotive-scroll" target="_blank" rel="noopener noreferrer"><b>locomotivemtl/locomotive-scroll</b><span>★ 8,912 · 滚动叙事</span></a></li><li><a href="https://github.com/emilkowalski/vaul" target="_blank" rel="noopener noreferrer"><b>emilkowalski/vaul</b><span>★ 8,871 · 抽屉手势</span></a></li></ol></div><div class="ref-col"><h4>数据<span>5</span></h4><ol><li><a href="https://github.com/d3/d3" target="_blank" rel="noopener noreferrer"><b>d3/d3</b><span>★ 114,148 · 数据映射</span></a></li><li><a href="https://github.com/apache/echarts" target="_blank" rel="noopener noreferrer"><b>apache/echarts</b><span>★ 67,973 · 大规模图表</span></a></li><li><a href="https://github.com/chartjs/Chart.js" target="_blank" rel="noopener noreferrer"><b>chartjs/Chart.js</b><span>★ 67,868 · 轻量图表</span></a></li><li><a href="https://github.com/recharts/recharts" target="_blank" rel="noopener noreferrer"><b>recharts/recharts</b><span>★ 27,937 · 图表组合</span></a></li><li><a href="https://github.com/observablehq/plot" target="_blank" rel="noopener noreferrer"><b>observablehq/plot</b><span>★ 5,464 · 探索式图形</span></a></li></ol></div></div>
+  </div>
+</details></div>
+    <div class="iter-block reveal">
+      <div class="iter-head"><span class="lbl">ITERATION LOG</span><h3>去 AI 味，不靠形容词，靠每轮检查。</h3><p>每轮写发现、改动、检查结果；检查由脚本或截图跑出，原始记录见 <a href="iterations/ROUND_LOG.md">iterations/ROUND_LOG.md</a>。</p></div>
+      <div class="round-list">
+<details class="round">
+  <summary><span class="r-tag">R1</span><b>视觉基调与布局</b><span class="r-result">冲突已修复；CSS 中 AI 风关键词 0 个</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="r-body"><p><b>发现</b>首版截图里，最该先补的 3 行套用了 .big 类，和风险总额的 .big 样式冲突，行内文字被放大成 44px 红字；阶段列 64px 太窄，「设计 · 合同」被折成三行。</p><p><b>改动</b>行内类改名为 .top，只保留浅朱砂底色；阶段列加宽到 86px。整体沿用象牙纸 + 墨绿表头 + 朱砂警示，不使用紫蓝渐变、毛玻璃或发光效果。</p><p class="mono"><b>检查</b>screenshots/r1-home.png 人工比对；grep styles.css 中 purple/violet/neon/backdrop-filter/glow</p></div>
+</details>
+<details class="round">
+  <summary><span class="r-tag">R2</span><b>文案去套话</b><span class="r-result">命中 0 处</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="r-body"><p><b>发现</b>脚本扫描 21 个套话/表情词，正文命中 1 处「闭环」（风险 20 的标题）。</p><p><b>改动</b>改成「负面自我对话循环」；全站保持短句和具体数字，凡是推断都标「推断」或「建议值」。</p><p class="mono"><b>检查</b>python 正则扫描 index.html 正文（不含 SVG）</p></div>
+</details>
+<details class="round">
+  <summary><span class="r-tag">R3</span><b>可读性与对比度</b><span class="r-result">全部 ≥4.5:1（最低 5.15，muted/偶数行）</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="r-body"><p><b>发现</b>高密度账本表格最怕次要文字太淡；偶数行底色会进一步拉低对比度。</p><p><b>改动</b>次要文字定为 #5d625b，表头序号用 #cfe0d6，偶数行底色调浅到 45% 透明。</p><p class="mono"><b>检查</b>WCAG 对比度计算 8 组颜色</p></div>
+</details>
+<details class="round">
+  <summary><span class="r-tag">R4</span><b>移动端</b><span class="r-result">数字卡单列，正文无横向溢出（表格容器内滚动除外）</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="r-body"><p><b>发现</b>390px 宽截图（screenshots/r4-mobile.png）中，首屏三个数字卡挤在一行，说明文字每行只剩 2–4 个字。</p><p><b>改动</b>≤860px 时数字卡改为纵向排列；生成器隐藏阶段列，表格放进可横向滚动的容器。</p><p class="mono"><b>检查</b>Chrome headless 390×2600 截图复看</p></div>
+</details>
+<details class="round">
+  <summary><span class="r-tag">R5</span><b>资源完整性与真实感</b><span class="r-result">SVG 解析失败 0；缺失引用 0（生成后）；悬空锚点 0；无 alt 的图片 0</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="r-body"><p><b>发现</b>本地引用里 iterations/ROUND_LOG.md 还不存在；照片必须标明是 AI 生成的示意图，不能冒充现场照片。</p><p><b>改动</b>生成 ROUND_LOG.md；3 张图都加「示意图（AI 生成）」图注，并用 base64 JS 兜底，防止 Pages 上的 jpg 加载失败；末页统一写证据口径。</p><p class="mono"><b>检查</b>21 个 SVG 做 XML 解析、本地引用存在性、锚点、img alt 检查</p></div>
+</details>
+<details class="round">
+  <summary><span class="r-tag">R6</span><b>苹果式叙事与信息架构</b><span class="r-result">单页 10 节；1440 宽无横向溢出（1440/1440）；首屏含主标题、两枚 CTA、3 个数据卡与 1 张图卡</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="r-body"><p><b>发现</b>旧站是 2.2 万像素高的研究报告：首屏没有产品动作，交互生成器排在第 5 节，10 个章节平铺，重点被长表格淹没。</p><p><b>改动</b>参考 appleslides.com 的深色舞台、圆角卡片和侧栏目录，重排为 10 个「幻灯片」：首屏直接给风险总额与检测器入口；生成器升为第 1 节；新增全球样本、7 天验证；深色页与两段浅色数据页交替。</p><p class="mono"><b>检查</b>Playwright 1440×1000 与 390×844 截图；页面 scrollHeight / scrollWidth 检查</p></div>
+</details>
+<details class="round">
+  <summary><span class="r-tag">R7</span><b>图像化与速读</b><span class="r-result">9 个内容节均有图形/图表锚点；长文与逐项细节收进 details；6 个全球样本均配自绘示意与来源链接</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="r-body"><p><b>发现</b>旧版表格多、视觉锚点少：全球案例与 50 个设计参考都缺位；仓库结构图与文字重复且对比弱。</p><p><b>改动</b>检测器做成浅色 app 窗口（清单 + 风险大数 + 圆环 + 风险构成条 + 先补 3 项 + CSV + 三平台字段表）；三分支改为可播放 SVG；20 个仓库各有一张深色四段结构图；新增 WHO / 航空 / FMEA / Poka-Yoke / SRE / Swiss Cheese 6 张带原创示意图的样本卡；新增 7 天判定尺与价格条形图。</p><p class="mono"><b>检查</b>逐节截图（1440 与 390）；检查每节是否有一个结论型数字或图形；所有 AI 示意图保留「示意图（AI 生成）」图注</p></div>
+</details>
+<details class="round">
+  <summary><span class="r-tag">R8</span><b>交互与动效细节</b><span class="r-result">全部通过；勾选后 activeElement 仍在 checkbox；减弱动效下风险即时更新、分支直接显示全路径；无 console / pageerror / 资源失败</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="r-body"><p><b>发现</b>旧生成器每次勾选都重建整个列表，键盘焦点丢失；分段标签用下划线，无滑动指示；仓库无筛选；动效只用宽度过渡，没有 reduced-motion 的 JS 分支。</p><p><b>改动</b>勾选改为原位更新，焦点留在原 checkbox；分段控件用 transform 滑动指示；风险数字用 rAF 滚动 420ms；SVG 边用 pathLength=1 + stroke-dashoffset 绘制；逐步播放 680ms/步、可停止；新增仓库筛选、复制指令、键盘左右键切换 tab；全站仅动 transform / opacity / stroke-dashoffset，prefers-reduced-motion 直接到终态。</p><p class="mono"><b>检查</b>Playwright 交互测试：勾选 / 重置 / 切场景 / 三平台 / 下载 CSV / 三分支 / 逐步播放 / 筛选 / 复制 / 备忘 tab / 滚动高亮 / 减弱动效</p></div>
+</details>
+<details class="round">
+  <summary><span class="r-tag">R9</span><b>50 个设计参考与去 AI 味</b><span class="r-result">transition: all 声明 0 条；紫蓝渐变 0 处；外链字体 0 个；自动轮播 0 个；50 个参考项目可展开核对</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="r-body"><p><b>发现</b>「高级感」不能靠紫蓝渐变、发光或堆图标；旧版缺可核验的设计依据，也没有说明参考了什么。</p><p><b>改动</b>用 GitHub GraphQL 扫描 50 个高星设计规范/组件/动效/数据项目，落在 samples/design-references.json；只留 6 条可执行规则；改用系统字体、深色中性底 + Apple 系统色；去掉渐变球、发光、自动轮播；文案改为短句 + 具体数字，补齐 RPN 被 AP 替代、WHO 为前后对照等限定。</p><p class="mono"><b>检查</b>正则审计 styles.css 与 index.html；检查内外部链接 / 锚点；对关键前景/背景色做 WCAG 对比度计算</p></div>
+</details>
+<details class="round">
+  <summary><span class="r-tag">R10</span><b>移动端、触控与资源完整性</b><span class="r-result">390 宽下 scrollWidth=clientWidth=390；无 JS 错误；img 无 alt 0；空链接 0；按钮无可访问名称 0；50 个参考项与 20 张仓库图全部加载</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="r-body"><p><b>发现</b>390px 旧版首屏数字卡被压成三列；横向可滚动区域缺提示；多个按钮高度低于 44px。</p><p><b>改动</b>移动端改用顶部品牌条 + 横向章节胶囊；首屏 CTA 全宽；检测器单列；三分支 SVG 保留横向滑动并加提示；移动端 tab / 筛选 / 复制 / 导航按钮统一放大到 ≥40–44px；图卡与字段表在容器内滚动。</p><p class="mono"><b>检查</b>Playwright 390×844 全节截图、scrollWidth / clientWidth、按钮高度与横向溢出检查；本地引用存在性、SVG XML 解析、img alt、空链接检查</p></div>
+</details></div>
+    </div>
+    <div class="verify-block reveal">
+      <span class="lbl">VERIFY</span>
+      <h3>价值、有效性与数据口径</h3>
+      <div class="prose"><h4 class="minihead">这个网站的价值</h4>
 <ul><li>把方向 06 从「卖表格」改写成「卖经过校验的防呆结构」，并给出可执行的 7 天验证方法。</li><li>提供一套能直接下载的模板包（4 场景 CSV + schema + 三平台映射）和可复跑的校验脚本。</li><li>为 HMI 作品集提供一个「状态机 + 防呆 + 异常分支」的完整案例素材。</li></ul>
-<h3>有效性怎么验证</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>要验证什么</th><th>指标</th><th>数据从哪里来</th><th>当前状态</th></tr></thead><tbody><tr><td class="n">01</td><td>模板结构是否可靠</td><td>frictionless 0 错误；坏样例被拦下</td><td>trials/t3_out.json</td><td>已实测</td></tr><tr><td class="n">02</td><td>异常分支是否可恢复</td><td>超时 fallback、退回只重跑一段</td><td>trials/t1_out.json</td><td>已实测（桩模型）</td></tr><tr><td class="n">03</td><td>漏项检测是否有用</td><td>已知漏项集检出率 = 100%</td><td>evals/known_misses（待本人补 10 条）</td><td>未开始</td></tr><tr><td class="n">04</td><td>买家是否愿意付费</td><td>7 天咨询数 / 成交数 / 退款数</td><td>平台后台（本人查看）</td><td>未上架</td></tr><tr><td class="n">05</td><td>买家是否真的用起来</td><td>首周勾选进度 ≥30% 的买家占比</td><td>买家授权分享（可选）</td><td>未开始</td></tr><tr><td class="n">06</td><td>三平台是否一致</td><td>导入后字段类型逐项对照截图</td><td>本人在飞书/Notion/Excel 中导入</td><td>未实测</td></tr></tbody></table></div>
-<h3>必要性怎么判断</h3>
+<h4 class="minihead">有效性怎么验证</h4>
+<div class="tw"><table class="data-table"><thead><tr><th class="n">#</th><th>要验证什么</th><th>指标</th><th>数据从哪里来</th><th>当前状态</th></tr></thead><tbody><tr><td class="n">01</td><td>模板结构是否可靠</td><td>frictionless 0 错误；坏样例被拦下</td><td>trials/t3_out.json</td><td>已实测</td></tr><tr><td class="n">02</td><td>异常分支是否可恢复</td><td>超时 fallback、退回只重跑一段</td><td>trials/t1_out.json</td><td>已实测（桩模型）</td></tr><tr><td class="n">03</td><td>漏项检测是否有用</td><td>已知漏项集检出率 = 100%</td><td>evals/known_misses（待本人补 10 条）</td><td>未开始</td></tr><tr><td class="n">04</td><td>买家是否愿意付费</td><td>7 天咨询数 / 成交数 / 退款数</td><td>平台后台（本人查看）</td><td>未上架</td></tr><tr><td class="n">05</td><td>买家是否真的用起来</td><td>首周勾选进度 ≥30% 的买家占比</td><td>买家授权分享（可选）</td><td>未开始</td></tr><tr><td class="n">06</td><td>三平台是否一致</td><td>导入后字段类型逐项对照截图</td><td>本人在飞书/Notion/Excel 中导入</td><td>未实测</td></tr></tbody></table></div>
+<h4 class="minihead">必要性怎么判断</h4>
 <ul><li>对照组：通用 Excel 模板中位 3.43 元（第三方榜单口径）。如果你的表卖不出高于 9.9 元，就说明「垂直+防呆」没有被买家感知，应止损。</li><li>止损线（建议值）：上架 7 天咨询 &lt;3，或首批买家平均提问 &gt;2 次/单。</li><li>成功线（建议值）：7 天咨询 ≥10 且成交 ≥3。以上都是建议值，不是已验证的市场数据。</li></ul>
-<h3>证据口径</h3>
-<ul><li>小红书数字均为第三方榜单「累计已售」，不是月销，也未核对评价与开店时长；标价×已售不能当收入。</li><li>GitHub 数据取自 2026-12-17 03:45–03:50（上海时间）的 API 查询；Stars 会变化。</li><li>风险成本金额是示意估算（推断），用于排序与演示，不是理赔或市场数据。</li><li>页面中的照片为 AI 生成的示意图，不是真实现场；本站未包含视频。</li></ul><p class="small">长文：<a href="report.md">report.md</a> · 数据：<a href="samples/ranked-repos.json">ranked-repos.json</a> · 试跑输出：<a href="trials/t1_out.json">t1</a> / <a href="trials/t2_out.json">t2</a> / <a href="trials/t3_out.json">t3</a> · 模板包：<a href="samples/template-pack/renovation.csv">renovation.csv</a> · 迭代：<a href="iterations/ROUND_LOG.md">ROUND_LOG.md</a></p></section>
-<footer><span>方向 06 · 2026-12-17 · 证据口径见 #verify</span><a href="#top">回到顶部 ↑</a></footer>
-<script src="data.js"></script><script src="assets-data-hero.js"></script><script src="assets-data-site.js"></script><script src="assets-data-war.js"></script><script src="app.js"></script></body></html>
+<h4 class="minihead">证据口径</h4>
+<ul><li>小红书数字均为第三方榜单「累计已售」，不是月销，也未核对评价与开店时长；标价×已售不能当收入。</li><li>GitHub 数据取自 2026-12-17 03:45–03:50（上海时间）的 API 查询；Stars 会变化。</li><li>风险成本金额是示意估算（推断），用于排序与演示，不是理赔或市场数据。</li><li>页面中的照片为 AI 生成的示意图，不是真实现场；本站未包含视频。</li></ul></div>
+    </div>
+  </div>
+</section></main><footer class="foot">
+  <div class="wrap foot-in">
+    <div><b>最贵的那一步</b><span>方向 06 · 2026-12-17 · 研究站，不是模板商城</span></div>
+    <div class="foot-links"><a href="report.md">完整报告</a><a href="samples/ranked-repos.json">排名数据</a><a href="samples/design-references.json">50 个设计参考</a><a href="https://github.com/wulinjun007/sidebiz-06-high-stakes-workflow-templates" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#top">回到顶部 ↑</a></div>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="assets-data-hero.js"></script>
+<script src="assets-data-site.js"></script>
+<script src="assets-data-war.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
